@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {enableVibes} from './helpers/mode'
+import {enableVibes, openCorner} from './helpers/mode'
 
 test.describe('languages', () => {
   test('Vietnamese is the default and English lives under /en', async ({page}) => {
@@ -63,9 +63,11 @@ test.describe('languages', () => {
   test('the language switch keeps the current page', async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'desktop nav holds the switch')
     await page.goto('/about')
+    await openCorner(page)
     await page.locator('.corner-controls .lang-switch').filter({visible: true}).first().click()
     await expect(page).toHaveURL(/\/en\/about\/?$/)
 
+    await openCorner(page)
     await page.locator('.corner-controls .lang-switch').filter({visible: true}).first().click()
     await expect(page).toHaveURL(/\/about\/?$/)
     await expect(page).not.toHaveURL(/\/en\//)

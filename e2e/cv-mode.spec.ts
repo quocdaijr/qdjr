@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {useMode} from './helpers/mode'
+import {useMode, openCorner} from './helpers/mode'
 
 useMode(test, 'cv')
 
@@ -16,6 +16,7 @@ test.describe('cv mode', () => {
     await page.emulateMedia({colorScheme: 'light'})
     await page.goto('/blog')
     await page.waitForLoadState('networkidle')
+    await openCorner(page)
     await page.locator('.corner-controls .scheme-switch').click()
     await expect(page.locator('html')).toHaveClass(/dark/)
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
@@ -25,14 +26,34 @@ test.describe('cv mode', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(255, 255, 255)')
     // A light choice on a dark OS stays light: the OS media query no longer applies.
     await page.emulateMedia({colorScheme: 'dark'})
+    await openCorner(page)
     await page.locator('.corner-controls .scheme-switch').click()
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'light')
     await expect(page.locator('html')).not.toHaveClass(/dark/)
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(17, 24, 39)')
   })
 
+  test('on a phone the corner settings fold behind one toggle; wider screens show the row', async ({page}, testInfo) => {
+    await page.goto('/en/blog')
+    await page.waitForLoadState('networkidle')
+    const toggle = page.locator('.corner-toggle')
+    const items = page.locator('.corner-controls .corner-items')
+    if (testInfo.project.name !== 'mobile') {
+      await expect(toggle).toBeHidden()
+      await expect(items).toBeVisible()
+      return
+    }
+    await expect(items).toBeHidden()
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(items).toBeVisible()
+    await page.mouse.click(300, 300) // a tap anywhere else folds it again
+    await expect(items).toBeHidden()
+  })
+
   test('the language switcher shows both languages and marks the current one', async ({page}) => {
     await page.goto('/en/blog')
+    await openCorner(page)
     const group = page.locator('.corner-controls .lang-switcher')
     await expect(group.locator('a')).toHaveText(['VI', 'EN'])
     await expect(group.locator('[aria-current]')).toHaveText('EN')
@@ -88,6 +109,7 @@ test.describe('cv mode', () => {
   test('the corner switch leaves cv mode without a reload and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
+    await openCorner(page)
     const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
     await expect(page.locator('header .vibe-switch-icon')).toHaveCount(0)
     await button.click()
