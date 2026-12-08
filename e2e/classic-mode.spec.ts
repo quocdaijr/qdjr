@@ -18,14 +18,14 @@ test.describe('classic mode (the v3.0.0 look)', () => {
     await expect(page.getByRole('link', {name: 'Go to my blog'})).toHaveAttribute('href', '/en/blog')
   })
 
-  test('renders no scene, no veil and no vibe fonts; the header is not pinned', async ({page}) => {
+  test('renders no scene, no veil and no vibe fonts; the header is pinned like the other modes', async ({page}) => {
     await page.goto('/blog')
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic')
     await page.waitForTimeout(5000) // past SCENE_SETTLE_MS on phones
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(0)
     await expect(page.locator('.scene-veil')).toHaveCount(0)
     expect(await page.locator('link[href*="fonts.googleapis.com/css2"]').count()).toBe(0)
-    expect(await page.locator('header.site-header').evaluate((el) => getComputedStyle(el).position)).toBe('static')
+    expect(await page.locator('header.site-header').evaluate((el) => getComputedStyle(el).position)).toBe('sticky')
   })
 
   test('follows the OS colour scheme: dark before hydration and after', async ({page}) => {

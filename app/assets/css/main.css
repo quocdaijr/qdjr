@@ -217,16 +217,6 @@ header nav a {
   opacity: 1;
 }
 
-[data-mode="classic"] .site-header::before {
-  display: none; /* the classic header scrolls away with the page */
-}
-
-/* …but pinned while the drawer is open, it needs the band like the others. */
-[data-mode="classic"] .site-header.is-menu-open::before {
-  display: block;
-  opacity: 1;
-}
-
 @supports not (backdrop-filter: blur(1px)) {
   .site-header::before {
     background: var(--reading-ground);
@@ -687,17 +677,7 @@ header nav a {
   backdrop-filter: none;
 }
 
-/* Classic mode: the v3.0.0 header, which scrolled away with the page and had
-   no fill behind its controls. */
-[data-mode="classic"] .site-header {
-  position: static;
-}
-
-/* …except while the mobile drawer is open: its close button must stay on screen. */
-[data-mode="classic"] .site-header.is-menu-open {
-  position: sticky;
-}
-
+/* Classic mode: no fill behind the header's own controls (the band carries the contrast once scrolled). */
 [data-mode="classic"] .header-pill {
   background: none;
   backdrop-filter: none;
