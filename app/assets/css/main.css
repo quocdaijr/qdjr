@@ -223,7 +223,7 @@ header nav a {
 
 /* cv: plain paper, no glass. classic: no fill, as its header always had. */
 [data-mode="cv"] .site-nav-link {
-  background: var(--color-paper);
+  background: var(--reading-ground); /* the page's own ground: an opaque fill that shows no box */
   backdrop-filter: none;
 }
 

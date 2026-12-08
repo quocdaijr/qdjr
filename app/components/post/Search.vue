@@ -68,7 +68,7 @@ function submit() {
 }
 
 [data-mode="cv"] .post-search {
-  background: var(--color-paper);
+  background: var(--reading-ground);
   backdrop-filter: none;
 }
 
