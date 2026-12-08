@@ -3,7 +3,7 @@
        (main.css .site-header.is-scrolled::before) sets it apart from the content. The band is a
        pseudo-element: backdrop-filter on the header itself would make it the containing block
        of the fixed mobile drawer and clip the drawer to the header box. -->
-  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled}">
+  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled, 'is-menu-open': isOpenMenu}">
     <div class="hidden md:flex items-center justify-between max-w-(--breakpoint-lg) mx-auto">
       <div class="w-1/12 flex justify-start">
         <NuxtLinkLocale to="/" class="inline-block mb-1 hover:scale-125">
@@ -92,10 +92,10 @@ export default {
   // },
   watch: {
     isOpenMenu(isOpen) {
-      // Lock background scrolling while the drawer is open. Set the inline style rather than
-      // a body class: useHead({ bodyAttrs: { class } }) in layouts/default.vue rewrites the
-      // body class attribute and would drop it.
-      document.body.style.overflow = isOpen ? 'hidden' : ''
+      // Lock background scrolling while the drawer is open, on <html>: overflow on <body> would
+      // make the body a scroll container, and the sticky header would then scroll away with the
+      // page, taking the close button with it. An inline style, because useHead rewrites classes.
+      document.documentElement.style.overflow = isOpen ? 'hidden' : ''
     }
   },
   mounted() {
@@ -103,7 +103,7 @@ export default {
     window.addEventListener('scroll', this.onScroll, {passive: true})
   },
   beforeUnmount() {
-    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
     window.removeEventListener('scroll', this.onScroll)
   },
   methods: {

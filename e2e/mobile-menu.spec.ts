@@ -1,5 +1,6 @@
 import type { Page} from '@playwright/test';
 import {expect, test} from '@playwright/test'
+import {modeCookie} from './helpers/mode'
 
 const HAMBURGER = 'header button.w-10.h-10'
 const DRAWER = '.nav-mobile'
@@ -67,6 +68,23 @@ test.describe('mobile nav drawer', () => {
     await expect(page).toHaveURL(/\/blog\/?$/)
     await expect.poll(() => drawerX(page)).toBeLessThan(0)
   })
+
+  for (const mode of ['cv', 'classic']) {
+    // Regression: overflow:hidden on <body> made it a scroll container, so the sticky header
+    // scrolled away with the page and the open drawer had no close button on screen.
+    test(`opened after scrolling, the header and its close button stay on screen (${mode})`, async ({page}) => {
+      await page.context().addCookies([modeCookie(mode)])
+      await page.goto('/en/about')
+      await page.waitForLoadState('networkidle')
+      await page.evaluate(() => window.scrollTo(0, 400))
+      await page.locator(HAMBURGER).click()
+      await expect.poll(() => drawerX(page)).toBe(0)
+      await expect(page.locator(CLOSE_ICON)).toBeInViewport()
+      expect((await page.locator('body header').first().boundingBox())?.y).toBe(0)
+      await page.locator(HAMBURGER).click()
+      await expect.poll(() => drawerX(page)).toBeLessThan(0)
+    })
+  }
 
   test('drawer content is hidden from assistive tech and tab order while closed', async ({page}) => {
     await expect(page.locator(`${DRAWER} a[href="/blog"]`)).toBeHidden()

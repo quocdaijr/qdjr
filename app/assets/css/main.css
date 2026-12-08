@@ -292,7 +292,7 @@ header nav a {
    waive: disabled, loading, error, success: two links to pages, which cannot be unavailable or pending */
 .nav-mobile {
   position: fixed;
-  top: 4.5rem;
+  top: 4.75rem; /* under the mobile header row */
   bottom: 0;
   left: 0;
   z-index: 50;
@@ -315,7 +315,7 @@ header nav a {
 
 .nav-scrim {
   position: fixed;
-  inset: 4.5rem 0 0;
+  inset: 4.75rem 0 0;
   z-index: 40;
   background: color-mix(in oklch, var(--color-ink) 24%, transparent);
 }
@@ -685,6 +685,11 @@ header nav a {
    no fill behind its controls. */
 [data-mode="classic"] .site-header {
   position: static;
+}
+
+/* …except while the mobile drawer is open: its close button must stay on screen. */
+[data-mode="classic"] .site-header.is-menu-open {
+  position: sticky;
 }
 
 [data-mode="classic"] .header-pill {
