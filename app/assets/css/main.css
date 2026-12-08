@@ -337,6 +337,11 @@ header nav a {
   color: var(--color-ink);
 }
 
+/* Room under the footer, so the end of every page can scroll clear of the fixed row. */
+.site-footer {
+  padding-bottom: calc(2.25rem + var(--space-md));
+}
+
 @media print {
   .corner-controls {
     display: none;
@@ -366,7 +371,7 @@ header nav a {
    main thread builds the scene. */
 .scene-loading {
   position: fixed;
-  bottom: var(--space-md);
+  bottom: calc(var(--space-md) + 2.25rem + var(--space-2xs)); /* above the corner row */
   left: 50%;
   z-index: 20;
   display: inline-flex;
