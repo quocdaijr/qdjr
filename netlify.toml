@@ -1,0 +1,8 @@
+# Server-render every request (nuxt.config.ts: ssr, Nitro's netlify preset), so
+# the mode/vibe cookies pick the layout on the server, the profile and posts
+# come from the API per request, and /api/trips/* has a function behind it.
+# The Netlify UI built with `nuxt generate`: static pages froze API data at
+# deploy time and repainted from classic to the visitor's mode after load.
+[build]
+  command = "npm run build"
+  publish = "dist"
