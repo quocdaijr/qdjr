@@ -6,10 +6,10 @@
       <div class="flex flex-col">
         <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="112" height="112" class="rounded-full w-28 mx-auto">
         <h1 class="text-4xl sm:text-6xl leading-tight text-balance my-8 text-center">{{ t('home.hi', {name: content.profile.displayName}) }}</h1>
-        <p class="py-4 text-center mx-auto">
-          <span class="text-xl md:text-2xl font-bold">"{{ content.quote.text }}"</span>
+        <p class="py-4 text-center text-balance mx-auto">
+          <span class="text-md sm:text-xl md:text-2xl leading-snug font-bold">"{{ content.quote.text }}"</span>
           -
-          <i class="font-normal text-base">"{{ content.quote.author }}"</i>
+          <i class="font-normal text-sm sm:text-base">"{{ content.quote.author }}"</i>
         </p>
         <div class="flex items-center justify-evenly mt-8">
           <NuxtLinkLocale v-for="link in LINKS" :key="link.to" :to="link.to" :class="BUTTON">{{ t(link.label) }}</NuxtLinkLocale>
