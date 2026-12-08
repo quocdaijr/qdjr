@@ -67,7 +67,7 @@ test.describe('vibe switcher', () => {
   test('hero control switches the vibe and the heading renders before any canvas', async ({page}) => {
     await page.goto('/en')
 
-    await expect(page.getByRole('heading', {level: 1, name: 'Nguyen Quoc Dai'})).toBeVisible()
+    await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
     // The mobile drawer holds a second (hidden) segmented control; scope to the hero.
     await page.locator('.hero').locator(SEGMENTED_OPTION('Cartoon')).click()
 

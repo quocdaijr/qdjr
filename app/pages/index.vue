@@ -2,7 +2,7 @@
   <ClassicHome v-if="store.isClassic"/>
   <CvIntro v-else-if="store.isCv"/>
   <section v-else class="hero">
-    <h1 class="hero-display font-display reveal" :style="{'--i': 0}">{{ content.profile.name }}</h1>
+    <h1 class="hero-display font-display reveal" :style="{'--i': 0}">{{ content.profile.displayName }}</h1>
     <p class="hero-role reveal" :style="{'--i': 1}">{{ content.profile.role }}</p>
     <blockquote class="hero-quote reveal" :style="{'--i': 2}">
       <p>“{{ content.quote.text }}.”</p>

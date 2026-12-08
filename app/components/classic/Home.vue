@@ -5,7 +5,7 @@
     <div class="container mx-auto px-6 flex flex-col justify-between items-center py-4">
       <div class="flex flex-col">
         <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="112" height="112" class="rounded-full w-28 mx-auto">
-        <h1 class="text-6xl my-8 text-center">{{ t('home.hi', {name: content.profile.name}) }}</h1>
+        <h1 class="text-6xl my-8 text-center">{{ t('home.hi', {name: content.profile.displayName}) }}</h1>
         <p class="py-4 text-center mx-auto">
           <span class="text-xl md:text-2xl font-bold">"{{ content.quote.text }}"</span>
           -

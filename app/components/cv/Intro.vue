@@ -1,7 +1,7 @@
 <template>
   <section class="cv-intro">
     <div class="cv-intro-text">
-      <h1 class="cv-intro-name font-display">{{ content.profile.name }}</h1>
+      <h1 class="cv-intro-name font-display">{{ content.profile.displayName }}</h1>
       <p class="cv-intro-role">{{ content.profile.role }}</p>
       <p class="cv-intro-summary">{{ content.profile.summary }}</p>
       <p class="cv-intro-contact">

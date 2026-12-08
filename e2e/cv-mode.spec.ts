@@ -126,7 +126,7 @@ test.describe('cv mode', () => {
 
   test('/ is a short intro that points at the cv', async ({page}) => {
     await page.goto('/en')
-    await expect(page.getByRole('heading', {level: 1, name: 'Nguyen Quoc Dai'})).toBeVisible()
+    await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
     await expect(page.locator('.cv-intro img.cv-photo')).toHaveAttribute('src', '/profile.jpg')
     await expect(page.locator('.vibe-switch')).toHaveCount(0)
     await page.getByRole('link', {name: 'View my CV →'}).click()

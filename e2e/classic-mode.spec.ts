@@ -8,7 +8,7 @@ test.describe('classic mode (the v3.0.0 look)', () => {
     const html = await (await page.request.get('/en')).text()
     expect(html).toMatch(/<html[^>]*data-mode="classic"/)
     expect(html).not.toMatch(/<html[^>]*data-vibe=/) // inlined CSS mentions data-vibe in a production build
-    expect(html).toContain('Hi, I&#39;m Nguyen Quoc Dai')
+    expect(html).toContain('Hi, I&#39;m Quoc Dai Nguyen')
   })
 
   test('home shows the greeting, the quote and both buttons', async ({page}) => {
