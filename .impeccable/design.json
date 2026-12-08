@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T18:34:38.435379+00:00",
+  "title": "Design System: qdjr.me",
+  "extensions": {
+    "colorMeta": {
+      "cv-paper": {
+        "role": "neutral",
+        "displayName": "Sheet Paper",
+        "canonical": "oklch(99% 0.003 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.001 250deg)",
+          "oklch(25% 0.001 250deg)",
+          "oklch(35% 0.002 250deg)",
+          "oklch(48% 0.003 250deg)",
+          "oklch(60% 0.003 250deg)",
+          "oklch(72% 0.002 250deg)",
+          "oklch(84% 0.001 250deg)",
+          "oklch(95% 0.001 250deg)"
+        ]
+      },
+      "cv-paper-2": {
+        "role": "neutral",
+        "displayName": "Sheet Margin Grey",
+        "canonical": "oklch(96% 0.004 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.001 250deg)",
+          "oklch(25% 0.002 250deg)",
+          "oklch(35% 0.003 250deg)",
+          "oklch(48% 0.004 250deg)",
+          "oklch(60% 0.004 250deg)",
+          "oklch(72% 0.003 250deg)",
+          "oklch(84% 0.002 250deg)",
+          "oklch(95% 0.001 250deg)"
+        ]
+      },
+      "cv-rule": {
+        "role": "neutral",
+        "displayName": "Sheet Hairline",
+        "canonical": "oklch(86% 0.006 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.002 250deg)",
+          "oklch(25% 0.002 250deg)",
+          "oklch(35% 0.004 250deg)",
+          "oklch(48% 0.006 250deg)",
+          "oklch(60% 0.006 250deg)",
+          "oklch(72% 0.004 250deg)",
+          "oklch(84% 0.002 250deg)",
+          "oklch(95% 0.002 250deg)"
+        ]
+      },
+      "cv-muted": {
+        "role": "neutral",
+        "displayName": "Sheet Pencil",
+        "canonical": "oklch(46% 0.015 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250deg)",
+          "oklch(25% 0.006 250deg)",
+          "oklch(35% 0.009 250deg)",
+          "oklch(48% 0.014 250deg)",
+          "oklch(60% 0.015 250deg)",
+          "oklch(72% 0.010 250deg)",
+          "oklch(84% 0.006 250deg)",
+          "oklch(95% 0.004 250deg)"
+        ]
+      },
+      "cv-ink": {
+        "role": "neutral",
+        "displayName": "Sheet Ink",
+        "canonical": "oklch(20% 0.02 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.005 250deg)",
+          "oklch(25% 0.007 250deg)",
+          "oklch(35% 0.013 250deg)",
+          "oklch(48% 0.019 250deg)",
+          "oklch(60% 0.020 250deg)",
+          "oklch(72% 0.014 250deg)",
+          "oklch(84% 0.008 250deg)",
+          "oklch(95% 0.005 250deg)"
+        ]
+      },
+      "cv-accent": {
+        "role": "primary",
+        "displayName": "Ledger Blue",
+        "canonical": "oklch(48% 0.14 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.035 250deg)",
+          "oklch(25% 0.053 250deg)",
+          "oklch(35% 0.088 250deg)",
+          "oklch(48% 0.133 250deg)",
+          "oklch(60% 0.140 250deg)",
+          "oklch(72% 0.098 250deg)",
+          "oklch(84% 0.056 250deg)",
+          "oklch(95% 0.035 250deg)"
+        ]
+      },
+      "cv-paper-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Paper (dark)",
+        "canonical": "oklch(16% 0.015 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250deg)",
+          "oklch(25% 0.006 250deg)",
+          "oklch(35% 0.009 250deg)",
+          "oklch(48% 0.014 250deg)",
+          "oklch(60% 0.015 250deg)",
+          "oklch(72% 0.010 250deg)",
+          "oklch(84% 0.006 250deg)",
+          "oklch(95% 0.004 250deg)"
+        ]
+      },
+      "cv-paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Margin Grey (dark)",
+        "canonical": "oklch(20% 0.018 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250deg)",
+          "oklch(25% 0.007 250deg)",
+          "oklch(35% 0.011 250deg)",
+          "oklch(48% 0.017 250deg)",
+          "oklch(60% 0.018 250deg)",
+          "oklch(72% 0.013 250deg)",
+          "oklch(84% 0.007 250deg)",
+          "oklch(95% 0.004 250deg)"
+        ]
+      },
+      "cv-rule-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Hairline (dark)",
+        "canonical": "oklch(32% 0.02 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.005 250deg)",
+          "oklch(25% 0.007 250deg)",
+          "oklch(35% 0.013 250deg)",
+          "oklch(48% 0.019 250deg)",
+          "oklch(60% 0.020 250deg)",
+          "oklch(72% 0.014 250deg)",
+          "oklch(84% 0.008 250deg)",
+          "oklch(95% 0.005 250deg)"
+        ]
+      },
+      "cv-muted-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Pencil (dark)",
+        "canonical": "oklch(70% 0.02 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.005 250deg)",
+          "oklch(25% 0.007 250deg)",
+          "oklch(35% 0.013 250deg)",
+          "oklch(48% 0.019 250deg)",
+          "oklch(60% 0.020 250deg)",
+          "oklch(72% 0.014 250deg)",
+          "oklch(84% 0.008 250deg)",
+          "oklch(95% 0.005 250deg)"
+        ]
+      },
+      "cv-ink-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Ink (dark)",
+        "canonical": "oklch(93% 0.01 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.003 250deg)",
+          "oklch(25% 0.004 250deg)",
+          "oklch(35% 0.006 250deg)",
+          "oklch(48% 0.009 250deg)",
+          "oklch(60% 0.010 250deg)",
+          "oklch(72% 0.007 250deg)",
+          "oklch(84% 0.004 250deg)",
+          "oklch(95% 0.003 250deg)"
+        ]
+      },
+      "cv-accent-dark": {
+        "role": "primary",
+        "displayName": "Ledger Blue (dark)",
+        "canonical": "oklch(76% 0.12 250deg)",
+        "tonalRamp": [
+          "oklch(15% 0.030 250deg)",
+          "oklch(25% 0.045 250deg)",
+          "oklch(35% 0.075 250deg)",
+          "oklch(48% 0.114 250deg)",
+          "oklch(60% 0.120 250deg)",
+          "oklch(72% 0.084 250deg)",
+          "oklch(84% 0.048 250deg)",
+          "oklch(95% 0.030 250deg)"
+        ]
+      },
+      "cartoon-paper": {
+        "role": "neutral",
+        "displayName": "Cartoon Paper",
+        "canonical": "oklch(96% 0.03 85deg)",
+        "tonalRamp": [
+          "oklch(15% 0.007 85deg)",
+          "oklch(25% 0.011 85deg)",
+          "oklch(35% 0.019 85deg)",
+          "oklch(48% 0.028 85deg)",
+          "oklch(60% 0.030 85deg)",
+          "oklch(72% 0.021 85deg)",
+          "oklch(84% 0.012 85deg)",
+          "oklch(95% 0.007 85deg)"
+        ]
+      },
+      "cartoon-ink": {
+        "role": "neutral",
+        "displayName": "Cartoon Ink",
+        "canonical": "oklch(28% 0.04 50deg)",
+        "tonalRamp": [
+          "oklch(15% 0.010 50deg)",
+          "oklch(25% 0.015 50deg)",
+          "oklch(35% 0.025 50deg)",
+          "oklch(48% 0.038 50deg)",
+          "oklch(60% 0.040 50deg)",
+          "oklch(72% 0.028 50deg)",
+          "oklch(84% 0.016 50deg)",
+          "oklch(95% 0.010 50deg)"
+        ]
+      },
+      "cartoon-accent": {
+        "role": "primary",
+        "displayName": "Kiln Terracotta",
+        "canonical": "oklch(52% 0.16 40deg)",
+        "tonalRamp": [
+          "oklch(15% 0.040 40deg)",
+          "oklch(25% 0.060 40deg)",
+          "oklch(35% 0.100 40deg)",
+          "oklch(48% 0.152 40deg)",
+          "oklch(60% 0.160 40deg)",
+          "oklch(72% 0.112 40deg)",
+          "oklch(84% 0.064 40deg)",
+          "oklch(95% 0.040 40deg)"
+        ]
+      },
+      "cartoon-paper-dark": {
+        "role": "neutral",
+        "displayName": "Cartoon Paper (dark)",
+        "canonical": "oklch(24% 0.03 50deg)",
+        "tonalRamp": [
+          "oklch(15% 0.007 50deg)",
+          "oklch(25% 0.011 50deg)",
+          "oklch(35% 0.019 50deg)",
+          "oklch(48% 0.028 50deg)",
+          "oklch(60% 0.030 50deg)",
+          "oklch(72% 0.021 50deg)",
+          "oklch(84% 0.012 50deg)",
+          "oklch(95% 0.007 50deg)"
+        ]
+      },
+      "cartoon-ink-dark": {
+        "role": "neutral",
+        "displayName": "Cartoon Ink (dark)",
+        "canonical": "oklch(93% 0.025 85deg)",
+        "tonalRamp": [
+          "oklch(15% 0.006 85deg)",
+          "oklch(25% 0.009 85deg)",
+          "oklch(35% 0.016 85deg)",
+          "oklch(48% 0.024 85deg)",
+          "oklch(60% 0.025 85deg)",
+          "oklch(72% 0.017 85deg)",
+          "oklch(84% 0.010 85deg)",
+          "oklch(95% 0.006 85deg)"
+        ]
+      },
+      "cartoon-accent-dark": {
+        "role": "primary",
+        "displayName": "Kiln Terracotta (dark)",
+        "canonical": "oklch(72% 0.14 45deg)",
+        "tonalRamp": [
+          "oklch(15% 0.035 45deg)",
+          "oklch(25% 0.053 45deg)",
+          "oklch(35% 0.088 45deg)",
+          "oklch(48% 0.133 45deg)",
+          "oklch(60% 0.140 45deg)",
+          "oklch(72% 0.098 45deg)",
+          "oklch(84% 0.056 45deg)",
+          "oklch(95% 0.035 45deg)"
+        ]
+      },
+      "galaxy-paper": {
+        "role": "neutral",
+        "displayName": "Galaxy Paper",
+        "canonical": "oklch(95% 0.015 260deg)",
+        "tonalRamp": [
+          "oklch(15% 0.004 260deg)",
+          "oklch(25% 0.006 260deg)",
+          "oklch(35% 0.009 260deg)",
+          "oklch(48% 0.014 260deg)",
+          "oklch(60% 0.015 260deg)",
+          "oklch(72% 0.010 260deg)",
+          "oklch(84% 0.006 260deg)",
+          "oklch(95% 0.004 260deg)"
+        ]
+      },
+      "galaxy-ink": {
+        "role": "neutral",
+        "displayName": "Galaxy Ink",
+        "canonical": "oklch(20% 0.04 280deg)",
+        "tonalRamp": [
+          "oklch(15% 0.010 280deg)",
+          "oklch(25% 0.015 280deg)",
+          "oklch(35% 0.025 280deg)",
+          "oklch(48% 0.038 280deg)",
+          "oklch(60% 0.040 280deg)",
+          "oklch(72% 0.028 280deg)",
+          "oklch(84% 0.016 280deg)",
+          "oklch(95% 0.010 280deg)"
+        ]
+      },
+      "galaxy-accent": {
+        "role": "primary",
+        "displayName": "Lantern Amber",
+        "canonical": "oklch(50% 0.15 65deg)",
+        "tonalRamp": [
+          "oklch(15% 0.037 65deg)",
+          "oklch(25% 0.056 65deg)",
+          "oklch(35% 0.094 65deg)",
+          "oklch(48% 0.142 65deg)",
+          "oklch(60% 0.150 65deg)",
+          "oklch(72% 0.105 65deg)",
+          "oklch(84% 0.060 65deg)",
+          "oklch(95% 0.037 65deg)"
+        ]
+      },
+      "galaxy-paper-dark": {
+        "role": "neutral",
+        "displayName": "Galaxy Paper (dark)",
+        "canonical": "oklch(12% 0.03 280deg)",
+        "tonalRamp": [
+          "oklch(15% 0.007 280deg)",
+          "oklch(25% 0.011 280deg)",
+          "oklch(35% 0.019 280deg)",
+          "oklch(48% 0.028 280deg)",
+          "oklch(60% 0.030 280deg)",
+          "oklch(72% 0.021 280deg)",
+          "oklch(84% 0.012 280deg)",
+          "oklch(95% 0.007 280deg)"
+        ]
+      },
+      "galaxy-ink-dark": {
+        "role": "neutral",
+        "displayName": "Galaxy Ink (dark)",
+        "canonical": "oklch(94% 0.012 280deg)",
+        "tonalRamp": [
+          "oklch(15% 0.003 280deg)",
+          "oklch(25% 0.005 280deg)",
+          "oklch(35% 0.007 280deg)",
+          "oklch(48% 0.011 280deg)",
+          "oklch(60% 0.012 280deg)",
+          "oklch(72% 0.008 280deg)",
+          "oklch(84% 0.005 280deg)",
+          "oklch(95% 0.003 280deg)"
+        ]
+      },
+      "galaxy-accent-dark": {
+        "role": "primary",
+        "displayName": "Lantern Amber (dark)",
+        "canonical": "oklch(82% 0.14 80deg)",
+        "tonalRamp": [
+          "oklch(15% 0.035 80deg)",
+          "oklch(25% 0.053 80deg)",
+          "oklch(35% 0.088 80deg)",
+          "oklch(48% 0.133 80deg)",
+          "oklch(60% 0.140 80deg)",
+          "oklch(72% 0.098 80deg)",
+          "oklch(84% 0.056 80deg)",
+          "oklch(95% 0.035 80deg)"
+        ]
+      },
+      "terminal-paper": {
+        "role": "neutral",
+        "displayName": "Terminal Paper",
+        "canonical": "oklch(96% 0.012 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.003 150deg)",
+          "oklch(25% 0.005 150deg)",
+          "oklch(35% 0.007 150deg)",
+          "oklch(48% 0.011 150deg)",
+          "oklch(60% 0.012 150deg)",
+          "oklch(72% 0.008 150deg)",
+          "oklch(84% 0.005 150deg)",
+          "oklch(95% 0.003 150deg)"
+        ]
+      },
+      "terminal-ink": {
+        "role": "neutral",
+        "displayName": "Terminal Ink",
+        "canonical": "oklch(22% 0.03 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.007 150deg)",
+          "oklch(25% 0.011 150deg)",
+          "oklch(35% 0.019 150deg)",
+          "oklch(48% 0.028 150deg)",
+          "oklch(60% 0.030 150deg)",
+          "oklch(72% 0.021 150deg)",
+          "oklch(84% 0.012 150deg)",
+          "oklch(95% 0.007 150deg)"
+        ]
+      },
+      "terminal-accent": {
+        "role": "primary",
+        "displayName": "Phosphor Green",
+        "canonical": "oklch(50% 0.17 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.043 150deg)",
+          "oklch(25% 0.064 150deg)",
+          "oklch(35% 0.106 150deg)",
+          "oklch(48% 0.162 150deg)",
+          "oklch(60% 0.170 150deg)",
+          "oklch(72% 0.119 150deg)",
+          "oklch(84% 0.068 150deg)",
+          "oklch(95% 0.043 150deg)"
+        ]
+      },
+      "terminal-paper-dark": {
+        "role": "neutral",
+        "displayName": "Terminal Paper (dark)",
+        "canonical": "oklch(13% 0.012 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.003 150deg)",
+          "oklch(25% 0.005 150deg)",
+          "oklch(35% 0.007 150deg)",
+          "oklch(48% 0.011 150deg)",
+          "oklch(60% 0.012 150deg)",
+          "oklch(72% 0.008 150deg)",
+          "oklch(84% 0.005 150deg)",
+          "oklch(95% 0.003 150deg)"
+        ]
+      },
+      "terminal-ink-dark": {
+        "role": "neutral",
+        "displayName": "Terminal Ink (dark)",
+        "canonical": "oklch(90% 0.05 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.013 150deg)",
+          "oklch(25% 0.019 150deg)",
+          "oklch(35% 0.031 150deg)",
+          "oklch(48% 0.048 150deg)",
+          "oklch(60% 0.050 150deg)",
+          "oklch(72% 0.035 150deg)",
+          "oklch(84% 0.020 150deg)",
+          "oklch(95% 0.013 150deg)"
+        ]
+      },
+      "terminal-accent-dark": {
+        "role": "primary",
+        "displayName": "Phosphor Green (dark)",
+        "canonical": "oklch(80% 0.2 150deg)",
+        "tonalRamp": [
+          "oklch(15% 0.050 150deg)",
+          "oklch(25% 0.075 150deg)",
+          "oklch(35% 0.125 150deg)",
+          "oklch(48% 0.190 150deg)",
+          "oklch(60% 0.200 150deg)",
+          "oklch(72% 0.140 150deg)",
+          "oklch(84% 0.080 150deg)",
+          "oklch(95% 0.050 150deg)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name as the statement on / in vibes; per-vibe display face."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The name on the CV sheet."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "CV section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "CV and prose, 1rem / 1.6."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, corner controls, contact labels, segmented options."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Scene tooltips, rail labels, the clock."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-band",
+        "value": "0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 8%, transparent)",
+        "purpose": "Under the pinned header band once scrolled."
+      },
+      {
+        "name": "drawer",
+        "value": "var(--space-3xs) 0 var(--space-lg) color-mix(in oklch, var(--color-ink) 14%, transparent)",
+        "purpose": "Mobile drawer edge over the dimmed page."
+      },
+      {
+        "name": "photo-ring",
+        "value": "0 0 0 var(--space-3xs) var(--color-paper), 0 0 0 calc(var(--space-3xs) + 1px) var(--color-rule)",
+        "purpose": "The CV portrait ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default for state changes and reveals."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "purpose": "Exits."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Moves between two rests."
+      },
+      {
+        "name": "dur-micro",
+        "value": "120ms",
+        "purpose": "Hover and colour changes."
+      },
+      {
+        "name": "dur-short",
+        "value": "220ms",
+        "purpose": "Drawer, header band, project cross-fade."
+      },
+      {
+        "name": "dur-long",
+        "value": "420ms",
+        "purpose": "The page-load reveal."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "scene-zoom-buttons",
+        "value": "40rem"
+      },
+      {
+        "name": "about-rail",
+        "value": "60rem"
+      },
+      {
+        "name": "corner-fold",
+        "value": "48rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "The call-to-action voice: a word, an arrow, a 1px underline. No box.",
+      "html": "<a class=\"ds-link\" href=\"#\">Read the CV \u2192</a>",
+      "css": ".ds-link{color:var(--color-ink,oklch(20% 0.02 250deg));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;white-space:nowrap;transition:text-decoration-color 120ms cubic-bezier(0.16,1,0.3,1)}.ds-link:hover{text-decoration-color:var(--color-accent,oklch(48% 0.14 250deg));text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid var(--color-focus,oklch(48% 0.14 250deg));outline-offset:2px}.ds-link:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Two words, no box: muted until hovered; the current page is ink, underlined in the accent.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-current\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">About</a></nav>",
+      "css": ".ds-nav{display:flex;gap:0.25rem;font-family:ui-sans-serif,system-ui,sans-serif}.ds-nav-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:6px;color:var(--color-muted,oklch(46% 0.015 250deg));font-size:0.875rem;font-weight:500;text-decoration:none;transition:color 120ms cubic-bezier(0.16,1,0.3,1)}.ds-nav-link:hover{color:var(--color-ink,oklch(20% 0.02 250deg))}.ds-nav-link:focus-visible{outline:2px solid var(--color-focus,oklch(48% 0.14 250deg));outline-offset:-2px}.ds-nav-link:active{transform:translateY(1px)}.ds-nav-link.is-current{color:var(--color-ink,oklch(20% 0.02 250deg));font-weight:600;text-decoration:underline 2px var(--color-accent,oklch(48% 0.14 250deg));text-underline-offset:0.45em}"
+    },
+    {
+      "name": "Corner Controls",
+      "kind": "custom",
+      "refersTo": "corner-control",
+      "description": "Look, light/dark and language in one row of small frosted controls, bottom-left; folds behind one toggle below 48rem.",
+      "html": "<div class=\"ds-corner\"><button class=\"ds-corner-btn\" aria-label=\"Switch look\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/></svg></button><button class=\"ds-corner-btn\" aria-label=\"Dark mode\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/></svg></button><div class=\"ds-corner-seg\"><a href=\"#\" class=\"is-current\">VI</a><a href=\"#\">EN</a></div></div>",
+      "css": ".ds-corner{display:flex;align-items:center;gap:0.5rem;font-family:ui-sans-serif,system-ui,sans-serif}.ds-corner-btn,.ds-corner-seg{height:2.25rem;border:1px solid var(--color-rule,oklch(86% 0.006 250deg));border-radius:6px;color:var(--color-muted,oklch(46% 0.015 250deg));background:color-mix(in oklch,var(--color-paper,oklch(99% 0.003 250deg)) 85%,transparent);backdrop-filter:blur(8px)}.ds-corner-btn{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;padding:0;cursor:pointer;transition:color 120ms,border-color 120ms}.ds-corner-btn:hover{color:var(--color-ink,oklch(20% 0.02 250deg));border-color:var(--color-accent,oklch(48% 0.14 250deg))}.ds-corner-seg{display:inline-flex;padding:0.25rem;gap:0.25rem}.ds-corner-seg>a{display:inline-flex;align-items:center;padding:0 0.75rem;border-radius:6px;color:inherit;font-size:0.875rem;font-weight:600;text-decoration:none}.ds-corner-seg>a.is-current{background:var(--color-ink,oklch(20% 0.02 250deg));color:var(--color-paper,oklch(99% 0.003 250deg))}.ds-corner-seg>a:not(.is-current):hover{color:var(--color-ink,oklch(20% 0.02 250deg))}.ds-corner-btn:focus-visible,.ds-corner-seg>a:focus-visible{outline:2px solid var(--color-focus,oklch(48% 0.14 250deg));outline-offset:2px}.ds-corner-btn:active,.ds-corner-seg>a:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Segmented Radio",
+      "kind": "chip",
+      "refersTo": "seg-option",
+      "description": "Trip vehicle and view pickers; the checked option is an ink fill.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><label class=\"ds-seg-option\"><input class=\"ds-seg-input\" type=\"radio\" name=\"v\" checked>Motorbike</label><label class=\"ds-seg-option\"><input class=\"ds-seg-input\" type=\"radio\" name=\"v\">Car</label><label class=\"ds-seg-option\"><input class=\"ds-seg-input\" type=\"radio\" name=\"v\">Coach</label></div>",
+      "css": ".ds-seg{display:inline-flex;gap:0.25rem;font-family:ui-sans-serif,system-ui,sans-serif;color:var(--color-ink,oklch(20% 0.02 250deg))}.ds-seg-option{position:relative;display:grid;place-items:center;min-height:44px;padding:0 1rem;border-radius:6px;font-size:0.875rem;white-space:nowrap;cursor:pointer;transition:background-color 120ms,color 120ms}.ds-seg-input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.ds-seg-option:hover{background:var(--color-paper-2,oklch(96% 0.004 250deg))}.ds-seg-option:active{transform:translateY(1px)}.ds-seg-option:has(.ds-seg-input:checked){background:var(--color-ink,oklch(20% 0.02 250deg));color:var(--color-paper,oklch(99% 0.003 250deg));font-weight:600}.ds-seg-option:has(.ds-seg-input:focus-visible){outline:2px solid var(--color-focus,oklch(48% 0.14 250deg));outline-offset:2px}"
+    },
+    {
+      "name": "Print Button",
+      "kind": "button",
+      "refersTo": "button-print",
+      "description": "The CV print action: a small outlined pill, secondary to the sheet.",
+      "html": "<a class=\"ds-print\" href=\"#\">Print / Save as PDF</a>",
+      "css": ".ds-print{display:inline-flex;align-items:center;min-height:2.25rem;padding:0 1rem;font-family:ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:500;border:1px solid var(--color-ink,oklch(20% 0.02 250deg));border-radius:6px;color:var(--color-ink,oklch(20% 0.02 250deg));text-decoration:none;transition:background-color 120ms,transform 120ms}.ds-print:hover{background:color-mix(in oklch,var(--color-ink,oklch(20% 0.02 250deg)) 8%,transparent)}.ds-print:focus-visible{outline:2px solid var(--color-accent,oklch(48% 0.14 250deg));outline-offset:2px}.ds-print:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "CV Section",
+      "kind": "card",
+      "refersTo": "cv-sheet",
+      "description": "A rule-separated section of the one-page CV sheet.",
+      "html": "<section class=\"ds-cv\"><h2>Experience</h2><h3>Senior Backend Software Engineer</h3><p class=\"ds-cv-meta\">FireGroup Technology \u00b7 2021 \u2013 now</p><p>Backend services, analytics and reporting, third-party integrations.</p></section>",
+      "css": ".ds-cv{max-width:56rem;padding:2rem 0;border-top:1px solid var(--color-rule,oklch(86% 0.006 250deg));color:var(--color-ink,oklch(20% 0.02 250deg));font-family:ui-sans-serif,system-ui,sans-serif;font-size:1rem;line-height:1.6}.ds-cv h2{margin:0 0 1rem;font-size:1.5625rem;font-weight:700;line-height:1.2}.ds-cv h3{margin:0;font-size:1.25rem;font-weight:700;line-height:1.3}.ds-cv-meta{margin:0 0 0.5rem;color:var(--color-muted,oklch(46% 0.015 250deg));font-size:0.875rem}.ds-cv p{margin:0 0 0.5rem}"
+    },
+    {
+      "name": "Glass Panel",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Vibes and trip panels over the 3D scene: 50% paper, blurred, the scene showing through.",
+      "html": "<div class=\"ds-glass\"><p class=\"ds-glass-kicker\"><span class=\"ds-dot\"></span>03 \u00b7 Skills</p><p>Backend, databases, integrations.</p></div>",
+      "css": ".ds-glass{max-width:28rem;padding:1.5rem;border-radius:12px;background:color-mix(in oklch,var(--color-paper,oklch(96% 0.03 85deg)) 50%,transparent);backdrop-filter:blur(18px) saturate(1.3);color:var(--color-ink,oklch(28% 0.04 50deg));font-family:ui-sans-serif,system-ui,sans-serif}.ds-glass-kicker{display:flex;align-items:center;gap:0.5rem;margin:0 0 0.5rem;font-size:0.875rem;font-weight:600}.ds-dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--color-accent,oklch(52% 0.16 40deg))}@media (prefers-reduced-transparency: reduce){.ds-glass{background:var(--color-paper,oklch(96% 0.03 85deg));backdrop-filter:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Plain Paper, Hidden Worlds",
+    "overview": "The front door is a sheet of paper: a one-page CV a recruiter reads in seconds, set in the\nsystem font on near-white (or near-black) neutral ground, with one restrained blue accent and\nno motion. Behind it, one switch away, are three whole painted worlds rendered in three.js.\nThe paper never borrows from the worlds; the worlds never compromise the paper.\n\nThe site runs three **looks**, chosen at runtime by `html[data-mode]` (`app/stores/theme.ts`,\nmirrored to a `mode` cookie so the server renders the right one):\n\n- `cv`: **the default.** Neutral paper, system fonts, 6px corners, no scene, no motion, no glass.\n  `<html>` carries no `data-vibe`, so no vibe rule reaches it. `/` is a short intro\n  (`app/components/cv/Intro.vue`), `/about` the one-page sheet (`app/components/cv/Sheet.vue`)\n  with a print stylesheet (`app/assets/css/print.css`).\n- `classic`: the pre-three.js v3.0.0 look, kept as it was. Tailwind's stock gray and blue ramps,\n  system fonts, 4px corners, an unpinned header, no scene, no motion. `/` is\n  `app/components/classic/Home.vue`, `/about` is `app/components/classic/About.vue`; other pages\n  are the shared markup under classic tokens. It predates this system: the rules below do not restyle it.\n- `vibes`: three worlds selected by `html[data-vibe]`, in this order: **cartoon** (the default\n  vibe; playful vintage diorama, Ghibli-painterly), **galaxy** (atmospheric storybook space),\n  **terminal** (the coding vibe, last).\n\nLight/dark follows the OS in cv and classic and the clock in UTC+7 in vibes\n(`app/utils/vnTime.ts`, night 18:00\u201306:00), until the visitor picks one with the corner switch:\nthat choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every look.\nEvery look and vibe ships both schemes.",
+    "keyCharacteristics": [
+      "Paper first: the default look is quiet, fast, printable, and effect-free.",
+      "Words carry the action: underlined links, no filled buttons on profile pages.",
+      "One accent per look, used on \u22643% of any viewport.",
+      "Hue never moves between light and dark; only lightness and chroma.",
+      "The worlds are opt-in and whole: their scene, fonts, and palette arrive together."
+    ],
+    "rules": [
+      {
+        "name": "The Three Percent Rule",
+        "body": "The accent covers \u22643% of any viewport: the active rail dot, skill-level dots, link underlines, focus rings, the prompt glyph. Never a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Hue Rule",
+        "body": "Light and dark of the same look share a hue; only lightness and chroma move. `tokens.css` is OKLCH only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent-On-Glass Rule",
+        "body": "Small accent-coloured text does not survive glass at AA: on panels the accent is a dot or a rule beside ink text, never the text itself.",
+        "section": "colors"
+      },
+      {
+        "name": "The Roman Heading Rule",
+        "body": "Headings are always roman, never italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Webfont-On-Paper Rule",
+        "body": "cv and classic make no Google Fonts requests; webfonts belong to the vibes.",
+        "section": "typography"
+      },
+      {
+        "name": "The See-Through Rule",
+        "body": "Glass stays 50\u201370% opaque. A failing contrast test is fixed in the text colour, never by thickening the panel.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Line Rule",
+        "body": "Header, drawer, and bars separate by fill or a soft shadow, never a hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass-Only-Over-Scene Rule",
+        "body": "Glass and the veil exist only over the three.js scene; paper pages have none.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep cv the default and free of webfonts, three.js, glass, and animation.",
+      "Do use the tokens in `app/assets/css/tokens.css` (canonical export) and the `@theme inline` block in `main.css`; never raw values.",
+      "Do keep the accent to \u22643% of the viewport, as dots, underlines, and focus rings.",
+      "Do keep glass panels at 50\u201370% opacity with blur, and measure text on them over the page ground.",
+      "Do separate chrome with fill or a soft shadow.",
+      "Do share across pages: the header shell, the corner controls, the single-line footer, the tokens, the active look's fonts, and the link voice.",
+      "Do keep job titles, product names, technical terms, vibe names, the quote and the footer credit in English in Vietnamese pages; mark text in another language with its own `lang`.",
+      "Do name classes in kebab-case (`stop-panel`, `rail-dot`); stylelint rejects BEM `__` / `--`.",
+      "Do honour `prefers-reduced-motion` and `prefers-reduced-transparency` in every scene and surface."
+    ],
+    "donts": [
+      "Don't restyle the classic look; it is preserved as v3.0.0 shipped it.",
+      "Don't use filled buttons on the profile pages.",
+      "Don't thicken a panel past 70% to pass a contrast test.",
+      "Don't draw a hairline between the header, drawer or bars and the content.",
+      "Don't set small accent-coloured text on glass.",
+      "Don't italicise headings.",
+      "Don't add tooltips beyond a hovered 3D object's name; success stays silent.",
+      "Don't draw map data from Google."
+    ]
+  }
+}

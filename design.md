@@ -1,110 +1,385 @@
-# Design — qdjr.me
+---
+name: qdjr.me
+description: A backend engineer's plain CV up front, three painted worlds one switch away.
+colors:
+  cv-paper: "oklch(99% 0.003 250deg)"
+  cv-paper-2: "oklch(96% 0.004 250deg)"
+  cv-rule: "oklch(86% 0.006 250deg)"
+  cv-muted: "oklch(46% 0.015 250deg)"
+  cv-ink: "oklch(20% 0.02 250deg)"
+  cv-accent: "oklch(48% 0.14 250deg)"
+  cv-paper-dark: "oklch(16% 0.015 250deg)"
+  cv-paper-2-dark: "oklch(20% 0.018 250deg)"
+  cv-rule-dark: "oklch(32% 0.02 250deg)"
+  cv-muted-dark: "oklch(70% 0.02 250deg)"
+  cv-ink-dark: "oklch(93% 0.01 250deg)"
+  cv-accent-dark: "oklch(76% 0.12 250deg)"
+  cartoon-paper: "oklch(96% 0.03 85deg)"
+  cartoon-ink: "oklch(28% 0.04 50deg)"
+  cartoon-accent: "oklch(52% 0.16 40deg)"
+  cartoon-paper-dark: "oklch(24% 0.03 50deg)"
+  cartoon-ink-dark: "oklch(93% 0.025 85deg)"
+  cartoon-accent-dark: "oklch(72% 0.14 45deg)"
+  galaxy-paper: "oklch(95% 0.015 260deg)"
+  galaxy-ink: "oklch(20% 0.04 280deg)"
+  galaxy-accent: "oklch(50% 0.15 65deg)"
+  galaxy-paper-dark: "oklch(12% 0.03 280deg)"
+  galaxy-ink-dark: "oklch(94% 0.012 280deg)"
+  galaxy-accent-dark: "oklch(82% 0.14 80deg)"
+  terminal-paper: "oklch(96% 0.012 150deg)"
+  terminal-ink: "oklch(22% 0.03 150deg)"
+  terminal-accent: "oklch(50% 0.17 150deg)"
+  terminal-paper-dark: "oklch(13% 0.012 150deg)"
+  terminal-ink-dark: "oklch(90% 0.05 150deg)"
+  terminal-accent-dark: "oklch(80% 0.2 150deg)"
+typography:
+  display:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, roboto, sans-serif"
+    fontSize: "clamp(2.75rem, 5vw + 1rem, 5.25rem)"
+    fontWeight: 700
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, roboto, sans-serif"
+    fontSize: "2.4414rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, roboto, sans-serif"
+    fontSize: "1.5625rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  body:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, roboto, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+  mono:
+    fontFamily: "ui-monospace, sfmono-regular, menlo, consolas, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+rounded:
+  cv: "6px"
+  classic: "0.25rem"
+  galaxy-card: "8px"
+  cartoon-card: "12px"
+  pill: "999px"
+  terminal: "0"
+spacing:
+  3xs: "0.25rem"
+  2xs: "0.5rem"
+  xs: "0.75rem"
+  sm: "1rem"
+  md: "1.5rem"
+  lg: "2rem"
+  xl: "3rem"
+  2xl: "4.5rem"
+  3xl: "7rem"
+components:
+  link:
+    textColor: "{colors.cv-ink}"
+  nav-link:
+    textColor: "{colors.cv-muted}"
+    typography: "{typography.label}"
+    height: "2.75rem"
+    padding: "0 1rem"
+  nav-link-current:
+    textColor: "{colors.cv-ink}"
+  corner-control:
+    textColor: "{colors.cv-muted}"
+    rounded: "{rounded.cv}"
+    height: "2.25rem"
+    width: "2.25rem"
+  corner-seg-current:
+    backgroundColor: "{colors.cv-ink}"
+    textColor: "{colors.cv-paper}"
+    rounded: "{rounded.cv}"
+    padding: "0 0.75rem"
+  seg-option:
+    textColor: "{colors.cv-ink}"
+    rounded: "{rounded.cv}"
+    height: "44px"
+    padding: "0 1rem"
+  seg-option-checked:
+    backgroundColor: "{colors.cv-ink}"
+    textColor: "{colors.cv-paper}"
+  button-print:
+    textColor: "{colors.cv-ink}"
+    rounded: "{rounded.cv}"
+    height: "2.25rem"
+    padding: "0 1rem"
+  cv-sheet:
+    backgroundColor: "{colors.cv-paper}"
+    textColor: "{colors.cv-ink}"
+    typography: "{typography.body}"
+    width: "56rem"
+---
 
-A locked design system for this app. Every page redesign reads this file before
-emitting code. Extend or amend this file when the system needs to grow.
+# Design System: qdjr.me
 
-## Genre
-Three **modes** selected at runtime by `html[data-mode]` (store: `app/stores/theme.ts`, mirrored to a `mode` cookie):
-- `classic` — the pre-three.js v3.0.0 look. Tailwind's stock gray and blue ramps (`tokens.css`, `[data-mode="classic"]`), the system font stack, 4 px radii, an unpinned header with no pill fill, no scene, no motion; light/dark follows the OS `prefers-color-scheme`. `/` is `components/classic/Home.vue`, `/about` is `components/classic/About.vue`; every other page is the shared markup under the classic tokens. It predates this design system and is kept as it was: the rules below do not restyle it.
-- `cv` — **the default** (the page shell carries `data-mode="cv"`): the plain CV. Neutral paper, the system font stack, 6 px radii, no scene, no motion, no glass; light/dark follows the OS `prefers-color-scheme`. `<html>` carries no `data-vibe`, so nothing below applies.
-- `vibes` — the three named variants below, selected by `html[data-vibe]`, in this order — **cartoon is the default vibe**, the coding vibe last:
-- `cartoon` — playful (vintage diorama register)
-- `galaxy` — atmospheric
-- `terminal` — atmospheric / terminal cluster (the coding vibe)
+## Overview
 
-Light/dark follows the clock in UTC+7 in vibes mode (`app/utils/vnTime.ts`, night = 18:00–06:00)
-and the OS scheme in classic and cv mode, until the visitor picks one with the corner switch: that
-choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every mode. Every variant ships both modes.
+**Creative North Star: "Plain Paper, Hidden Worlds"**
 
-## Chrome
-- Header: logo, the search field (hairline, the menu's height) and two text links, Blog and About; the current page is ink, underlined in the accent. No box round them. Pinned (cv, vibes): clear at the top of the page; once scrolled, a frosted band (85 % page ground, blur) with a soft shadow under it (no line), spanning the viewport.
-- Bottom-left corner (`CornerControls.vue`): the settings in one row of small frosted controls: the look (classic → cv → vibes), light/dark, and the language as a VI | EN pair with the current one filled.
+The front door is a sheet of paper: a one-page CV a recruiter reads in seconds, set in the
+system font on near-white (or near-black) neutral ground, with one restrained blue accent and
+no motion. Behind it, one switch away, are three whole painted worlds rendered in three.js.
+The paper never borrows from the worlds; the worlds never compromise the paper.
 
-## Macrostructure family
-- `/` (profile): **Marquee Hero** — the name is the statement; the three.js canvas is the fold background.
-- `/about`: **Narrative Workflow** — 17 numbered stops (`00`–`16`: hello · skills · four career stages · one per project · contact), opaque paper panels over the canvas, N3 side rail ≥ 60 rem.
-- Blog / content pages and the `/trips` list: unchanged layout, retinted by tokens, read straight over the vibe scene behind the veil (§ Surfaces) — no panel, as on `/`.
-- `/trips`: **Long Document** list — one row per trip with the real road drawn as a small accent SVG (hand-built from the data), title, summary, stops · distance · vehicles, a `.link`.
-- `/trips` is not in the menu: it is reached by link only (still being tried out). It opens with the trip planner form (origin + stops picked from suggestions, vehicle; `TripPlanner.vue`), above the curated list.
-- `/trips/plan`: the trip page's layout for a visitor's own trip (`TripView.vue`, shared with `/trips/[slug]`); while the road is found, the same glass panel with a seconds counter.
-- `/trips/[slug]`: **Marquee Hero** — the trip scene is the statement; one glass panel (vehicle and view pickers as segmented radios, distance · estimated time, the motorbike detour note, itinerary on a vertical line — each place a button that drives the vehicle there — with the current place marked by an accent dot, a status line with "Drive on" while parked) left on wide screens, below a 42svh window onto the scene on phones.
+The site runs three **looks**, chosen at runtime by `html[data-mode]` (`app/stores/theme.ts`,
+mirrored to a `mode` cookie so the server renders the right one):
 
-## Theme
-Tokens live in `app/assets/css/tokens.css`. Per vibe (light / dark):
+- `cv`: **the default.** Neutral paper, system fonts, 6px corners, no scene, no motion, no glass.
+  `<html>` carries no `data-vibe`, so no vibe rule reaches it. `/` is a short intro
+  (`app/components/cv/Intro.vue`), `/about` the one-page sheet (`app/components/cv/Sheet.vue`)
+  with a print stylesheet (`app/assets/css/print.css`).
+- `classic`: the pre-three.js v3.0.0 look, kept as it was. Tailwind's stock gray and blue ramps,
+  system fonts, 4px corners, no fill behind the header's own controls, no scene, no motion. `/` is
+  `app/components/classic/Home.vue`, `/about` is `app/components/classic/About.vue`; other pages
+  are the shared markup under classic tokens. It predates this system: the rules below do not restyle it.
+- `vibes`: three worlds selected by `html[data-vibe]`, in this order: **cartoon** (the default
+  vibe; playful vintage diorama, Ghibli-painterly), **galaxy** (atmospheric storybook space),
+  **terminal** (the coding vibe, last).
 
-| | terminal | cartoon | galaxy |
-| --- | --- | --- | --- |
-| paper | oklch(96% 0.012 150deg) / oklch(13% 0.012 150deg) | oklch(96% 0.03 85deg) / oklch(24% 0.03 50deg) | oklch(95% 0.015 260deg) / oklch(12% 0.03 280deg) |
-| ink | oklch(22% 0.03 150deg) / oklch(90% 0.05 150deg) | oklch(28% 0.04 50deg) / oklch(93% 0.025 85deg) | oklch(20% 0.04 280deg) / oklch(94% 0.012 280deg) |
-| accent | oklch(50% 0.17 150deg) / oklch(80% 0.2 150deg) | oklch(52% 0.16 40deg) / oklch(72% 0.14 45deg) | oklch(50% 0.15 65deg) / oklch(82% 0.14 80deg) |
+Light/dark follows the OS in cv and classic and the clock in UTC+7 in vibes
+(`app/utils/vnTime.ts`, night 18:00–06:00), until the visitor picks one with the corner switch:
+that choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every look.
+Every look and vibe ships both schemes.
 
-Accent ≤ 3 % of any viewport: the active rail dot, skill-level dots, link underlines, focus rings, the prompt glyph.
-Tailwind `gray-*` / `blue-*` utilities are remapped to the vibe ramps in `main.css` (`@theme inline`).
+**Key Characteristics:**
+- Paper first: the default look is quiet, fast, printable, and effect-free.
+- Words carry the action: underlined links, no filled buttons on profile pages.
+- One accent per look, used on ≤3% of any viewport.
+- Hue never moves between light and dark; only lightness and chroma.
+- The worlds are opt-in and whole: their scene, fonts, and palette arrive together.
 
-## Typography (2+1)
-- terminal: JetBrains Mono 400/700 for everything (single-font by design).
-- cartoon: display Fraunces 700 (SOFT 100, WONK 1) · body Bricolage Grotesque 400/600.
-- galaxy: display Chakra Petch 600 (Tomorrow has no Vietnamese subset) · body Geist 400/600 · outlier Geist Mono (rail labels, clock).
-- Headings are always roman. Display: `clamp(2.75rem, 5vw + 1rem, 5.25rem)`, tracking −0.03em.
+## Colors
 
-## Surfaces
-- Journey panels on `/about` and the trip itinerary panel are frosted glass (opacity kept within 50–70 %, user call 2026-10-03): `color-mix(in oklch, var(--color-paper) 50%, transparent)` + `backdrop-filter: blur(18px) saturate(1.3)` — the scene shows through clearly; solid paper without backdrop-filter support or under `prefers-reduced-transparency`.
-- Pages without panels of their own (blog, trips list, search, legacy, tags, categories) have no surface at all: a full-screen **veil** (`.scene-veil`, between canvas and content) lays 50 % of the body ground (gray-50 / gray-900, which the blog's text colours were tuned on) over the scene and blurs it 6 px; 85 % without blur support, solid under `prefers-reduced-transparency`.
-- Contrast: the scene behind glass or veil is blurred and painted in the page's light/dark register, so text on it is measured over the page ground, as text drawn straight on `/` always was (`e2e/contrast.spec.ts`). Glass and the veil are allowed nowhere else.
-- Small accent-coloured text does not survive glass at AA: on panels the accent is carried by a dot or rule beside ink text.
+Each look owns one neutral ramp and one accent, all OKLCH; light and dark share the hue.
 
-## Spacing
-4-pt named scale `--space-3xs … --space-3xl` in `tokens.css`. Pages use tokens, never raw values.
+### Primary
+- **Ledger Blue** (`cv-accent` / `cv-accent-dark`): the cv accent. Link underlines on hover,
+  the current nav page's underline, focus rings. Never a fill.
+- **Kiln Terracotta** (`cartoon-accent` / `-dark`): the cartoon accent; rail dots, skill dots, underlines.
+- **Lantern Amber** (`galaxy-accent` / `-dark`): the galaxy accent, a warm star against cool violet.
+- **Phosphor Green** (`terminal-accent` / `-dark`): the terminal accent; also the prompt glyph and the `--` nav flags.
 
-## Motion
-- Easings `--ease-out`, `--ease-in`, `--ease-in-out`; durations 120 / 220 / 420 ms.
-- DOM: one page-load reveal (`.reveal`), hover underline, terminal caret. No parallax, no scroll-scrubbed DOM.
-- Scene: continuous rAF; camera eases to the active stop (`approach`, speed 3). Pointer sway ≤ 1.2 units.
-- Cartoon: a train loops the diorama island on `/`; on `/about` it runs to the centred stop's station (braking curve) in the reader's direction — forward to a later stop or on arrival from `/`, backwards to an earlier one, the long way round if need be (scrolling down never sends it backwards) with a chase camera that frames the station beside the text panel (above it on phones). Reduced motion parks it instantly.
-- Cartoon is Ghibli-painterly: painted sky dome (the island floats in open sky), instanced cumulus clouds, wind sway on tree crowns and meadow grass, petals by day and fireflies at night. All of it freezes under reduced motion.
-- Cartoon landscape (map in `app/scenes/cartoon/layout.ts`, kept off the track and stations by `test/cartoonLayout.spec.ts`): a lake inside the loop with a sandy shore and ducks paddling round it; a river out of the lake, glints drifting downstream, under a red arch bridge that carries the track (the ballast gives way to a plank deck), then over the island's edge as a waterfall pouring into the open sky; two rounded hills with rock tops; four cottages whose chimneys breathe slow smoke; sheep grazing; a flock of birds wheeling overhead by day; a dense forest; the island's cut face in earth layers; snow-capped peaks on floating rocks far behind it, low on the horizon. The train is a locomotive, its tender and four carriages.
-- Galaxy: each `/about` section is a body of the solar system (the Sun for Hello, then planets); the camera glides to it and rides along its orbit. Projects is Earth with ten orbiters (moon, satellites, a station, meteors, probes); picking one zooms onto it and a shooting star passes it. Ambient shooting stars every few seconds. Bodies are painted procedurally in a storybook style (shaders, no image files): Earth with oceans, continents, ice caps, clouds and atmosphere; banded Jupiter with its red spot; ringed lavender Saturn; red Mars; swirled Venus; cratered Mercury; blue Neptune; a churning sun with a soft corona; cyan orbits. Earth's orbiters are illustrated spacecraft (gridded solar panels, gold foil, dishes) plus a cratered moon and an ember-tailed meteor.
-- Terminal: the `/about` journey is a system-design map floating over the flowing grid — client (Hello), api-gateway (Skills), one service per career stage, the k8s cluster whose pods are the projects, the contact queue. Request packets flow along the wires and burst along the wire just travelled; the camera glides node to node; picking a project zooms onto its pod. Labels are technical names, identical in both languages.
-- Trips: whatever the vibe, a trip page draws the cartoon board (same kit, sky and clouds) for **one vehicle per trip**, picked on the page (motorbike · car · coach); each has its own road from Valhalla (a motorbike stays off expressways). The board is a diorama block of the **real land**: an elevation grid over the whole board (plains, plateaus, mountains; the seabed under a flat sea with a sandy coast and bobbing boats; named lakes at their level), a corridor levelled to the road, earth walls round the edge. The road is grey with a dashed centre line, expressways wider and darker with a double line, bridges have railings and piers over a meandering river cut into the ground, tunnels a stone portal at each end, a mound over them and a dark bore inside, mountain passes red-and-white guard posts; towns the road passes are lined with blocks of buildings, every stop is a little town. What grows follows the land: pines above 850 m, coconut palms on the coast, round broadleaf trees elsewhere, rice paddies on flat lowland beside the road, rocks on steep mountainsides. Named bridges, tunnels and towns are stretched to a visible length (spans.ts). Passes and sights get a bobbing pin; every place gets a mono label, nearby labels stack upwards.
-- City trips (a road mostly in town): paved ground, blocks of buildings of every height, a few trees, no paddies; landmarks along the street are its places.
-- Trip motion: the vehicle drives on its own on a loop — eases into every place, waits there, at most 10 s between two places, tilts with the slope. Clicking a place in the itinerary (a button) or a town or pin in the scene drives it there (turning round to go back) and parks it; "Drive on" resumes the loop from that place. Two views, a segmented radio: **Overview** (chase camera that keeps the vehicle right of the panel) and **Driver's seat** (eye height per vehicle, looking down the road, wider lens, closer haze; the vehicle model hides). The itinerary follows the vehicle (`aria-current="step"`). Reduced motion parks it at the start and jumps to picked places.
-- Projects: one `/about` stop with a grouped picker (employer → project). Switching cross-fades the detail (opacity + 6 px, `--dur-short`); the rail shows a small sub-dot per project; the cartoon chase camera slides to the picked billboard in the project yard.
-- `prefers-reduced-motion: reduce`: the scene renders one frame per state change; reveals are a 150 ms fade; anchor jumps are instant.
+### Neutral
+- **Sheet White / Sheet Night** (`cv-paper`, `cv-paper-dark`): the cv page ground.
+- **Margin Grey** (`cv-paper-2`): hover fills and secondary grounds.
+- **Hairline** (`cv-rule`): section rules on the CV sheet and the corner controls' 1px edge.
+- **Pencil** (`cv-muted`): labels, roles, inactive nav and controls.
+- **Ink** (`cv-ink`): body text and the filled state of a selected segment.
+- Each vibe carries the same five roles (`paper`, `paper-2`, `rule`, `muted`, `ink`) tinted to
+  its hue: warm cream/cocoa (cartoon, 50–85deg), cool lavender/indigo (galaxy, 260–280deg),
+  green-grey (terminal, 150deg). Full values and the `--vibe-gray-*` / `--vibe-blue-*` ramps
+  live in `app/assets/css/tokens.css`.
+- Tailwind `gray-*` / `blue-*` utilities are remapped onto the active look's ramps in
+  `app/assets/css/main.css` (`@theme inline`), so stock utilities retint with the look.
 
-## Microinteractions stance
-Silent success. Hover delay 0 (no tooltips, except the name of a hovered 3D scene object). Focus ring 2 px `--color-focus`, offset 2 px, never animated. Hit targets ≥ 44 px.
-No mouse-follow sway. On desktop the reader drags the scene to look around (a press that moves under 5 px is still a click) and zooms with the wheel on the home page, ⌘/ctrl + wheel or pinch on the journey (the plain wheel keeps scrolling), or the − / + buttons at the bottom left; a reset button appears once the view has moved. Touch keeps scrolling; the buttons are hidden below 40rem.
-Scene objects are clickable shortcuts (pointer only; the rail and the project picker remain the accessible controls): a section's object goes to its section, a project's object picks it, and each vibe has an easter egg (cartoon: train whistle, windmill; galaxy: comet shower; terminal: a cron job that floods the map with requests). Hovering shows the name in a small mono tooltip. Page UI always wins a click over the scene behind it.
+### Named Rules
+**The Three Percent Rule.** The accent covers ≤3% of any viewport: the active rail dot,
+skill-level dots, link underlines, focus rings, the prompt glyph. Never a background.
 
-## CTA voice
-Typographic links only (`.link`: word + arrow + 1 px underline, thickens on hover). No filled buttons on the profile pages.
+**The Fixed Hue Rule.** Light and dark of the same look share a hue; only lightness and chroma
+move. `tokens.css` is OKLCH only.
 
-## Per-page allowances
-- In vibes mode every page renders the vibe scene behind it (Tier A, primitives only, no GLTF/textures/Lottie); `/trips/[slug]` and `/trips/plan` render their trip instead, in both modes (`app/layouts/default.vue`, `app/utils/sceneMode.ts`). In cv mode no other page has a scene: `/` is the intro (`app/components/cv/Intro.vue`), `/about` the one-page sheet (`app/components/cv/Sheet.vue`) with a print stylesheet (`app/assets/css/print.css`).
-- Trip pages credit Valhalla for roads and times and "© OpenStreetMap contributors" (ODbL); map data never comes from Google (its terms forbid drawing it on a non-Google map).
+**The Accent-On-Glass Rule.** Small accent-coloured text does not survive glass at AA: on panels
+the accent is a dot or a rule beside ink text, never the text itself.
 
-## What pages MUST share
-Header shell with the mode switch, Ft2 footer, the tokens, the fonts of the active mode/vibe, the `.link` voice, the rail of section names on `/about` in vibes mode (no stage numbers).
+## Typography
 
-## What pages MAY differ on
-Macrostructure within the family above; the scene's camera path per vibe.
+**Display Font:** system UI stack in cv and classic; per vibe otherwise
+**Body Font:** system UI stack in cv and classic; per vibe otherwise
+**Label/Mono Font:** `ui-monospace` stack (cv); per vibe otherwise
 
-## Class naming
-Kebab-case only (`stop-panel`, `rail-dot`); the repo's stylelint rejects BEM `__` / `--` separators.
+**Character:** On paper the type is the reader's own system font, set tightly at display sizes
+and comfortably at 1rem / 1.6 for reading. The vibes each bring a full pairing that belongs to
+their world.
 
-## Scene palette (hex, three.js side)
-See `PALETTE` constants in `app/scenes/{terminal,cartoon,galaxy}.ts`; they mirror the paper/accent hues above.
+- **terminal:** JetBrains Mono 400/700 for everything (single-font by design).
+- **cartoon:** display Fraunces 700 (SOFT 100, WONK 1) · body Bricolage Grotesque 400/600.
+- **galaxy:** display Chakra Petch 600 (Tomorrow has no Vietnamese subset) · body Geist 400/600 ·
+  Geist Mono for rail labels and the clock.
 
-## Languages
-- Vietnamese default, English under `/en` (`@nuxtjs/i18n`, `prefix_except_default`).
-- Every UI string goes through `t()`; profile copy through `useProfile()`.
-- Machine-translated posts always show `TranslationNotice` (above the article) and
-  `TranslationBadge` (in lists); text shown in a different language than the page
-  carries its own `lang` attribute.
-- Vibe names stay untranslated; tags and categories are slugs.
+### Hierarchy
+The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
+- **Display** (700, `clamp(2.75rem, 5vw + 1rem, 5.25rem)`, tracking −0.03em): the name as the statement on `/` in vibes.
+- **Headline** (700, 2.4414rem, 1.1, −0.02em): the name on the CV sheet.
+- **Title** (700, 1.5625rem, 1.2): CV section headings; 1.25rem / 1.3 for entries within them.
+- **Body** (400, 1rem, 1.6): CV and prose; the sheet is at most 56rem wide.
+- **Label** (500–600, 0.875rem): nav links, corner controls, contact labels, segmented options.
 
-## Exports
-### tokens.css
-`app/assets/css/tokens.css` is the canonical export.
-### Tailwind v4 `@theme`
-See the `@theme inline` block in `app/assets/css/main.css`.
+### Named Rules
+**The Roman Heading Rule.** Headings are always roman, never italic.
+
+**The No-Webfont-On-Paper Rule.** cv and classic make no Google Fonts requests; webfonts belong to the vibes.
+
+## Layout
+
+- **Spacing** is a 4pt named scale (`--space-3xs` … `--space-3xl`); pages use tokens, never raw values.
+- **`/` (profile):** Marquee Hero. The name is the statement; in vibes the three.js canvas is the fold background.
+- **`/about`:** in cv, one centred column (max 56rem) of rule-separated sections, a label column
+  (10rem) beside the content on wide screens. In vibes, a Narrative Workflow: 17 numbered stops
+  (`00`–`16`: hello · skills · four career stages · one per project · contact) over the canvas,
+  with a side rail of section names (no stage numbers) at ≥60rem.
+- **Blog, content pages, the `/trips` list:** unchanged layout, retinted by tokens; in vibes they
+  read straight over the scene behind the veil (see Elevation & Depth), with no panel.
+- **`/trips`:** a Long Document list, link-only (not in the menu). It opens with the trip planner
+  form (`TripPlanner.vue`) above one row per curated trip: the real road as a small accent SVG,
+  title, summary, stops · distance · vehicles, a link.
+- **`/trips/[slug]` and `/trips/plan`:** Marquee Hero (`TripView.vue`). The trip scene is the
+  statement; one glass panel left on wide screens, below a 42svh window onto the scene on phones.
+- **Anchor jumps** land 7rem below the top, clear of the sticky header.
+- **Hit targets** ≥44px; the corner controls are 36px squares inside a 44px-tall reach.
+
+## Elevation & Depth
+
+Paper is flat. Depth comes from the scene behind the page (vibes only), from frosted surfaces
+over it, and from two soft shadows on chrome that floats over content. No hairlines separate
+chrome from content.
+
+### Shadow Vocabulary
+- **Header band** (`box-shadow: 0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 8%, transparent)`):
+  under the pinned header's frosted band once the page has scrolled.
+- **Drawer** (`box-shadow: var(--space-3xs) 0 var(--space-lg) color-mix(in oklch, var(--color-ink) 14%, transparent)`):
+  the mobile drawer's edge over the dimmed page.
+- **Photo ring** (`box-shadow: 0 0 0 var(--space-3xs) var(--color-paper), 0 0 0 calc(var(--space-3xs) + 1px) var(--color-rule)`):
+  the CV portrait's paper-and-hairline ring.
+
+### Surfaces
+- **Glass panels** (journey panels on `/about` in vibes, the trip itinerary panel):
+  `color-mix(in oklch, var(--color-paper) 50%, transparent)` + `backdrop-filter: blur(18px) saturate(1.3)`.
+  Opacity stays within 50–70% so the scene shows through; solid paper without backdrop-filter
+  support or under `prefers-reduced-transparency`.
+- **Veil** (`.scene-veil`, between canvas and content on pages without panels): 50% of the
+  reading ground over the scene, blurred 6px; 85% without blur support, solid under reduced transparency.
+- **Header band:** 85% reading ground, blur 12px, fades in on scroll and stays while the mobile drawer is open, in every look.
+- Text over glass or the veil is measured for contrast over the page ground (`e2e/contrast.spec.ts`).
+
+### Named Rules
+**The See-Through Rule.** Glass stays 50–70% opaque. A failing contrast test is fixed in the
+text colour, never by thickening the panel.
+
+**The No-Line Rule.** Header, drawer, and bars separate by fill or a soft shadow, never a hairline.
+
+**The Glass-Only-Over-Scene Rule.** Glass and the veil exist only over the three.js scene; paper pages have none.
+
+## Shapes
+
+Corners follow the look: square in terminal (0), 4px in classic, 6px in cv (cards and pills
+alike), 8px cards and full pills in galaxy, 12px cards and full pills in cartoon. Edges are a
+1px hairline (`--rule-hair`) where an edge is needed at all. The CV portrait is the one circle.
+
+## Components
+
+Quiet and typographic: words carry the action, controls are small and recede until touched.
+
+### Links
+- **Style:** ink text, 1px underline offset 0.2em, no wrap. Word + arrow for calls to action.
+- **Hover:** underline turns accent and thickens to 2px. **Active:** nudges down 1px.
+- No filled buttons on the profile pages.
+
+### Navigation
+- **Header:** logo, a hairline search field the menu's height, and two text links, Blog and About;
+  no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the frosted band with its soft shadow.
+- **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
+  underlined 2px in the accent at 0.45em. Terminal prefixes each with an accent `--`.
+- **Mobile drawer:** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
+  the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
+  The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
+
+### Corner controls
+- One row in the bottom-left corner (`CornerControls.vue`): the look (classic → cv → vibes),
+  light/dark, and the language as a VI | EN pair. Always open from 48rem up; below that it folds
+  behind one toggle (a sliders icon, × when open, `aria-expanded`) so it covers no text, and closes on an outside tap.
+- 36px controls, 1px rule edge, 85% paper frosted at 8px blur, muted icons.
+- **Hover:** ink, accent edge. **Current segment:** ink fill, paper text. Hidden in print.
+
+### Segmented radios
+- Used for the trip vehicle (motorbike · car · coach) and view (Overview · Driver's seat) pickers.
+- 44px options, 0.875rem; hover paper-2; checked is an ink fill with paper text, 600; focus ring on the option.
+
+### Print button (CV)
+- A small outlined pill, secondary to the sheet: 36px, 1px ink edge, ink text, 8% ink wash on hover.
+
+### CV sheet
+- Centred column, max 56rem; head with the round portrait, name (headline), role (muted),
+  and label | value contact rows; then rule-separated sections. Prints as a clean sheet.
+
+### Translation marks
+- Vietnamese is the default locale, English lives under `/en`. A machine-translated post always
+  shows `TranslationNotice` above the article and `TranslationBadge` in lists.
+
+### Focus
+- 2px `--color-focus` ring, offset 2px (−2px inside nav links), never animated.
+
+### Scenes (vibes and trips)
+- **Motion tokens:** `--ease-out`, `--ease-in`, `--ease-in-out`; durations 120 / 220 / 420ms.
+- **DOM motion:** one page-load reveal (`.reveal`), hover underlines, the terminal caret. No parallax, no scroll-scrubbed DOM.
+- **Where scenes render:** in vibes, every page has its vibe scene; `/trips/[slug]` and
+  `/trips/plan` render their trip in every look (`app/layouts/default.vue`, `app/utils/sceneMode.ts`).
+- **Scene:** continuous rAF; the camera eases to the active stop. Tier A only: three.js primitives, no GLTF, textures or Lottie.
+  The scene mounts after load + settle + idle.
+- **Cartoon:** a painted sky dome with the island floating in it; instanced cumulus, wind sway,
+  petals by day and fireflies at night. A train (locomotive, tender, four carriages) loops the
+  island on `/`; on `/about` it runs to the centred stop's station in the reader's direction
+  with a chase camera framing the station beside the panel. The landscape map
+  (`app/scenes/cartoon/layout.ts`, kept off track and stations by `test/cartoonLayout.spec.ts`):
+  a lake with ducks, a river under a red arch bridge spilling off the edge as a waterfall, two
+  rocky hills, four smoking cottages, sheep, birds, forest, earth-layered cliffs, snow peaks on floating rocks.
+- **Galaxy:** each `/about` section is a solar-system body (the Sun for Hello); the camera rides
+  its orbit. Projects is Earth with ten orbiters (moon, satellites, station, meteors, probes).
+  Bodies are painted procedurally in a storybook style (shaders, no images). Ambient shooting stars.
+- **Terminal:** the journey is a system-design map over a flowing grid: client (Hello),
+  api-gateway (Skills), one service per career stage, the k8s cluster whose pods are the projects,
+  the contact queue. Request packets flow along the wires. Labels are technical names in both languages.
+- **Projects stop:** a grouped picker (employer → project); switching cross-fades the detail
+  (opacity + 6px, `--dur-short`); the rail shows a sub-dot per project.
+- **Interaction:** drag to look around (a press moving under 5px is still a click); wheel zoom on
+  `/`, ⌘/ctrl + wheel or pinch on the journey, − / + buttons bottom-left (hidden below 40rem); a
+  reset appears once the view moves. Scene objects are pointer-only shortcuts (the rail and the
+  picker stay the accessible controls), with a small mono tooltip naming them, and one easter
+  egg per vibe. Page UI always wins a click over the scene.
+- **Reduced motion:** the scene renders one frame per state change; reveals become a 150ms fade; anchor jumps are instant; trains and vehicles park.
+
+### Trip board (signature)
+- Whatever the vibe, a trip page draws the cartoon kit for **one vehicle per trip**, its road
+  from Valhalla (a motorbike stays off expressways). The board is a diorama block of the real
+  land: an elevation grid, a levelled road corridor, earth walls; sea with a sandy coast and
+  boats; named lakes; rivers under railed bridges; tunnel portals; pass guard posts; towns as
+  blocks of buildings. Vegetation follows the land: pines above 850m, palms on the coast,
+  paddies on flat lowland, rocks on steep slopes. City trips pave the ground and drop the paddies.
+- The vehicle loops on its own, easing into each place (≤10s apart); clicking a place drives it
+  there and parks; "Drive on" resumes. Views: **Overview** (chase camera keeping the vehicle
+  right of the panel) and **Driver's seat** (eye height, wider lens, closer haze).
+- The itinerary follows the vehicle (`aria-current="step"`) with an accent dot on the current place.
+- Trip pages credit Valhalla and "© OpenStreetMap contributors" (ODbL). Map data never comes from Google.
+- Scene palettes live in `PALETTE` constants under `app/scenes/{terminal,cartoon,galaxy}/` and mirror the tokens' hues.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep cv the default and free of webfonts, three.js, glass, and animation.
+- **Do** use the tokens in `app/assets/css/tokens.css` (canonical export) and the `@theme inline` block in `main.css`; never raw values.
+- **Do** keep the accent to ≤3% of the viewport, as dots, underlines, and focus rings.
+- **Do** keep glass panels at 50–70% opacity with blur, and measure text on them over the page ground.
+- **Do** separate chrome with fill or a soft shadow.
+- **Do** share across pages: the header shell, the corner controls, the single-line footer, the tokens, the active look's fonts, and the link voice.
+- **Do** keep job titles, product names, technical terms, vibe names, the quote and the footer credit in English in Vietnamese pages; mark text in another language with its own `lang`.
+- **Do** name classes in kebab-case (`stop-panel`, `rail-dot`); stylelint rejects BEM `__` / `--`.
+- **Do** honour `prefers-reduced-motion` and `prefers-reduced-transparency` in every scene and surface.
+
+### Don't:
+- **Don't** restyle the classic look; it is preserved as v3.0.0 shipped it.
+- **Don't** use filled buttons on the profile pages.
+- **Don't** thicken a panel past 70% to pass a contrast test.
+- **Don't** draw a hairline between the header, drawer or bars and the content.
+- **Don't** set small accent-coloured text on glass.
+- **Don't** italicise headings.
+- **Don't** add tooltips beyond a hovered 3D object's name; success stays silent.
+- **Don't** draw map data from Google.
