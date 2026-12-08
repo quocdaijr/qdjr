@@ -44,7 +44,7 @@ export default defineNuxtConfig({
       // (server-rendered) request, in vibes mode only: a config default here
       // would survive the plugin's `undefined` and leak into the other modes.
       htmlAttrs: {'data-mode': 'classic'},
-      title: 'QDJr Blog',
+      title: 'QDJR',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -70,7 +70,7 @@ export default defineNuxtConfig({
         },
         {
           property: 'og:title',
-          content: 'QDJr Blog'
+          content: 'QDJR'
         },
         {
           property: 'og:description',
@@ -80,7 +80,7 @@ export default defineNuxtConfig({
           property: 'og:image',
           content: (process.env.APP_URL || 'https://qdjr.dev') + '/profile.jpg'
         },
-        { name: 'apple-mobile-web-app-title', content: 'QDJr Blog' },
+        { name: 'apple-mobile-web-app-title', content: 'QDJR' },
         { name: 'format-detection', content: 'telephone=no' }
       ],
       link: [
