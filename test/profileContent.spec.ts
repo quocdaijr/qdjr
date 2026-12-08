@@ -15,4 +15,15 @@ describe('pickProfileContent', () => {
     expect(pickProfileContent({vi: {profile: {name: 'x'}}}, 'vi')).toBeNull()
     expect(pickProfileContent({vi: 'nope'}, 'vi')).toBeNull()
   })
+
+  test('the quote is always the English original, whatever the API holds for vi', () => {
+    const translated = {...PROFILE_CONTENT.vi, quote: {text: 'Giải quyết vấn đề trước, rồi mới viết code', author: 'John Johnson'}}
+    const content = {vi: translated, en: PROFILE_CONTENT.en}
+    expect(pickProfileContent(content, 'vi')!.quote).toEqual(PROFILE_CONTENT.en.quote)
+    expect(content.vi.quote.text).toBe('Giải quyết vấn đề trước, rồi mới viết code') // the API blob is not mutated
+  })
+
+  test('without an English entry the locale keeps its own quote', () => {
+    expect(pickProfileContent({vi: PROFILE_CONTENT.vi}, 'vi')!.quote).toEqual(PROFILE_CONTENT.vi.quote)
+  })
 })
