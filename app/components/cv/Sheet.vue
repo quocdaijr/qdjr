@@ -1,21 +1,20 @@
 <template>
   <article class="cv">
+    <!-- The cv home's composition (cv/Intro.vue): who and how to reach me beside the photo. -->
     <header class="cv-head">
-      <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="96" height="96" class="cv-photo">
       <div class="cv-head-text">
         <h1 class="cv-name font-display">{{ content.profile.displayName }}</h1>
         <p class="cv-role">{{ content.profile.role }}</p>
+        <ul class="cv-contact" :aria-label="t('cv.contact')">
+          <li v-for="row in contactRows" :key="row.label">
+            <a v-if="row.href" :href="row.href" class="link">{{ row.value }}</a>
+            <span v-else>{{ row.value }}</span>
+          </li>
+        </ul>
+        <CvPrintButton class="cv-print"/>
       </div>
-      <CvPrintButton/>
+      <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="176" height="176" class="cv-photo">
     </header>
-    <p class="cv-contact" :aria-label="t('cv.contact')">
-      <template v-for="(row, i) in contactRows" :key="row.label">
-        <span v-if="i" class="cv-dot" aria-hidden="true">·</span>
-        <a v-if="row.href" :href="row.href" class="link">{{ row.value }}</a>
-        <span v-else>{{ row.value }}</span>
-      </template>
-    </p>
-    <SocialLinks size="sm" class="cv-social no-print"/>
 
     <section class="cv-section">
       <h2>{{ t('cv.summary') }}</h2>
@@ -25,8 +24,8 @@
     <section class="cv-section">
       <h2>{{ t('cv.experience') }}</h2>
       <section v-for="job in jobs" :key="job.period" class="cv-job">
-        <h3>{{ job.position }} · {{ job.org }}</h3>
-        <p class="cv-period">{{ job.period }}</p>
+        <h3>{{ job.position }}</h3>
+        <p class="cv-meta"><span class="cv-org">{{ job.org }}</span><span class="cv-period">{{ job.period }}</span></p>
         <ul class="plain">
           <li v-for="line in job.achievements" :key="line">{{ line }}</li>
         </ul>
@@ -65,11 +64,10 @@
 
     <section class="cv-section">
       <h2>{{ t('cv.education') }}</h2>
-      <p v-for="school in education" :key="school.period">
-        <b>{{ school.org }}</b><br>
-        {{ school.major }} · {{ school.degree }}<br>
-        <span class="cv-period">{{ school.period }}</span>
-      </p>
+      <section v-for="school in education" :key="school.period" class="cv-job">
+        <h3>{{ school.org }}</h3>
+        <p class="cv-meta"><span class="cv-org">{{ school.major }}, {{ school.degree }}</span><span class="cv-period">{{ school.period }}</span></p>
+      </section>
     </section>
 
     <section class="cv-section">
@@ -104,33 +102,42 @@ const contactRows = computed(() => {
 </script>
 
 <style scoped>
-/* The plain CV: one reading column, hairline-ruled sections, no motion.
-   The .spec / .plain rows are shared with the journey (main.css). */
+/* The plain CV, centred like the cv home (cv/Intro.vue, 56rem): a head with
+   the photo beside the name, then hairline-ruled sections whose titles sit
+   in a left column on a wide screen. No motion. The .spec / .plain rows are
+   shared with the journey (main.css). */
 .cv {
-  max-width: 72ch;
-  padding: var(--space-lg) var(--space-sm) var(--space-xl);
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-sm);
   color: var(--color-ink);
   font-size: var(--text-base);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .cv-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm) var(--space-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  text-align: center;
 }
 
 .cv-head-text {
-  flex: 1 1 16rem;
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  min-width: 0;
 }
 
 .cv-photo {
-  flex: 0 0 auto;
-  width: 6rem;
-  height: 6rem;
+  order: -1;
+  width: 8rem;
+  height: 8rem;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 0 0 var(--space-3xs) var(--color-paper), 0 0 0 calc(var(--space-3xs) + 1px) var(--color-rule);
 }
 
 .cv-name {
@@ -139,10 +146,12 @@ const contactRows = computed(() => {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .cv-role {
-  margin: var(--space-3xs) 0 0;
+  margin: 0;
   font-size: var(--text-md);
   color: var(--color-muted);
 }
@@ -150,40 +159,61 @@ const contactRows = computed(() => {
 .cv-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin: var(--space-sm) 0 0;
+  justify-content: center;
+  gap: var(--space-3xs) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
-.cv-dot {
-  color: var(--color-rule);
+/* The print action, shaped like the cv home's outlined action. */
+.cv-print {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--space-2xs);
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
-.cv-social {
-  justify-content: flex-start;
-  margin-top: var(--space-xs);
+.cv-print:hover {
+  background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+}
+
+.cv-print:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.cv-print:active {
+  transform: translateY(1px);
 }
 
 .cv-section {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-sm);
+  padding: var(--space-lg) 0;
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .cv-section h2 {
   margin: 0 0 var(--space-sm);
-  font-size: var(--text-sm);
+  font-size: var(--text-lg);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  line-height: 1.2;
+  color: var(--color-ink);
 }
 
 .cv-section h3 {
-  margin: var(--space-sm) 0 var(--space-3xs);
+  margin: 0;
   font-size: var(--text-md);
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .cv-section p {
@@ -194,11 +224,22 @@ const contactRows = computed(() => {
   margin-top: var(--space-md);
 }
 
+/* Employer (or school) left, dates right. */
+.cv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-sm);
+}
+
+.cv-org {
+  font-weight: 600;
+}
+
 .cv-period {
-  margin: 0 0 var(--space-2xs);
-  font-family: var(--vibe-font-mono);
   font-size: var(--text-sm);
   color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .cv-stack {
@@ -212,5 +253,43 @@ const contactRows = computed(() => {
 
 .cv-project-role {
   color: var(--color-muted);
+}
+
+@media (width >= 48rem) {
+  .cv-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    place-items: center start;
+    gap: var(--space-xl);
+    text-align: start;
+  }
+
+  .cv-head-text {
+    justify-items: start;
+  }
+
+  .cv-contact {
+    justify-content: flex-start;
+  }
+
+  .cv-photo {
+    order: 0;
+    width: 11rem;
+    height: 11rem;
+  }
+
+  /* Section titles in a left column, the section's body beside them. */
+  .cv-section {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 0 var(--space-lg);
+  }
+
+  .cv-section > h2 {
+    grid-row: 1 / span 99;
+  }
+
+  .cv-section > :not(h2) {
+    grid-column: 2;
+  }
 }
 </style>

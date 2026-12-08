@@ -79,7 +79,7 @@ test.describe('cv mode', () => {
     await expect(page.locator('[data-stop]')).toHaveCount(0)
     await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
     await expect(page.locator('.cv h2')).toHaveText(['Summary', 'Experience', 'Projects', 'Skills', 'Education', 'More'])
-    const jobs = page.locator('.cv-job h3')
+    const jobs = page.locator('.cv-section').nth(1).locator('.cv-job')
     await expect(jobs.first()).toContainText('FireGroup Technology')
     await expect(jobs).toHaveCount(3)
     // Bullets come from the admin API (9 once profile:sync has run; the bundled fallback has 9 too).
