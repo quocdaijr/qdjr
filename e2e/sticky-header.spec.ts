@@ -1,12 +1,11 @@
 import {expect, test} from '@playwright/test'
 import {enableVibes, modeCookie} from './helpers/mode'
 
-// The top menu stays pinned to the viewport while the page scrolls, in cv and
-// vibes mode. The classic header scrolls away (e2e/classic-mode.spec.ts).
+// The top menu stays pinned to the viewport while the page scrolls, in every mode.
 test.describe('sticky header', () => {
-  for (const path of ['/', '/about', '/blog']) {
-    test(`stays at the top after scrolling ${path}`, async ({page}) => {
-      await page.context().addCookies([modeCookie('cv')])
+  for (const [mode, path] of [['cv', '/'], ['cv', '/about'], ['cv', '/blog'], ['classic', '/'], ['classic', '/about']]) {
+    test(`stays at the top after scrolling ${path} (${mode})`, async ({page}) => {
+      await page.context().addCookies([modeCookie(mode)])
       await page.goto(path)
       const header = page.locator('body header').first()
       await expect(header).toBeVisible()
