@@ -224,6 +224,50 @@ header nav a {
   pointer-events: none;
 }
 
+/* Loading cue while the 3D scene downloads and compiles (layouts/default.vue).
+   The ring turns on the compositor (transform), so it keeps turning while the
+   main thread builds the scene. */
+.scene-loading {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 50%;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.scene-loading-ring {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--color-rule);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: scene-loading-turn 0.8s linear infinite;
+}
+
+@keyframes scene-loading-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading-ring {
+    animation: none;
+  }
+}
+
 :root {
   --reading-ground: var(--vibe-gray-50);
 }

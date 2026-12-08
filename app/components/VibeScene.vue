@@ -1,5 +1,5 @@
 <template>
-  <canvas ref="canvas" class="vibe-scene" aria-hidden="true"></canvas>
+  <canvas ref="canvas" class="vibe-scene" :class="{'is-drawn': drawn}" aria-hidden="true"></canvas>
   <!-- Hover name for clickable scene objects; the rail and picker are the accessible controls. -->
   <div
     v-if="hover.label"
@@ -35,6 +35,14 @@ const MAX_PIXEL_RATIO_COARSE = 1.5 // phones: fill-rate bound, and nobody sees t
 const TIP_OFFSET = 14 // px from the pointer
 
 const canvas = ref<HTMLCanvasElement | null>(null)
+// `drawn`: the first frame is on screen (or there will be none), for the layout's loading cue.
+const emit = defineEmits<{drawn: []}>()
+const drawn = ref(false)
+function markDrawn() {
+  if (drawn.value) return
+  drawn.value = true
+  emit('drawn')
+}
 const store = useThemeStore()
 const journey = useJourneyProgress()
 const journeyStop = useJourneyStop()
@@ -92,8 +100,12 @@ function aspectOf(el: HTMLCanvasElement): number {
   return el.clientWidth / Math.max(1, el.clientHeight)
 }
 
+// Shaders compile off the main thread first (compileAsync); until then no frame
+// is drawn, so a first render never stalls the page on a synchronous compile.
+let compiled = false
+
 function renderFrame(dt: number) {
-  if (!renderer || !active) return
+  if (!renderer || !active || !compiled) return
   active.update(dt, elapsed, progress, pointer, journeyStop.value, journeyFocus.value)
   applyView(active.camera, orbit.view.value) // the reader's drag / zoom on top of the scene's shot
   renderer.render(active.scene, active.camera)
@@ -129,7 +141,17 @@ function buildScene() {
   active = factory({isDark: store.isDarkMode, aspect: aspectOf(canvas.value), reduceMotion, detail, stopLabels: labels.value})
   elapsed = 0
   progress = journey.value // a vibe change jumps to the current stop instead of easing from 0
-  renderFrame(0)
+  compiled = false
+  const built = active
+  renderer
+    .compileAsync(built.scene, built.camera)
+    .catch((error) => console.warn('[VibeScene] async shader compile failed; compiling on first draw.', error))
+    .then(() => {
+      if (build !== builds || active !== built) return // a newer build took over
+      compiled = true
+      renderFrame(0)
+      markDrawn()
+    })
 }
 
 function tick(now: number) {
@@ -221,6 +243,7 @@ onMounted(() => {
   } catch (error) {
     // No WebGL (headless CI, blocked GPU): the HTML page stands on its own.
     console.warn('[VibeScene] WebGL unavailable; rendering without a scene.', error)
+    markDrawn() // nothing will draw: drop the loading cue
     return
   }
   // CPU-emulated WebGL (no GPU, or a blocked one): start where the downgrade
@@ -304,6 +327,19 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-long) var(--ease-out);
+}
+
+/* Fades in on its first frame instead of popping over the page. */
+.vibe-scene.is-drawn {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-scene {
+    transition: none;
+  }
 }
 
 .scene-tip {
