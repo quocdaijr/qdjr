@@ -110,6 +110,9 @@ const contactRows = computed(() => {
    in a left column on a wide screen. No motion. The .spec / .plain rows are
    shared with the journey (main.css). */
 .cv {
+  --cv-label-col: 10rem;
+  --cv-col-gap: var(--space-lg);
+
   max-width: 56rem;
   margin: 0 auto;
   padding: var(--space-xl) var(--space-sm);
@@ -163,7 +166,7 @@ const contactRows = computed(() => {
 .cv-contact {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-3xs) var(--space-md);
+  gap: var(--space-3xs) var(--cv-col-gap);
   margin: var(--space-2xs) 0 0;
   font-size: var(--text-sm);
   text-align: start;
@@ -179,17 +182,18 @@ const contactRows = computed(() => {
   min-width: 0;
 }
 
-/* The print action, shaped like the cv home's outlined action. */
+/* The print action: a small outlined pill, secondary to the sheet. */
 .cv-print {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   margin-top: var(--space-2xs);
-  padding: 0 var(--space-md);
+  padding: 0 var(--space-sm);
+  font-size: var(--text-sm);
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
   color: var(--color-ink);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
@@ -276,6 +280,12 @@ const contactRows = computed(() => {
 
   .cv-head-text {
     justify-items: start;
+    width: 100%;
+  }
+
+  /* Contact values start on the same line as every section's body below. */
+  .cv-contact {
+    grid-template-columns: var(--cv-label-col) minmax(0, 1fr);
   }
 
   .cv-photo {
@@ -287,8 +297,8 @@ const contactRows = computed(() => {
   /* Section titles in a left column, the section's body beside them. */
   .cv-section {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    gap: 0 var(--space-lg);
+    grid-template-columns: var(--cv-label-col) minmax(0, 1fr);
+    gap: 0 var(--cv-col-gap);
   }
 
   .cv-section > h2 {
