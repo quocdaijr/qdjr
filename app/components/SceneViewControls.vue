@@ -27,7 +27,9 @@ const STEP = 1.25
  * zoom is clamped silently and the actions are instant. */
 .view-controls {
   position: fixed;
-  bottom: var(--space-md);
+
+  /* Above the mode switch, which holds the bottom-left corner (2.25rem tall). */
+  bottom: calc(var(--space-md) + 2.25rem + var(--space-2xs));
   left: var(--space-md);
   z-index: 20;
   display: none;

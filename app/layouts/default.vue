@@ -19,6 +19,7 @@
         <Footer/>
       </div>
     </div>
+    <ModeSwitch variant="icon"/>
   </div>
 </template>
 

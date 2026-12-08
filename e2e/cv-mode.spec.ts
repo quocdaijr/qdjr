@@ -51,10 +51,10 @@ test.describe('cv mode', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
   })
 
-  test('the header switch leaves cv mode without a reload and remembers it', async ({page}) => {
+  test('the corner switch leaves cv mode without a reload and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
-    const button = page.locator('header .mode-switch-icon').filter({visible: true}).first()
+    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
     await expect(page.locator('header .vibe-switch-icon')).toHaveCount(0)
     await button.click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
