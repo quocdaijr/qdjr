@@ -27,7 +27,7 @@ const store = useThemeStore()
 
 <style scoped>
 /* Hallmark · macrostructure: Marquee Hero · H1 knobs: size=xl, alignment=left-bias, underlay=none
- * nav: shared header · footer: Ft2 · enrichment: three.js canvas (layout) · design-system: design.md · designed-as-app */
+ * nav: shared header · footer: Ft2 · enrichment: three.js canvas (layout) · design-system: DESIGN.md · designed-as-app */
 .hero {
   display: grid;
   align-content: center;

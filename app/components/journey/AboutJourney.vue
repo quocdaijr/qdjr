@@ -105,7 +105,7 @@ function handleProfileImageError(event: Event) {
 
 <style scoped>
 /* Hallmark · macrostructure: Narrative Workflow · nav: shared header + N3 rail · footer: Ft2
- * feature: F3 tabular spec (skills, contact) · F4 step sequence (timeline) · picker sub-section (projects) · design-system: design.md · designed-as-app */
+ * feature: F3 tabular spec (skills, contact) · F4 step sequence (timeline) · picker sub-section (projects) · design-system: DESIGN.md · designed-as-app */
 
 /* The fixed rail of names takes ~11rem on the left; push the journey column
    right by whatever part of that its own margin does not already cover. */

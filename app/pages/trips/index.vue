@@ -35,7 +35,7 @@ useSeoMeta({title: () => t('trips.metaTitle'), description: () => t('trips.descr
 
 <style scoped>
 /* Hallmark · macrostructure: Long Document (list of trips) · tone: playful · anchor hue: per vibe accent
- * enrichment: E5 hand-built SVG — each trip's real road as a thumbnail · design-system: design.md · designed-as-app */
+ * enrichment: E5 hand-built SVG — each trip's real road as a thumbnail · design-system: DESIGN.md · designed-as-app */
 .trip-list {
   display: grid;
   gap: 0;

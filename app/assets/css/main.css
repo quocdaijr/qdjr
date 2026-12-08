@@ -197,7 +197,7 @@ header nav a {
   white-space: nowrap;
 }
 
-/* Hallmark · component: header band · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+/* Hallmark · component: header band · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    Clear at the top of the page; once it scrolls, a frosted band with a soft shadow under it sets the menu apart.
    waive: hover, focus-visible, active, disabled, loading, error, success: a surface, not a control */
 .site-header::before {
@@ -243,7 +243,7 @@ header nav a {
   border-radius: var(--radius-pill);
 }
 
-/* Hallmark · component: nav · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+/* Hallmark · component: nav · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    Two words, no box: muted until hovered; the page you are on is ink, underlined in the accent.
    waive: disabled, loading, error, success: plain links to two pages, which cannot be unavailable or pending */
 .site-nav-link {
@@ -283,7 +283,7 @@ header nav a {
   text-underline-offset: 0.45em;
 }
 
-/* Hallmark · component: mobile drawer · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+/* Hallmark · component: mobile drawer · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    A solid sheet from the left under the header, the page dimmed behind it; big links, the current page in ink with the accent underline.
    waive: disabled, loading, error, success: two links to pages, which cannot be unavailable or pending */
 .nav-mobile {
@@ -383,7 +383,7 @@ header nav a {
   }
 }
 
-/* Hallmark · component: corner controls · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+/* Hallmark · component: corner controls · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    The look, light/dark and the language: one row of small frosted controls in the bottom-left corner.
    waive: disabled, loading, error, success: each acts at once on the page and has no pending or failed state */
 .corner-controls {

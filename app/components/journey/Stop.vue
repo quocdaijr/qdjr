@@ -25,7 +25,7 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 
 <style scoped>
 /* Hallmark · macrostructure: Narrative Workflow · F4 step knobs: numbering=none (section titles), layout=vertical stack, connector=none
- * section head: heading only · design-system: design.md · designed-as-app */
+ * section head: heading only · design-system: DESIGN.md · designed-as-app */
 .stop {
   display: grid;
   align-content: center;
@@ -34,7 +34,7 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
   scroll-margin-top: var(--space-xl);
 }
 
-/* Frosted paper panel (50 % paper + 18 px blur, design.md § Surfaces): the
+/* Frosted paper panel (50 % paper + 18 px blur, DESIGN.md § Surfaces): the
    scene shows through softly.
    A stop waits, dimmed and slightly low, until it is the centred one; then
    the panel settles and its contents follow in a short stagger. Only

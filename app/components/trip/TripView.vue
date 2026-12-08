@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* Hallmark · macrostructure: Marquee Hero (the scene is the statement) · tone: playful · anchor hue: per vibe accent
- * one glass panel (design.md § Surfaces) over the trip scene · vehicle and view pickers: segmented radios · design-system: design.md · designed-as-app
+ * one glass panel (DESIGN.md § Surfaces) over the trip scene · vehicle and view pickers: segmented radios · design-system: DESIGN.md · designed-as-app
  * Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 */
 .trip {
   display: grid;
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
 
 /* Each place is a button: the vehicle drives there. It reads as the list item it was. */
 .it-go {
-  min-height: 44px; /* design.md: hit targets ≥ 44 px */
+  min-height: 44px; /* DESIGN.md: hit targets ≥ 44 px */
   padding: 0;
   border: 0;
   background: none;

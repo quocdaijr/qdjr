@@ -90,7 +90,7 @@ useSeoMeta({title: () => `${title.value} | ${t('trips.planner.metaTitle')}`, rob
 
 <style scoped>
 /* Hallmark · macrostructure: Marquee Hero (the trip scene, once planned) · tone: playful · anchor hue: per vibe accent
- * waiting state: the same glass panel as the trip page · design-system: design.md · designed-as-app */
+ * waiting state: the same glass panel as the trip page · design-system: DESIGN.md · designed-as-app */
 .plan {
   display: grid;
   align-content: center;

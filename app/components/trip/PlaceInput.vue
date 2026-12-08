@@ -132,7 +132,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <style scoped>
-/* Hallmark · component: combobox · genre: per design.md · theme: active vibe
+/* Hallmark · component: combobox · genre: per DESIGN.md · theme: active vibe
  * states: default · hover · focus · active (option) · disabled n/a · loading · error · success (a place picked) */
 .place {
   position: relative;
