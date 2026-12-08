@@ -5,12 +5,15 @@
       <div class="cv-head-text">
         <h1 class="cv-name font-display">{{ content.profile.displayName }}</h1>
         <p class="cv-role">{{ content.profile.role }}</p>
-        <ul class="cv-contact" :aria-label="t('cv.contact')">
-          <li v-for="row in contactRows" :key="row.label">
-            <a v-if="row.href" :href="row.href" class="link">{{ row.value }}</a>
-            <span v-else>{{ row.value }}</span>
-          </li>
-        </ul>
+        <dl class="cv-contact" :aria-label="t('cv.contact')">
+          <template v-for="row in contactRows" :key="row.label">
+            <dt>{{ row.label }}</dt>
+            <dd>
+              <a v-if="row.href" :href="row.href" class="link">{{ row.value }}</a>
+              <span v-else>{{ row.value }}</span>
+            </dd>
+          </template>
+        </dl>
         <CvPrintButton class="cv-print"/>
       </div>
       <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="176" height="176" class="cv-photo">
@@ -156,16 +159,24 @@ const contactRows = computed(() => {
   color: var(--color-muted);
 }
 
+/* Label | value rows, aligned: one fact per line. */
 .cv-contact {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--space-3xs) var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  margin: var(--space-2xs) 0 0;
   font-size: var(--text-sm);
+  text-align: start;
+}
+
+.cv-contact dt {
   color: var(--color-muted);
+}
+
+.cv-contact dd {
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 /* The print action, shaped like the cv home's outlined action. */
@@ -265,10 +276,6 @@ const contactRows = computed(() => {
 
   .cv-head-text {
     justify-items: start;
-  }
-
-  .cv-contact {
-    justify-content: flex-start;
   }
 
   .cv-photo {
