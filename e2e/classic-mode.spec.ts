@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {useMode} from './helpers/mode'
+import {useMode, openCorner} from './helpers/mode'
 
 useMode(test, 'classic')
 
@@ -47,6 +47,7 @@ test.describe('classic mode (the v3.0.0 look)', () => {
   test('the corner switch cycles classic → cv → vibes and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
+    await openCorner(page)
     const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
     await button.click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'cv')

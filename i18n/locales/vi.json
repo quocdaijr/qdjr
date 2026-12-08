@@ -1,6 +1,6 @@
 {
   "nav": {"home": "Trang chủ", "blog": "Blog", "about": "Giới thiệu", "categories": "Category", "toggleMenu": "Mở/đóng menu"},
-  "lang": {"switchTo": "Đổi sang {language}", "legend": "Ngôn ngữ"}, "scheme": {"toDark": "Chuyển sang dark mode", "toLight": "Chuyển sang light mode"},
+  "lang": {"switchTo": "Đổi sang {language}", "legend": "Ngôn ngữ"}, "corner": {"toggle": "Cài đặt hiển thị"}, "scheme": {"toDark": "Chuyển sang dark mode", "toLight": "Chuyển sang light mode"},
   "search": {"label": "Tìm bài viết", "placeholder": "Tìm bài viết…", "submit": "Tìm"},
   "vibe": {"legend": "Vibe", "current": "Vibe: {current}. Đổi sang {next}", "title": "Đổi vibe (đang dùng: {current})", "pick": "Chọn vibe"},
   "mode": {"classic": "Classic", "legend": "Giao diện", "cv": "CV", "vibes": "Vibes", "current": "Giao diện: {current}. Đổi sang {next}", "title": "Đổi giao diện (đang dùng: {current})", "pick": "Chọn giao diện"},

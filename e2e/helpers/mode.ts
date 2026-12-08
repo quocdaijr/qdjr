@@ -18,3 +18,9 @@ export function useVibes(test: TestType<{page: Page}, object>) {
 export function useMode(test: TestType<{page: Page}, object>, mode: string) {
   test.beforeEach(async ({page}) => page.context().addCookies([modeCookie(mode)]))
 }
+
+/** On a phone the corner settings fold behind a toggle: open them (a no-op on wider screens). */
+export async function openCorner(page: Page) {
+  const toggle = page.locator('.corner-toggle')
+  if (await toggle.isVisible() && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+}
