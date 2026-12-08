@@ -25,6 +25,8 @@ describe('profile content', () => {
     expect(vi.projects.map((p) => [p.image, p.url ?? null])).toEqual(en.projects.map((p) => [p.image, p.url ?? null]))
     expect(vi.contact.map((c) => c.href ?? null)).toEqual(en.contact.map((c) => c.href ?? null))
     expect(vi.profile.photo).toBe(en.profile.photo)
+    // The quote is a citation: kept in its own words, never translated.
+    expect(vi.quote).toEqual(en.quote)
   })
 
   test('no section holds an empty string', () => {
