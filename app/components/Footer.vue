@@ -26,15 +26,13 @@
       <!--           href="https://github.com/tailwindlabs/blog.tailwindcss.com">Tailwind Blog</a>-->
       <!--      </div>-->
     </div>
-    <a ref="scrollToTop" role="button" :aria-label="$t('footer.scrollTop')"
-      class="animate-bounce fixed right-8 bottom-10 text-gray-100 bg-gray-700 p-1 opacity-80 dark:bg-gray-300 dark:text-gray-600 cursor-pointer hidden"
-      @click="scrollTop">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 sm:h-10 sm:w-10" viewBox="0 0 20 20" fill="currentColor">
-        <path fill-rule="evenodd"
-          d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"
-          clip-rule="evenodd" />
+    <!-- Same small frosted control as the bottom-left row, mirrored on the right. -->
+    <button v-show="isScrolled" type="button" :aria-label="$t('footer.scrollTop')" :title="$t('footer.scrollTop')"
+            class="corner-btn back-to-top" @click="scrollTop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5 M6 11l6-6 6 6"/>
       </svg>
-    </a>
+    </button>
   </footer>
   <!--/ footer -->
 </template>
@@ -42,21 +40,22 @@
 <script>
 import Clock from "~/components/Clock"
 
+const SHOW_AFTER_PX = 150
+
 export default {
   name: "Footer",
   components: { Clock },
+  data: () => ({isScrolled: false}),
   mounted() {
-    this.$nextTick(function () {
-      const scrollToTop = this.$refs.scrollToTop
-      window.addEventListener('scroll', function () {
-        if (window.scrollY > 150)
-          scrollToTop.classList.remove('hidden')
-        else
-          scrollToTop.classList.add('hidden')
-      })
-    })
+    window.addEventListener('scroll', this.onScroll, {passive: true})
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.onScroll)
   },
   methods: {
+    onScroll() {
+      this.isScrolled = window.scrollY > SHOW_AFTER_PX
+    },
     scrollTop() {
       // Native smooth scroll; the old setInterval stepper never cleared itself
       // when the user scrolled during the animation.

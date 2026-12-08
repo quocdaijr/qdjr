@@ -337,12 +337,20 @@ header nav a {
   color: var(--color-ink);
 }
 
+.back-to-top {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 20;
+}
+
 /* Room under the footer, so the end of every page can scroll clear of the fixed row. */
 .site-footer {
   padding-bottom: calc(2.25rem + var(--space-md));
 }
 
 @media print {
+  .back-to-top,
   .corner-controls {
     display: none;
   }
