@@ -287,6 +287,106 @@ header nav a {
   text-underline-offset: 0.45em;
 }
 
+/* Hallmark · component: mobile drawer · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+   A solid sheet from the left under the header, the page dimmed behind it; big links, the current page in ink with the accent underline.
+   waive: disabled, loading, error, success: two links to pages, which cannot be unavailable or pending */
+.nav-mobile {
+  position: fixed;
+  top: 4.5rem;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: min(20rem, 85%);
+  padding: var(--space-md) var(--space-sm);
+  overflow-y: auto;
+  border-top-right-radius: var(--radius-card);
+  background: var(--reading-ground);
+  box-shadow: var(--space-3xs) 0 var(--space-lg) color-mix(in oklch, var(--color-ink) 14%, transparent);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short);
+}
+
+.nav-mobile.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--dur-short) var(--ease-out), visibility 0s;
+}
+
+.nav-scrim {
+  position: fixed;
+  inset: 4.5rem 0 0;
+  z-index: 40;
+  background: color-mix(in oklch, var(--color-ink) 24%, transparent);
+}
+
+.drawer-nav {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.drawer-link:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.drawer-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  transition: none;
+}
+
+.drawer-link:active {
+  transform: translateY(1px);
+}
+
+.drawer-link.router-link-active {
+  color: var(--color-ink);
+  text-decoration: underline 2px var(--color-accent);
+  text-underline-offset: 0.4em;
+}
+
+.drawer-settings {
+  margin-top: var(--space-md);
+}
+
+/* The vibe picker spans the drawer: three equal options that fit at any phone width. */
+.nav-mobile .drawer-settings .vibe-switch {
+  display: flex;
+  width: 100%;
+}
+
+.nav-mobile .drawer-settings .vibe-switch-option {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-mobile .drawer-settings .vibe-switch-label {
+  justify-content: center;
+  width: 100%;
+  padding: 0 var(--space-3xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-mobile,
+  .nav-mobile.is-open {
+    transition: none;
+  }
+}
+
 /* Hallmark · component: corner controls · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
    The look, light/dark and the language: one row of small frosted controls in the bottom-left corner.
    waive: disabled, loading, error, success: each acts at once on the page and has no pending or failed state */

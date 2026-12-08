@@ -41,10 +41,9 @@
                   clip-rule="evenodd"></path>
           </svg>
         </button>
-        <div
-          id="mobile-nav"
-          class="nav-mobile fixed w-11/12 h-full rounded-r-lg top-14 left-0 bg-gray-200 dark:bg-gray-800 z-50 opacity-95 transform transition-transform ease-in-out duration-300"
-          :class="isOpenMenu ? 'translate-x-0' : '-translate-x-full invisible'">
+        <!-- Dims the page behind the open drawer; a tap on it closes the drawer. -->
+        <div v-if="isOpenMenu" class="nav-scrim" aria-hidden="true" @click="closeNav"></div>
+        <div id="mobile-nav" class="nav-mobile" :class="{'is-open': isOpenMenu}">
           <NavBar device="mobile" :method-toggle-nav="closeNav" :categories="categories"/>
         </div>
       </div>

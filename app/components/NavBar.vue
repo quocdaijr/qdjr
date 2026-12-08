@@ -1,16 +1,14 @@
 <template>
-  <nav v-if="device === 'mobile'" class="divide-y divide-dotted">
-    <NuxtLinkLocale to="/blog"
-              class="flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300">
-      <span class="w-full" @click="methodToggleNav">{{ $t('nav.blog') }}</span>
+  <nav v-if="device === 'mobile'" class="drawer-nav">
+    <NuxtLinkLocale to="/blog" class="drawer-link" @click="methodToggleNav">
+      <span>{{ $t('nav.blog') }}</span>
     </NuxtLinkLocale>
-    <NuxtLinkLocale to="/about"
-              class="flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300">
-      <span class="w-full" @click="methodToggleNav">{{ $t('nav.about') }}</span>
+    <NuxtLinkLocale to="/about" class="drawer-link" @click="methodToggleNav">
+      <span>{{ $t('nav.about') }}</span>
     </NuxtLinkLocale>
-    <div class="px-5 py-3 flex flex-col items-start gap-3">
-      <ModeSwitch variant="segmented"/>
-      <VibeSwitch v-if="store.isVibes" variant="segmented"/>
+    <!-- The look, light/dark and the language live in the corner row; only the vibe picker is here. -->
+    <div v-if="store.isVibes" class="drawer-settings">
+      <VibeSwitch variant="segmented"/>
     </div>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">

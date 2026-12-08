@@ -99,15 +99,6 @@ test.describe('cv mode', () => {
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
   })
 
-  test('the mobile drawer offers the segmented mode control', async ({page}, testInfo) => {
-    test.skip(testInfo.project.name !== 'mobile', 'drawer exists only below md')
-    await page.goto('/blog')
-    await page.waitForLoadState('networkidle')
-    await page.click('header button.w-10.h-10')
-    await page.locator('#mobile-nav .mode-switch').locator('label.seg-option:has-text("Vibes")').click()
-    await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
-  })
-
   test('/about is a one-page cv with every section, newest job first', async ({page}) => {
     await page.goto('/en/about')
     await expect(page.locator('[data-stop]')).toHaveCount(0)
