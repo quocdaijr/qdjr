@@ -47,7 +47,7 @@
           <NavBar device="mobile" :method-toggle-nav="closeNav" :categories="categories"/>
         </div>
       </div>
-      <PostSearch class="w-6/12 h-10"/>
+      <PostSearch class="flex-1 min-w-0 mx-2"/>
       <div v-if="themeStore.isVibes" class="shrink-0 flex justify-end gap-1">
         <VibeSwitch variant="icon"/>
       </div>

@@ -1,4 +1,4 @@
-import {isMode, isVibe, MODE_STORAGE_KEY, SCHEME_QUERY, useThemeStore, VIBE_STORAGE_KEY} from '~/stores/theme'
+import {isMode, isScheme, isVibe, MODE_STORAGE_KEY, SCHEME_STORAGE_KEY, SCHEME_QUERY, useThemeStore, VIBE_STORAGE_KEY} from '~/stores/theme'
 import {isNightInVietnam} from '~/utils/vnTime'
 
 // Vibe fonts, vibes mode only. Three static stylesheets (one per vibe): the
@@ -26,7 +26,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (isMode(mode.value)) themeStore.mode = mode.value
     const vibe = useCookie(VIBE_STORAGE_KEY)
     if (isVibe(vibe.value)) themeStore.vibe = vibe.value
-    themeStore.isDarkMode = themeStore.mode === 'vibes' && isNightInVietnam(new Date())
+    const scheme = useCookie(SCHEME_STORAGE_KEY)
+    if (isScheme(scheme.value)) themeStore.scheme = scheme.value
+    // No choice in classic/cv: stay light here; tokens.css paints dark from the OS media query.
+    themeStore.isDarkMode = themeStore.scheme ? themeStore.scheme === 'dark' : themeStore.mode === 'vibes' && isNightInVietnam(new Date())
   }
   // nuxt.config ships the default data-mode; these entries override it on the
   // server and keep unhead from re-applying the default on reload. data-vibe
@@ -35,6 +38,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     htmlAttrs: {
       'data-mode': () => themeStore.mode,
       'data-vibe': () => (themeStore.mode === 'vibes' ? themeStore.vibe : undefined),
+      'data-scheme': () => themeStore.scheme ?? undefined,
       class: () => (themeStore.isDarkMode ? 'dark' : undefined)
     },
     link: () => (themeStore.mode === 'vibes' ? VIBE_FONT_LINKS : [])

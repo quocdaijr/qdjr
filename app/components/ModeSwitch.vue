@@ -17,7 +17,7 @@
   <button
     v-else
     type="button"
-    class="mode-switch-icon"
+    class="corner-btn mode-switch-icon"
     :aria-label="t('mode.current', {current: LABEL[store.mode], next: LABEL[next]})"
     :title="t('mode.title', {current: LABEL[store.mode]})"
     @click="store.toggleMode()"
@@ -41,51 +41,3 @@ const {t} = useI18n()
 const LABEL = computed<Record<Mode, string>>(() => ({classic: t('mode.classic'), cv: t('mode.cv'), vibes: t('mode.vibes')}))
 const next = computed<Mode>(() => MODES[(MODES.indexOf(store.mode) + 1) % MODES.length])
 </script>
-
-<style scoped>
-/* States: default · hover · focus-visible · active (pressed). The segmented
-   variant reuses main.css .seg. The icon variant floats in the bottom-left
-   corner of every page (layouts/default.vue), across from scroll-to-top. */
-.mode-switch-icon {
-  position: fixed;
-  bottom: var(--space-md);
-  left: var(--space-md);
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-pill);
-  color: var(--color-muted);
-  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
-  backdrop-filter: blur(8px);
-  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-.mode-switch-icon:hover {
-  color: var(--color-ink);
-  border-color: var(--color-accent);
-}
-
-.mode-switch-icon:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.mode-switch-icon:active {
-  transform: translateY(1px);
-}
-
-.mode-switch-icon svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-@media print {
-  .mode-switch-icon {
-    display: none;
-  }
-}
-</style>

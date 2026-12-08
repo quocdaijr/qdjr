@@ -224,7 +224,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-mode="cv"] {
+  [data-mode="cv"]:not([data-scheme]) {
     --color-paper: oklch(16% 0.015 250deg);
     --color-paper-2: oklch(20% 0.018 250deg);
     --color-rule: oklch(32% 0.02 250deg);
@@ -285,7 +285,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-mode="classic"] {
+  [data-mode="classic"]:not([data-scheme]) {
     --color-paper: var(--vibe-gray-900);
     --color-paper-2: var(--vibe-gray-800);
     --color-rule: var(--vibe-gray-600);

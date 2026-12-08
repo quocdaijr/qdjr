@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
-import {DEFAULT_MODE, DEFAULT_VIBE, MODES, MODE_STORAGE_KEY, VIBES, VIBE_STORAGE_KEY, isMode, isVibe, useThemeStore} from '~/stores/theme'
+import {DEFAULT_MODE, DEFAULT_VIBE, MODES, MODE_STORAGE_KEY, SCHEME_STORAGE_KEY, VIBES, VIBE_STORAGE_KEY, isMode, isVibe, useThemeStore} from '~/stores/theme'
 
 // 12:00 and 22:00 Vietnam time, expressed in UTC (UTC+7).
 const VN_NOON = new Date(Date.UTC(2026, 9, 1, 5, 0))
@@ -12,6 +12,8 @@ beforeEach(() => {
   html().classList.remove('dark')
   delete html().dataset.vibe
   delete html().dataset.mode
+  delete html().dataset.scheme
+  document.cookie = `${SCHEME_STORAGE_KEY}=; max-age=0; path=/`
 })
 
 afterEach(() => {
@@ -180,8 +182,8 @@ describe('mode', () => {
     expect(useThemeStore().mode).toBe(DEFAULT_MODE)
   })
 
-  test('classic is the default mode', () => {
-    expect(DEFAULT_MODE).toBe('classic')
+  test('cv is the default mode', () => {
+    expect(DEFAULT_MODE).toBe('cv')
   })
 
   test('initializeTheme restores a saved mode, mirrors it to the cookie and applies data-mode', () => {
@@ -301,5 +303,51 @@ describe('mode', () => {
     const store = useThemeStore()
     store.setMode('pro' as never)
     expect(store.mode).toBe(DEFAULT_MODE)
+  })
+})
+
+describe('light/dark choice', () => {
+  test('toggleScheme flips the current look, marks <html> and remembers it', () => {
+    const store = useThemeStore()
+    store.initializeTheme(VN_NOON, false)
+    store.toggleScheme()
+    expect(store.isDarkMode).toBe(true)
+    expect(html().classList.contains('dark')).toBe(true)
+    expect(html().dataset.scheme).toBe('dark')
+    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark')
+    expect(document.cookie).toContain(`${SCHEME_STORAGE_KEY}=dark`)
+    store.toggleScheme()
+    expect(store.isDarkMode).toBe(false)
+    expect(html().dataset.scheme).toBe('light')
+  })
+
+  test('a saved choice beats the OS scheme and later OS changes', () => {
+    localStorage.setItem(SCHEME_STORAGE_KEY, 'light')
+    const store = useThemeStore()
+    store.initializeTheme(VN_NOON, true)
+    expect(store.isDarkMode).toBe(false)
+    store.syncScheme(true)
+    expect(store.isDarkMode).toBe(false)
+  })
+
+  test('a saved choice beats the Vietnam clock in vibes mode, also across a mode switch', () => {
+    localStorage.setItem(SCHEME_STORAGE_KEY, 'light')
+    localStorage.setItem(MODE_STORAGE_KEY, 'vibes')
+    const store = useThemeStore()
+    store.initializeTheme(VN_NIGHT, false)
+    expect(store.isDarkMode).toBe(false)
+    store.syncClock(VN_NIGHT)
+    expect(store.isDarkMode).toBe(false)
+    store.setMode('cv')
+    expect(store.isDarkMode).toBe(false)
+  })
+
+  test('an invalid saved value is ignored', () => {
+    localStorage.setItem(SCHEME_STORAGE_KEY, 'sepia')
+    const store = useThemeStore()
+    store.initializeTheme(VN_NOON, true)
+    expect(store.scheme).toBeNull()
+    expect(store.isDarkMode).toBe(true)
+    expect(html().dataset.scheme).toBeUndefined()
   })
 })
