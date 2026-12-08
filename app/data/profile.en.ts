@@ -8,23 +8,22 @@ export const PROFILE_EN: ProfileContent = {
     photo: '/profile.jpg',
     photoAlt: 'Quoc Dai Nguyen - Senior Backend Software Engineer Profile Photo',
     summary:
-      'Senior Backend Software Engineer with 6+ years of experience designing and operating high-performance backend systems for media and e-commerce platforms. Strong background in backend architecture, system design, performance optimization, background processing, and third-party integrations. Experienced in owning and operating production systems at scale.'
+      'Senior Backend Software Engineer with 6+ years of experience designing and operating high-performance backend systems across media and e-commerce platforms. Strong background in backend architecture, performance optimization, and production system ownership.'
   },
   quote: {text: 'First, solve the problem. Then, write the code', author: 'John Johnson'},
   skills: [
     {group: 'Programming Languages', expert: 'PHP (Yii2, Laravel)', proficient: 'Node.js (NestJS, AdonisJS), Python (FastAPI, Flask), JavaScript'},
     {group: 'Database & Storage', expert: 'MySQL, Redis, Elasticsearch', proficient: 'MongoDB, Database optimization, Query performance tuning'},
-    {group: 'Messaging & Streaming', expert: 'RabbitMQ', proficient: 'Kafka'},
+    {group: 'Messaging & Event Processing', expert: 'RabbitMQ', proficient: 'Kafka'},
     {group: 'DevOps & Infrastructure', expert: 'Linux, Docker, Nginx, Git, Supervisor', proficient: 'Kubernetes, CI/CD Pipelines, AWS'},
-    {group: 'Frontend Technologies', proficient: 'Vue.js, Nuxt.js, HTML5, CSS3, Tailwind CSS'},
     {
       group: 'Third-party Integrations',
       note: 'Shopify, E-commerce platforms, Payment gateways, Analytics & tracking services, Customer engagement tools, Real-time communication systems, Project management platforms, API testing tools'
     }
   ],
   otherSkills: [
-    {label: 'Production Readiness', text: 'Experienced in system observability, monitoring, and incident response for production environments'},
-    {label: 'Team Collaboration', text: 'Strong communication skills and technical knowledge sharing across cross-functional teams'},
+    {label: 'Production Readiness', text: 'System observability and incident response'},
+    {label: 'Team Collaboration', text: 'Technical knowledge sharing'},
     {label: 'Problem Solving', text: 'Strong analytical skills in debugging complex systems and architecting scalable solutions for high-traffic applications'},
     {label: 'Continuous Learning', text: 'Actively stay current with emerging technologies and implement modern development practices'},
     {label: 'Interests', text: 'Sports (Football, Running), Technology trends, System architecture'}
@@ -47,9 +46,8 @@ export const PROFILE_EN: ProfileContent = {
       position: 'Web Developer',
       technologies: 'PHP, Yii2 Framework, MySQL, Elasticsearch, Redis, Nginx, RabbitMQ, Git, Linux, Docker, Supervisor',
       achievements: [
-        'Actively maintained and enhanced backend components of production web platforms',
-        'Participated directly in developing features for high-traffic websites operating in production environments',
-        'Involved in development and deployment workflows within Linux-based and containerized setups'
+        'Maintained and enhanced backend components for production web platforms',
+        'Developed features and participated in deployment workflows for high-traffic websites running on Linux-based and containerized environments'
       ]
     },
     {
@@ -63,8 +61,7 @@ export const PROFILE_EN: ProfileContent = {
       achievements: [
         'Maintained and evolved backend systems for high-traffic news platforms operating in production environments',
         'Designed database schemas and developed backend APIs and internal tools for content and editorial workflows',
-        'Built reusable internal packages and modular backend components to improve maintainability and development efficiency',
-        'Developed background processing and automation tools for data synchronization, transformation, and aggregation',
+        'Built reusable backend components and automation tools for data synchronization, transformation, and aggregation',
         'Implemented and operated production deployments, service configurations, monitoring, and logging to ensure system reliability',
         'Researched and implemented a Single Sign-On (SSO) authentication solution across multiple platforms'
       ]
@@ -79,14 +76,14 @@ export const PROFILE_EN: ProfileContent = {
         'PHP, Python, Node.js, Laravel Framework, NestJS, LangGraph, MySQL, Redis, RabbitMQ, Kafka, GitLab, Linux, Docker, Kubernetes, Supervisor, Sentry, Rancher',
       thirdParties: 'Shopify, Jira, Segment, CustomerIO, Crisp Chat',
       achievements: [
-        'Designed and developed backend services and background processing systems for Shopify-based applications, with a focus on performance and reliability',
+        'Designed and developed scalable backend services and background processing systems for Shopify-based applications, focusing on performance, reliability, and maintainability',
         'Architected database schemas and core backend components, collaborating with PMs on technical planning and solution design',
         'Owned and maintained Shopify application backends, ensuring system stability, scalability, and continuous service delivery',
         'Refactored backend components and resolved performance bottlenecks across application and database layers',
-        'Integrated third-party platforms and internal services to extend product capabilities and streamline business workflows',
+        'Built third-party integrations and internal service connections to extend product capabilities',
         'Collaborated with DevOps teams to configure Kubernetes deployments and integrate monitoring and observability for backend services',
         'Researched AI Agent workflows using LangGraph for future product development',
-        'Utilized AI-assisted development tools to improve code quality, debugging efficiency, and daily development productivity',
+        'Leveraged AI-assisted development tools to improve code quality, debugging efficiency, and development productivity',
         'Supported junior engineers through code reviews and technical guidance on backend architecture and best practices'
       ]
     }
@@ -110,6 +107,6 @@ export const PROFILE_EN: ProfileContent = {
     {label: 'Experience', value: '6+ years in web development'},
     {label: 'Role', value: 'Senior Backend Software Engineer'},
     {label: 'Date of Birth', value: '27/10/1996'},
-    {label: 'Address', value: 'My Chanh Commune, Phu My District, Binh Dinh Province'}
+    {label: 'Address', value: 'Binh Dinh Province, Vietnam'}
   ]
 }

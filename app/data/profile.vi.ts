@@ -13,14 +13,14 @@ export const PROFILE_VI: ProfileContent = {
     photo: '/profile.jpg',
     photoAlt: 'Nguyễn Quốc Đại - Senior Backend Software Engineer',
     summary:
-      'Senior Backend Software Engineer với hơn 6 năm thiết kế và vận hành hệ thống backend high-performance cho các nền tảng báo chí và e-commerce. Mạnh về backend architecture, system design, tối ưu performance, background job và tích hợp third-party. Đã trực tiếp lo và vận hành nhiều hệ thống production quy mô lớn.'
+      'Senior Backend Software Engineer với hơn 6 năm thiết kế và vận hành hệ thống backend high-performance cho các nền tảng báo chí và e-commerce. Mạnh về backend architecture, tối ưu performance và trực tiếp làm chủ hệ thống production.'
   },
   quote: {text: 'Giải quyết vấn đề trước, rồi mới viết code', author: 'John Johnson'},
   // Skill groups and stacks are technical terms: identical to English.
   skills: PROFILE_EN.skills,
   otherSkills: [
-    {label: 'Vận hành production', text: 'Có kinh nghiệm observability, monitoring và xử lý incident trên production'},
-    {label: 'Teamwork', text: 'Giao tiếp tốt, chủ động share kiến thức kỹ thuật khi làm việc với nhiều team'},
+    {label: 'Vận hành production', text: 'Observability và xử lý incident'},
+    {label: 'Teamwork', text: 'Chủ động share kiến thức kỹ thuật'},
     {label: 'Problem solving', text: 'Phân tích và debug tốt các hệ thống phức tạp, thiết kế giải pháp dễ scale cho ứng dụng traffic lớn'},
     {label: 'Tự học', text: 'Luôn cập nhật công nghệ mới và áp dụng best practice vào công việc'},
     {label: 'Sở thích', text: 'Bóng đá, chạy bộ, công nghệ và system architecture'}
@@ -43,9 +43,8 @@ export const PROFILE_VI: ProfileContent = {
       position: 'Web Developer',
       technologies: 'PHP, Yii2 Framework, MySQL, Elasticsearch, Redis, Nginx, RabbitMQ, Git, Linux, Docker, Supervisor',
       achievements: [
-        'Maintain và cải tiến backend của các hệ thống web đang chạy production',
-        'Trực tiếp phát triển feature cho các website traffic lớn',
-        'Tham gia develop và deploy trên môi trường Linux, Docker'
+        'Maintain và cải tiến các thành phần backend của các hệ thống web đang chạy production',
+        'Phát triển feature và tham gia quy trình deploy cho các website traffic lớn chạy trên môi trường Linux và container'
       ]
     },
     {
@@ -59,8 +58,7 @@ export const PROFILE_VI: ProfileContent = {
       achievements: [
         'Maintain và phát triển backend cho các trang tin tức traffic lớn',
         'Thiết kế database schema, build API và các tool nội bộ cho quy trình biên tập nội dung',
-        'Build các package, module backend dùng chung để code dễ maintain và phát triển nhanh hơn',
-        'Viết background job và tool tự động để sync, chuyển đổi và tổng hợp dữ liệu',
+        'Build các thành phần backend dùng chung và tool tự động để sync, chuyển đổi và tổng hợp dữ liệu',
         'Trực tiếp deploy và vận hành production: config service, monitoring, logging để hệ thống chạy ổn định',
         'Nghiên cứu và triển khai Single Sign-On (SSO) dùng chung cho nhiều sản phẩm'
       ]
@@ -75,14 +73,14 @@ export const PROFILE_VI: ProfileContent = {
         'PHP, Python, Node.js, Laravel Framework, NestJS, LangGraph, MySQL, Redis, RabbitMQ, Kafka, GitLab, Linux, Docker, Kubernetes, Supervisor, Sentry, Rancher',
       thirdParties: 'Shopify, Jira, Segment, CustomerIO, Crisp Chat',
       achievements: [
-        'Thiết kế và phát triển backend service, hệ thống background job cho các Shopify app, tập trung vào performance và độ ổn định',
+        'Thiết kế và phát triển backend service dễ scale, hệ thống background job cho các Shopify app, tập trung vào performance, độ ổn định và khả năng maintain',
         'Thiết kế database schema và các thành phần backend core, phối hợp với PM trong technical planning và solution design',
         'Phụ trách backend các Shopify app, đảm bảo hệ thống ổn định, dễ scale và chạy liên tục',
         'Refactor các thành phần backend và xử lý các điểm nghẽn performance ở cả tầng application lẫn database',
-        'Tích hợp third-party và service nội bộ để mở rộng tính năng sản phẩm, tối ưu quy trình vận hành',
+        'Build tích hợp third-party và kết nối service nội bộ để mở rộng tính năng sản phẩm',
         'Phối hợp với team DevOps setup deploy trên Kubernetes, tích hợp monitoring và observability cho các backend service',
         'Nghiên cứu AI Agent workflow với LangGraph cho định hướng sản phẩm sắp tới',
-        'Dùng AI tool để nâng chất lượng code, debug nhanh hơn và tăng năng suất hằng ngày',
+        'Dùng AI tool để nâng chất lượng code, debug nhanh hơn và tăng năng suất phát triển',
         'Hỗ trợ các bạn junior qua code review và định hướng kỹ thuật về backend architecture, best practice'
       ]
     }
@@ -106,6 +104,6 @@ export const PROFILE_VI: ProfileContent = {
     {label: 'Kinh nghiệm', value: 'Hơn 6 năm làm web'},
     {label: 'Vị trí', value: 'Senior Backend Software Engineer'},
     {label: 'Ngày sinh', value: '27/10/1996'},
-    {label: 'Địa chỉ', value: 'Xã Mỹ Chánh, Huyện Phù Mỹ, Tỉnh Bình Định'}
+    {label: 'Địa chỉ', value: 'Tỉnh Bình Định, Việt Nam'}
   ]
 }
