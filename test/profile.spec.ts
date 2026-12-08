@@ -76,4 +76,42 @@ describe('profile content', () => {
     }
     expect(en.timeline[3].achievements).toContain('Researched AI Agent workflows using LangGraph for future product development')
   })
+
+  // The 2026-07 TopCV CV is the source: wherever it says something, the English copy says it in its words.
+  test('the English copy follows the CV word for word', () => {
+    expect(en.profile.summary).toBe(
+      'Senior Backend Software Engineer with 6+ years of experience designing and operating high-performance backend systems across media and e-commerce platforms. Strong background in backend architecture, performance optimization, and production system ownership.'
+    )
+    const bullets = (short: string) => en.timeline.find((e) => e.short === short)!.achievements
+    expect(bullets('Applancer')).toEqual([
+      'Maintained and enhanced backend components for production web platforms',
+      'Developed features and participated in deployment workflows for high-traffic websites running on Linux-based and containerized environments'
+    ])
+    expect(bullets('Tuoi Tre')).toEqual([
+      'Maintained and evolved backend systems for high-traffic news platforms operating in production environments',
+      'Designed database schemas and developed backend APIs and internal tools for content and editorial workflows',
+      'Built reusable backend components and automation tools for data synchronization, transformation, and aggregation',
+      'Implemented and operated production deployments, service configurations, monitoring, and logging to ensure system reliability',
+      'Researched and implemented a Single Sign-On (SSO) authentication solution across multiple platforms'
+    ])
+    expect(bullets('FireGroup')).toEqual([
+      'Designed and developed scalable backend services and background processing systems for Shopify-based applications, focusing on performance, reliability, and maintainability',
+      'Architected database schemas and core backend components, collaborating with PMs on technical planning and solution design',
+      'Owned and maintained Shopify application backends, ensuring system stability, scalability, and continuous service delivery',
+      'Refactored backend components and resolved performance bottlenecks across application and database layers',
+      'Built third-party integrations and internal service connections to extend product capabilities',
+      'Collaborated with DevOps teams to configure Kubernetes deployments and integrate monitoring and observability for backend services',
+      'Researched AI Agent workflows using LangGraph for future product development',
+      'Leveraged AI-assisted development tools to improve code quality, debugging efficiency, and development productivity',
+      'Supported junior engineers through code reviews and technical guidance on backend architecture and best practices'
+    ])
+    expect(en.skills.map((s) => s.group)).toEqual([
+      'Programming Languages',
+      'Database & Storage',
+      'Messaging & Event Processing',
+      'DevOps & Infrastructure',
+      'Third-party Integrations'
+    ])
+    expect(en.contact.find((c) => c.label === 'Address')!.value).toBe('Binh Dinh Province, Vietnam')
+  })
 })
