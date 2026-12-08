@@ -17,13 +17,13 @@
          class="relative flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
       <div class="w-full flex justify-between items-center" @click="toggleCatMenu">
         <span>{{ $t('nav.categories') }}</span>
-        <svg ref="iconCloseCatMenu" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20"
+        <svg ref="iconCloseCatMenu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20"
              fill="currentColor">
           <path fill-rule="evenodd"
                 d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
                 clip-rule="evenodd"/>
         </svg>
-        <svg ref="iconOpenCatMenu" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" viewBox="0 0 20 20"
+        <svg ref="iconOpenCatMenu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" viewBox="0 0 20 20"
              fill="currentColor">
           <path fill-rule="evenodd"
                 d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
@@ -43,24 +43,26 @@
       </ul>
     </div>
   </nav>
-  <nav v-else class="header-pills flex justify-end gap-1">
-    <NuxtLinkLocale to="/blog" :class="NAV_LINK">
-      <span>{{ $t('nav.blog') }}</span>
-    </NuxtLinkLocale>
-    <NuxtLinkLocale to="/about" :class="NAV_LINK">
-      <span>{{ $t('nav.about') }}</span>
-    </NuxtLinkLocale>
-    <LangSwitch :class="NAV_LINK"/>
+  <nav v-else class="site-nav flex justify-end items-center gap-2">
+    <div class="site-nav-group">
+      <NuxtLinkLocale to="/blog" class="site-nav-link">
+        <span>{{ $t('nav.blog') }}</span>
+      </NuxtLinkLocale>
+      <NuxtLinkLocale to="/about" class="site-nav-link">
+        <span>{{ $t('nav.about') }}</span>
+      </NuxtLinkLocale>
+      <LangSwitch class="site-nav-link site-nav-lang"/>
+    </div>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
-      <svg ref="iconCloseCatMenu" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125" viewBox="0 0 20 20"
+      <svg ref="iconCloseCatMenu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125" viewBox="0 0 20 20"
            fill="currentColor"
            @click="toggleCatMenu">
         <path fill-rule="evenodd"
               d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z"
               clip-rule="evenodd"/>
       </svg>
-      <svg ref="iconOpenCatMenu" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125 hidden"
+      <svg ref="iconOpenCatMenu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125 hidden"
            viewBox="0 0 20 20" fill="currentColor"
            @click="toggleCatMenu"
       >
@@ -101,11 +103,6 @@ export default {
       default: null
     }
   },
-  // One face, size and hover for Blog, About and the language switch: colour
-  // only, no zoom that shifts the row.
-  setup: () => ({
-    NAV_LINK: 'flex items-center px-4 py-3 font-semibold text-gray-600 dark:text-gray-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400'
-  }),
   computed: {
     store() {
       return useThemeStore()
