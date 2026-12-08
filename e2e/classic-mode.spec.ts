@@ -40,10 +40,10 @@ test.describe('classic mode (the v3.0.0 look, the default)', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
   })
 
-  test('the header switch cycles classic → cv → vibes and remembers it', async ({page}) => {
+  test('the corner switch cycles classic → cv → vibes and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
-    const button = page.locator('header .mode-switch-icon').filter({visible: true}).first()
+    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
     await button.click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'cv')
     await button.click()

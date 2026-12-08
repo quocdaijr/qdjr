@@ -22,15 +22,11 @@
     :title="t('mode.title', {current: LABEL[store.mode]})"
     @click="store.toggleMode()"
   >
-    <!-- classic mode: a page with a header bar; cv mode: a document; vibes mode: a sparkle. -->
-    <svg v-if="store.mode === 'classic'" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 5h16v14H4z M4 9h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <svg v-else-if="store.mode === 'cv'" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 12h6 M10 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <svg v-else viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" fill="currentColor"/>
+    <!-- One outline set: classic = a window, cv = a page of lines, vibes = a sparkle. -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path v-if="store.mode === 'classic'" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M4 9h16"/>
+      <path v-else-if="store.mode === 'cv'" d="M6 4h12v16H6z M9 9h6 M9 13h6 M9 17h3"/>
+      <path v-else d="M12 4l1.8 4.6L18.5 10.5l-4.7 1.8L12 17l-1.8-4.7-4.7-1.8 4.7-1.9z M18 16v4 M16 18h4"/>
     </svg>
   </button>
 </template>
@@ -48,22 +44,34 @@ const next = computed<Mode>(() => MODES[(MODES.indexOf(store.mode) + 1) % MODES.
 
 <style scoped>
 /* States: default · hover · focus-visible · active (pressed). The segmented
-   variant reuses main.css .seg. */
+   variant reuses main.css .seg. The icon variant floats in the bottom-left
+   corner of every page (layouts/default.vue), across from scroll-to-top. */
 .mode-switch-icon {
+  position: fixed;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  background: var(--color-paper);
-  transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  color: var(--color-muted);
+  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
 .mode-switch-icon:hover {
+  color: var(--color-ink);
   border-color: var(--color-accent);
+}
+
+.mode-switch-icon:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .mode-switch-icon:active {
@@ -71,7 +79,13 @@ const next = computed<Mode>(() => MODES[(MODES.indexOf(store.mode) + 1) % MODES.
 }
 
 .mode-switch-icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+@media print {
+  .mode-switch-icon {
+    display: none;
+  }
 }
 </style>

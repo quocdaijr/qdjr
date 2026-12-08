@@ -29,7 +29,5 @@ const target = computed(() => {
   justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  font-family: var(--vibe-font-mono);
-  letter-spacing: 0.06em;
 }
 </style>
