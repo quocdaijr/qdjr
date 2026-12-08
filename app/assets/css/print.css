@@ -18,6 +18,7 @@
      tokens, so the dark cv tokens (.dark[data-mode] and the media block in
      tokens.css) are overridden here by the stronger html-qualified selectors. */
   html[data-mode="cv"],
+  html[data-mode="cv"]:not([data-scheme]),
   html.dark[data-mode="cv"] {
     --color-paper: #fff;
     --color-paper-2: #fff;

@@ -5,6 +5,40 @@ useMode(test, 'cv')
 
 
 test.describe('cv mode', () => {
+  test('with no saved look the server renders cv', async ({browser}) => {
+    const context = await browser.newContext()
+    const html = await (await context.request.get('/en')).text()
+    expect(html).toMatch(/<html[^>]*data-mode="cv"/)
+    await context.close()
+  })
+
+  test('the corner light/dark switch beats the OS scheme and survives a reload', async ({page}) => {
+    await page.emulateMedia({colorScheme: 'light'})
+    await page.goto('/blog')
+    await page.waitForLoadState('networkidle')
+    await page.locator('.corner-controls .scheme-switch').click()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
+    await page.reload()
+    await page.waitForLoadState('networkidle') // hydrated again: the next click must reach Vue
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(255, 255, 255)')
+    // A light choice on a dark OS stays light: the OS media query no longer applies.
+    await page.emulateMedia({colorScheme: 'dark'})
+    await page.locator('.corner-controls .scheme-switch').click()
+    await expect(page.locator('html')).toHaveAttribute('data-scheme', 'light')
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(17, 24, 39)')
+  })
+
+  test('the language switcher shows both languages and marks the current one', async ({page}) => {
+    await page.goto('/en/blog')
+    const group = page.locator('.corner-controls .lang-switcher')
+    await expect(group.locator('a')).toHaveText(['VI', 'EN'])
+    await expect(group.locator('[aria-current]')).toHaveText('EN')
+    await expect(page.locator('header nav .lang-switch')).toHaveCount(0)
+  })
+
   test('a saved vibe alone does not re-enable the vibes', async ({page}) => {
     await page.addInitScript(() => localStorage.setItem('vibe', 'galaxy'))
     await page.goto('/blog')

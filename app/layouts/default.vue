@@ -24,7 +24,7 @@
         <Footer/>
       </div>
     </div>
-    <ModeSwitch variant="icon"/>
+    <CornerControls/>
   </div>
 </template>
 

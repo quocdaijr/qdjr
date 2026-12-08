@@ -1,6 +1,6 @@
 // Theme = mode (classic | cv | vibes, persisted) + vibe (user choice, persisted)
-// + dark mode (never persisted, no manual toggle: the Vietnam clock in vibes
-// mode, the OS colour scheme in classic and cv mode).
+// + dark mode: the visitor's light/dark choice when they made one (persisted),
+// otherwise the Vietnam clock in vibes mode and the OS colour scheme in classic and cv mode.
 import {defineStore} from 'pinia'
 import {isNightInVietnam} from '~/utils/vnTime'
 
@@ -15,8 +15,12 @@ export const VIBE_STORAGE_KEY = 'vibe'
 // (both fast, no scene) or the three.js vibes.
 export type Mode = 'classic' | 'cv' | 'vibes'
 export const MODES: readonly Mode[] = ['classic', 'cv', 'vibes'] as const
-export const DEFAULT_MODE: Mode = 'classic' // the v3.0.0 look by default; cv and vibes are one switch away
+export const DEFAULT_MODE: Mode = 'cv' // the plain cv by default; classic and vibes are one switch away
 export const MODE_STORAGE_KEY = 'mode'
+
+// A light/dark choice made with the corner switch; absent = follow the clock or the OS.
+export type Scheme = 'light' | 'dark'
+export const SCHEME_STORAGE_KEY = 'scheme'
 
 const CLOCK_INTERVAL_MS = 60_000
 export const SCHEME_QUERY = '(prefers-color-scheme: dark)'
@@ -33,6 +37,10 @@ export function isVibe(value: unknown): value is Vibe {
   return typeof value === 'string' && (VIBES as readonly string[]).includes(value)
 }
 
+export function isScheme(value: unknown): value is Scheme {
+  return value === 'light' || value === 'dark'
+}
+
 export function isMode(value: unknown): value is Mode {
   return typeof value === 'string' && (MODES as readonly string[]).includes(value)
 }
@@ -40,6 +48,7 @@ export function isMode(value: unknown): value is Mode {
 export interface ThemeState {
   mode: Mode
   vibe: Vibe
+  scheme: Scheme | null
   isDarkMode: boolean
   isInitialized: boolean
 }
@@ -48,6 +57,7 @@ export const useThemeStore = defineStore('theme', {
   state: (): ThemeState => ({
     mode: DEFAULT_MODE,
     vibe: DEFAULT_VIBE,
+    scheme: null,
     isDarkMode: false,
     isInitialized: false
   }),
@@ -71,7 +81,9 @@ export const useThemeStore = defineStore('theme', {
         const saved = localStorage.getItem(VIBE_STORAGE_KEY)
         this.vibe = isVibe(saved) ? saved : this.vibe
         persist(VIBE_STORAGE_KEY, this.vibe)
-        this.isDarkMode = this.mode === 'vibes' ? isNightInVietnam(now) : prefersDark
+        const scheme = localStorage.getItem(SCHEME_STORAGE_KEY)
+        this.scheme = isScheme(scheme) ? scheme : null
+        this.isDarkMode = this.darkFor(now, prefersDark)
         this.applyTheme()
         this.isInitialized = true
       }
@@ -85,9 +97,27 @@ export const useThemeStore = defineStore('theme', {
       this.mode = mode
       if (import.meta.client) {
         persist(MODE_STORAGE_KEY, mode)
-        this.isDarkMode = mode === 'vibes' ? isNightInVietnam(new Date()) : window.matchMedia(SCHEME_QUERY).matches
+        this.isDarkMode = this.darkFor(new Date(), window.matchMedia(SCHEME_QUERY).matches)
       }
       this.applyTheme()
+    },
+
+    // The visitor's choice first, then the clock (vibes) or the OS scheme.
+    darkFor(now: Date, prefersDark: boolean): boolean {
+      if (this.scheme) return this.scheme === 'dark'
+      return this.mode === 'vibes' ? isNightInVietnam(now) : prefersDark
+    },
+
+    setScheme(scheme: Scheme) {
+      if (!isScheme(scheme)) return
+      this.scheme = scheme
+      if (import.meta.client) persist(SCHEME_STORAGE_KEY, scheme)
+      this.isDarkMode = scheme === 'dark'
+      this.applyTheme()
+    },
+
+    toggleScheme() {
+      this.setScheme(this.isDarkMode ? 'light' : 'dark')
     },
 
     toggleMode() {
@@ -109,13 +139,13 @@ export const useThemeStore = defineStore('theme', {
     // Vibes mode: dark follows the Vietnam clock (called once a minute by
     // startClock()). Classic and CV mode: the OS scheme (syncScheme).
     syncClock(now: Date = new Date()) {
-      if (this.mode !== 'vibes') return
+      if (this.mode !== 'vibes' || this.scheme) return
       this.isDarkMode = isNightInVietnam(now)
       this.applyTheme()
     },
 
     syncScheme(prefersDark: boolean) {
-      if (this.mode === 'vibes') return
+      if (this.mode === 'vibes' || this.scheme) return
       this.isDarkMode = prefersDark
       this.applyTheme()
     },
@@ -127,6 +157,9 @@ export const useThemeStore = defineStore('theme', {
         html.dataset.mode = this.mode
         if (this.mode === 'vibes') html.dataset.vibe = this.vibe
         else delete html.dataset.vibe
+        // data-scheme turns off the OS media-query dark in tokens.css: the choice rules.
+        if (this.scheme) html.dataset.scheme = this.scheme
+        else delete html.dataset.scheme
       }
     },
 

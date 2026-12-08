@@ -1,17 +1,12 @@
 <template>
-  <div class="flex justify-end">
-    <form :action="localePath('/blog/search')" role="search" @submit.prevent="submit"
-          class="w-3/4 shadow p-1 rounded-lg flex mx-auto bg-gray-50 text-gray-600 border border-gray-300 hover:border-gray-400
-     dark:text-gray-300 dark:bg-gray-700 dark:border-gray-700 dark:hover:border-gray-500">
+  <div class="flex justify-center">
+    <form :action="localePath('/blog/search')" role="search" class="post-search" @submit.prevent="submit">
       <label for="site-search" class="sr-only">{{ t('search.label') }}</label>
-      <input id="site-search" v-model="q" name="q" type="search"
-             class="w-full rounded p-1 focus:outline-hidden bg-gray-50 dark:bg-gray-700"
+      <input id="site-search" v-model="q" name="q" type="search" class="post-search-input"
              :placeholder="t('search.placeholder')">
-      <button type="submit" :aria-label="t('search.submit')">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-8 sm:w-8" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd"
-                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                clip-rule="evenodd"/>
+      <button type="submit" class="post-search-submit" :aria-label="t('search.submit')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4"/>
         </svg>
       </button>
     </form>
@@ -52,3 +47,80 @@ function submit() {
   router.push({path: localePath('/blog/search'), query: {q: term}})
 }
 </script>
+
+<style scoped>
+/* Hallmark · component: search · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+   A quiet field the menu's height: hairline border, ink on focus, a small outline icon.
+   waive: disabled, loading, error, success: it submits to the results page, which owns those states */
+.post-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 26rem;
+  height: 2.75rem;
+  padding: 0 var(--space-3xs) 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+[data-mode="cv"] .post-search {
+  background: var(--color-paper);
+  backdrop-filter: none;
+}
+
+.post-search:hover {
+  border-color: var(--color-muted);
+}
+
+.post-search:focus-within {
+  border-color: var(--color-ink);
+}
+
+.post-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.post-search-input::placeholder {
+  color: var(--color-muted);
+}
+
+.post-search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.post-search-submit:hover {
+  color: var(--color-ink);
+}
+
+.post-search-submit:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.post-search-submit:active {
+  transform: translateY(1px);
+}
+
+.post-search-submit svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+</style>

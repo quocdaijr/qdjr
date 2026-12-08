@@ -11,7 +11,6 @@
     <div class="px-5 py-3 flex flex-col items-start gap-3">
       <ModeSwitch variant="segmented"/>
       <VibeSwitch v-if="store.isVibes" variant="segmented"/>
-      <LangSwitch class="font-semibold text-gray-600 dark:text-gray-300" @click="methodToggleNav"/>
     </div>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
@@ -43,16 +42,13 @@
       </ul>
     </div>
   </nav>
-  <nav v-else class="site-nav flex justify-end items-center gap-2">
-    <div class="site-nav-group">
-      <NuxtLinkLocale to="/blog" class="site-nav-link">
-        <span>{{ $t('nav.blog') }}</span>
-      </NuxtLinkLocale>
-      <NuxtLinkLocale to="/about" class="site-nav-link">
-        <span>{{ $t('nav.about') }}</span>
-      </NuxtLinkLocale>
-      <LangSwitch class="site-nav-link site-nav-lang"/>
-    </div>
+  <nav v-else class="site-nav flex justify-end items-center gap-1">
+    <NuxtLinkLocale to="/blog" class="site-nav-link">
+      <span>{{ $t('nav.blog') }}</span>
+    </NuxtLinkLocale>
+    <NuxtLinkLocale to="/about" class="site-nav-link">
+      <span>{{ $t('nav.about') }}</span>
+    </NuxtLinkLocale>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
       <svg ref="iconCloseCatMenu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125" viewBox="0 0 20 20"

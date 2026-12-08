@@ -43,7 +43,7 @@ export default defineNuxtConfig({
       // before any script runs. data-vibe is set by plugins/theme.ts on every
       // (server-rendered) request, in vibes mode only: a config default here
       // would survive the plugin's `undefined` and leak into the other modes.
-      htmlAttrs: {'data-mode': 'classic'},
+      htmlAttrs: {'data-mode': 'cv'},
       title: 'QDJR',
       meta: [
         { charset: 'utf-8' },
