@@ -15,7 +15,7 @@ export const PROFILE_VI: ProfileContent = {
     summary:
       'Senior Backend Software Engineer với hơn 6 năm thiết kế và vận hành hệ thống backend high-performance cho các nền tảng báo chí và e-commerce. Mạnh về backend architecture, tối ưu performance và trực tiếp làm chủ hệ thống production.'
   },
-  quote: {text: 'Giải quyết vấn đề trước, rồi mới viết code', author: 'John Johnson'},
+  quote: {text: 'First, solve the problem. Then, write the code', author: 'John Johnson'},
   // Skill groups and stacks are technical terms: identical to English.
   skills: PROFILE_EN.skills,
   otherSkills: [
