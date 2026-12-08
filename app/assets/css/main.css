@@ -221,6 +221,12 @@ header nav a {
   display: none; /* the classic header scrolls away with the page */
 }
 
+/* …but pinned while the drawer is open, it needs the band like the others. */
+[data-mode="classic"] .site-header.is-menu-open::before {
+  display: block;
+  opacity: 1;
+}
+
 @supports not (backdrop-filter: blur(1px)) {
   .site-header::before {
     background: var(--reading-ground);
