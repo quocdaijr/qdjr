@@ -7,7 +7,7 @@ useVibes(test)
 // node the background is the nearest opaque ancestor (falling back to white,
 // which is what the browser paints). Text drawn straight over the three.js
 // canvas is measured against the page paper, an approximation the design
-// accepts (see design.md, Marquee Hero).
+// accepts (see DESIGN.md, Marquee Hero).
 const PAGES = ['/', '/about', '/blog', '/blog/hello-world', '/blog/search?q=zzzz', '/trang-khong-ton-tai']
 const VIBES = ['terminal', 'cartoon', 'galaxy'] as const
 const VN_NOON = new Date('2026-10-01T05:00:00Z')
@@ -46,7 +46,7 @@ const collectFailures = () => {
   // panels (/about stops, the trip itinerary) and text on the veiled scene of
   // the other pages sit on the 3D canvas; it is blurred behind them and painted
   // in the same light or dark register as the page, so like text drawn straight
-  // on the home page they are measured over the page ground (design.md § Surfaces).
+  // on the home page they are measured over the page ground (DESIGN.md § Surfaces).
   const over = (top: number[], under: number[]) => [...[0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])), 1]
   const backgroundsOf = (el: Element | null): number[][] => {
     for (let e = el; e; e = e.parentElement) {

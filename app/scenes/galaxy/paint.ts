@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 // Procedural "storybook" paint for the solar system: every surface is a
-// shader (no image files, design.md § Per-page allowances). Noise lives in
+// shader (no image files, DESIGN.md § Components › Scenes). Noise lives in
 // object space so features turn with the body. The sun at the origin is the
 // light: soft cartoon terminator, a rim highlight, ambient fill.
 

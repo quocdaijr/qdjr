@@ -22,7 +22,7 @@ const STEP = 1.25
 </script>
 
 <style scoped>
-/* Hallmark · component: icon button group · genre: per design.md · theme: active vibe
+/* Hallmark · component: icon button group · genre: per DESIGN.md · theme: active vibe
  * states: default · hover · focus · active. disabled / loading / error / success do not apply:
  * zoom is clamped silently and the actions are instant. */
 .view-controls {

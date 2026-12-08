@@ -49,7 +49,7 @@ function submit() {
 </script>
 
 <style scoped>
-/* Hallmark · component: search · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+/* Hallmark · component: search · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    A quiet field the menu's height: hairline border, ink on focus, a small outline icon.
    waive: disabled, loading, error, success: it submits to the results page, which owns those states */
 .post-search {

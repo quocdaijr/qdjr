@@ -73,7 +73,7 @@ function submit() {
 </script>
 
 <style scoped>
-/* Hallmark · component: form (planner) · genre: per design.md · theme: active vibe
+/* Hallmark · component: form (planner) · genre: per DESIGN.md · theme: active vibe
  * states: default · hover · focus · active · disabled (tools at the ends) · error (needAll) · loading/success: on /trips/plan */
 .planner {
   display: grid;

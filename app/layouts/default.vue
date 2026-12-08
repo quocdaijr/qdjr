@@ -40,7 +40,7 @@ const store = useThemeStore()
 const route = useRoute()
 const getRouteBaseName = useRouteBaseName()
 const routeName = computed(() => String(getRouteBaseName(route) ?? ''))
-// Vibes mode: every page (design.md § Per-page allowances); cv mode: trip pages only.
+// Vibes mode: every page (DESIGN.md § Components › Scenes); cv mode: trip pages only.
 const hasScene = computed(() => hasSceneFor(store.mode, routeName.value))
 const sceneReady = ref(false)
 const sceneDrawn = ref(false)

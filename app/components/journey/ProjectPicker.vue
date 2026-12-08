@@ -97,7 +97,7 @@ onBeforeUnmount(() => (focus.value = null))
 </script>
 
 <style scoped>
-/* Hallmark · component: picker (grouped list + detail) · genre: per design.md · theme: active vibe
+/* Hallmark · component: picker (grouped list + detail) · genre: per DESIGN.md · theme: active vibe
  * states: default · hover · focus · active · pressed. disabled / loading / error / success do not
  * apply: the list is static profile data. */
 .picker {

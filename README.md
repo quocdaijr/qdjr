@@ -73,7 +73,7 @@ renders the right one (`app/stores/theme.ts`, `app/plugins/theme.ts`):
 
 Trip pages draw their road in both modes: the scene is the page's content. The
 profile content lives in `app/data/profile.ts`; the locked design system is
-documented in [`design.md`](./design.md).
+documented in [`DESIGN.md`](./DESIGN.md).
 
 
 ## 🌐 Languages
