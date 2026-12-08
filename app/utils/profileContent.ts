@@ -12,6 +12,10 @@ export function pickProfileContent(content: unknown, locale: string): ProfileCon
   if (!content || typeof content !== 'object') return null
   const entry = (content as Record<string, unknown>)[locale]
   if (!entry || typeof entry !== 'object') return null
-  const hasAll = SECTIONS.every((key) => key in (entry as Record<string, unknown>))
-  return hasAll ? (entry as ProfileContent) : null
+  const hasAll = (value: unknown): value is ProfileContent =>
+    !!value && typeof value === 'object' && SECTIONS.every((key) => key in (value as Record<string, unknown>))
+  if (!hasAll(entry)) return null
+  // A quote is cited in its own words, never translated: every language shows the English one.
+  const english = (content as Record<string, unknown>).en
+  return hasAll(english) && locale !== 'en' ? {...entry, quote: english.quote} : entry
 }
