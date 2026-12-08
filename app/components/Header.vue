@@ -7,7 +7,7 @@
       <div class="w-1/12 flex justify-start">
         <NuxtLinkLocale to="/" class="inline-block mb-1 hover:scale-125">
           <span class="sr-only">{{ $t('nav.home') }}</span>
-          <img class="w-10 pt-2" :src="logoSrc" alt="QDJr">
+          <img class="w-10 pt-2" :src="logoSrc" alt="QDJr" width="40" height="40">
         </NuxtLinkLocale>
       </div>
       <!-- The nav keeps its natural width (labels differ per language); search takes the rest. -->
@@ -56,7 +56,7 @@
       <div class="w-2/12 flex justify-end">
         <NuxtLinkLocale to="/" class="inline-block hover:scale-125">
           <span class="sr-only">{{ $t('nav.home') }}</span>
-          <img class="w-10" :src="logoSrc" alt="QDJr">
+          <img class="w-10" :src="logoSrc" alt="QDJr" width="40" height="40">
         </NuxtLinkLocale>
       </div>
     </div>
