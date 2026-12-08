@@ -44,17 +44,13 @@
     </div>
   </nav>
   <nav v-else class="header-pills flex justify-end gap-1">
-    <NuxtLinkLocale to="/blog"
-              class="flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300
-               hover:scale-125 hover:text-blue-600 dark:hover:text-blue-400">
+    <NuxtLinkLocale to="/blog" :class="NAV_LINK">
       <span>{{ $t('nav.blog') }}</span>
     </NuxtLinkLocale>
-    <NuxtLinkLocale to="/about"
-              class="flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300
-               hover:scale-125 hover:text-blue-600 dark:hover:text-blue-400">
+    <NuxtLinkLocale to="/about" :class="NAV_LINK">
       <span>{{ $t('nav.about') }}</span>
     </NuxtLinkLocale>
-    <LangSwitch class="px-3 font-semibold text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"/>
+    <LangSwitch :class="NAV_LINK"/>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
       <svg ref="iconCloseCatMenu" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hover:scale-125" viewBox="0 0 20 20"
@@ -105,6 +101,11 @@ export default {
       default: null
     }
   },
+  // One face, size and hover for Blog, About and the language switch: colour
+  // only, no zoom that shifts the row.
+  setup: () => ({
+    NAV_LINK: 'flex items-center px-4 py-3 font-semibold text-gray-600 dark:text-gray-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400'
+  }),
   computed: {
     store() {
       return useThemeStore()

@@ -7,7 +7,12 @@
          the WebGL context alive across pages. It mounts — and its three.js
          chunk downloads — only once the page has loaded and gone idle, so the
          text paints and answers input first. -->
-    <LazyVibeScene v-if="hasScene && sceneReady"/>
+    <LazyVibeScene v-if="hasScene && sceneReady" @drawn="sceneDrawn = true"/>
+    <!-- While the scene downloads and compiles: a small spinner, so the wait reads as loading, not a hang. -->
+    <p v-if="hasScene && !sceneDrawn" class="scene-loading" role="status">
+      <span class="scene-loading-ring" aria-hidden="true"></span>
+      {{ $t('scene.loading') }}
+    </p>
     <!-- Pages without panels of their own read straight over the scene, as on /: a full-screen veil softens and blurs it behind the text. -->
     <div v-if="readOverScene" class="scene-veil" aria-hidden="true"></div>
     <div class="relative z-10 max-w-3xl px-2 mx-auto sm:px-6 xl:max-w-5xl xl:px-0">
@@ -19,6 +24,7 @@
         <Footer/>
       </div>
     </div>
+    <ModeSwitch variant="icon"/>
   </div>
 </template>
 
@@ -37,6 +43,11 @@ const routeName = computed(() => String(getRouteBaseName(route) ?? ''))
 // Vibes mode: every page (design.md § Per-page allowances); cv mode: trip pages only.
 const hasScene = computed(() => hasSceneFor(store.mode, routeName.value))
 const sceneReady = ref(false)
+const sceneDrawn = ref(false)
+// Leaving the scene's modes unmounts it; coming back shows the cue again.
+watch(hasScene, (has) => {
+  if (!has) sceneDrawn.value = false
+})
 let cancelScene = () => {}
 onMounted(() => (cancelScene = whenIdle(() => (sceneReady.value = true), {settle: SCENE_SETTLE_MS[readDeviceTier()]})))
 onBeforeUnmount(() => cancelScene())
