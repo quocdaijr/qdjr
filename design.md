@@ -17,7 +17,7 @@ and the OS scheme in classic and cv mode, until the visitor picks one with the c
 choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every mode. Every variant ships both modes.
 
 ## Chrome
-- Header: logo, the search field (hairline, the menu's height) and two text links, Blog and About; the current page is ink, underlined in the accent. No box round them. Pinned (cv, vibes): clear at the top of the page; once scrolled, a frosted band (85 % page ground, blur) with a hairline under it, spanning the viewport.
+- Header: logo, the search field (hairline, the menu's height) and two text links, Blog and About; the current page is ink, underlined in the accent. No box round them. Pinned (cv, vibes): clear at the top of the page; once scrolled, a frosted band (85 % page ground, blur) with a soft shadow under it (no line), spanning the viewport.
 - Bottom-left corner (`CornerControls.vue`): the settings in one row of small frosted controls: the look (classic → cv → vibes), light/dark, and the language as a VI | EN pair with the current one filled.
 
 ## Macrostructure family
