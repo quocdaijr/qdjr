@@ -197,9 +197,50 @@ header nav a {
   white-space: nowrap;
 }
 
-/* The pinned header has no band of its own; each control carries a frosted
-   pill so it stays readable over whatever scrolls beneath it. */
-.site-nav-link,
+/* Hallmark · component: header band · genre: per mode (design.md) · theme: locked design.md · states: 8 · contrast: pass · v2.0.0
+   Clear at the top of the page; once it scrolls, a frosted band with a hairline under it sets the menu apart.
+   waive: hover, focus-visible, active, disabled, loading, error, success: a surface, not a control */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vmax; /* past both edges of the centred column; html and body clip the overflow */
+  z-index: -1;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: color-mix(in oklch, var(--reading-ground) 85%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+[data-mode="classic"] .site-header::before {
+  display: none; /* the classic header scrolls away with the page */
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header::before {
+    background: var(--reading-ground);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header::before {
+    background: var(--reading-ground);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before {
+    transition: none;
+  }
+}
+
+/* The small controls in the header keep a frosted pill of their own. */
 .header-pill {
   background: color-mix(in oklch, var(--color-paper) 85%, transparent);
   backdrop-filter: blur(8px);
@@ -210,6 +251,7 @@ header nav a {
    Two words, no box: muted until hovered; the page you are on is ink, underlined in the accent.
    waive: disabled, loading, error, success: plain links to two pages, which cannot be unavailable or pending */
 .site-nav-link {
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -219,17 +261,6 @@ header nav a {
   font-weight: 500;
   text-decoration: none;
   transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-}
-
-/* cv: plain paper, no glass. classic: no fill, as its header always had. */
-[data-mode="cv"] .site-nav-link {
-  background: var(--reading-ground); /* the page's own ground: an opaque fill that shows no box */
-  backdrop-filter: none;
-}
-
-[data-mode="classic"] .site-nav-link {
-  background: none;
-  backdrop-filter: none;
 }
 
 .site-nav > .site-nav-link:hover,

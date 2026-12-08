@@ -21,7 +21,7 @@ test.describe('sticky header', () => {
   }
 
   for (const look of ['cv', 'terminal', 'cartoon', 'galaxy']) {
-    test(`the pinned header has no background band; its controls carry their own (${look})`, async ({page}, testInfo) => {
+    test(`the pinned header is clear at the top and gains a frosted band once scrolled (${look})`, async ({page}, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'desktop nav')
       if (look === 'cv') await page.context().addCookies([modeCookie('cv')])
       else {
@@ -29,13 +29,19 @@ test.describe('sticky header', () => {
         await page.addInitScript((v) => localStorage.setItem('vibe', v), look)
       }
       await page.goto('/about')
-      const bg = (selector: string) => page.locator(selector).filter({visible: true}).first().evaluate((el) => getComputedStyle(el).backgroundColor)
-      expect(await bg('body header')).toBe('rgba(0, 0, 0, 0)')
-      // Links stay readable over whatever scrolls beneath: a mostly opaque fill.
-      const alpha = (css: string) => Number(css.match(/[\d.]+/g)!.at(-1))
-      const link = await bg('header nav a')
-      expect(link).not.toBe('rgba(0, 0, 0, 0)')
-      expect(alpha(link)).toBeGreaterThanOrEqual(0.8)
+      await page.waitForLoadState('networkidle')
+      const header = page.locator('body header').first()
+      const band = () => header.evaluate((el) => {
+        const style = getComputedStyle(el, '::before')
+        return {opacity: Number(style.opacity), alpha: Number(style.backgroundColor.match(/[\d.]+/g)!.at(-1))}
+      })
+      expect(await header.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+      expect((await band()).opacity).toBe(0)
+      await page.mouse.wheel(0, 600)
+      await expect(header).toHaveClass(/is-scrolled/)
+      // Readable over whatever scrolls beneath: a mostly opaque band.
+      await expect.poll(async () => (await band()).opacity).toBe(1)
+      expect((await band()).alpha).toBeGreaterThanOrEqual(0.8)
     })
   }
 })

@@ -1,8 +1,9 @@
 <template>
-  <!-- Pinned while scrolling, with no band of its own: each control carries a frosted pill
-       (main.css .header-pill). No backdrop-filter on the header itself: it would make the
-       header the containing block of the fixed mobile drawer and clip it to the header box. -->
-  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6">
+  <!-- Pinned while scrolling. Clear at the top of the page; once scrolled, a frosted band
+       (main.css .site-header.is-scrolled::before) sets it apart from the content. The band is a
+       pseudo-element: backdrop-filter on the header itself would make it the containing block
+       of the fixed mobile drawer and clip the drawer to the header box. -->
+  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled}">
     <div class="hidden md:flex items-center justify-between max-w-(--breakpoint-lg) mx-auto">
       <div class="w-1/12 flex justify-start">
         <NuxtLinkLocale to="/" class="inline-block mb-1 hover:scale-125">
@@ -71,6 +72,7 @@ export default {
   data() {
     return {
       isOpenMenu: false,
+      isScrolled: false,
       categories: null
     }
   },
@@ -97,10 +99,18 @@ export default {
       document.body.style.overflow = isOpen ? 'hidden' : ''
     }
   },
+  mounted() {
+    this.onScroll()
+    window.addEventListener('scroll', this.onScroll, {passive: true})
+  },
   beforeUnmount() {
     document.body.style.overflow = ''
+    window.removeEventListener('scroll', this.onScroll)
   },
   methods: {
+    onScroll() {
+      this.isScrolled = window.scrollY > 0
+    },
     toggleNav() {
       this.isOpenMenu = !this.isOpenMenu
     },
