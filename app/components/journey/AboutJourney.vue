@@ -1,5 +1,6 @@
 <template>
-  <div class="journey" :data-active-stop="activeStop">
+  <!-- is-live: stops dim only once the script that un-dims them runs (no JS, find-in-page: all readable). -->
+  <div class="journey" :class="{'is-live': isLive}" :data-active-stop="activeStop">
     <JourneyRail :labels="stopLabels" :active="activeStop" :sub="{stop: projectsIndex, count: content.projects.length, active: focus}"/>
 
     <JourneyStop :index="0" :title="content.profile.displayName" :level="1" :active="activeStop === 0">
@@ -16,7 +17,7 @@
       <p class="journey-hint" aria-hidden="true">{{ t('about.scrollHint') }}</p>
     </JourneyStop>
 
-    <JourneyStop :index="1" :title="t('about.whatIDo')" :active="activeStop === 1">
+    <JourneyStop :index="1" :title="t('about.whatIDo')" :active="activeStop === 1" sticky-title>
       <!-- One table: technical skills, then the soft skills in the same rhythm. -->
       <dl class="spec">
         <template v-for="skill in content.skills" :key="skill.group">
@@ -91,7 +92,9 @@ const {activeStop} = useJourney(stopLabels.value.length)
 // Arriving from a scene click on / (or a shared link): stops mount after load,
 // so scroll to the requested one once they exist.
 const route = useRoute()
+const isLive = ref(false)
 onMounted(() => {
+  isLive.value = true
   const id = route.hash.slice(1)
   if (id.startsWith('stop-')) nextTick(() => document.getElementById(id)?.scrollIntoView({block: 'center'}))
 })

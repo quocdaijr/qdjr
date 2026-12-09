@@ -40,12 +40,15 @@ const {t} = useI18n()
     transform: translateY(-50%);
   }
 
+  /* One reading ground under the whole rail: the labels never sit bare on the moving scene. */
   .rail-list {
     display: grid;
     justify-items: start;
     gap: var(--space-3xs);
     margin: 0;
-    padding: 0;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-card);
+    background: color-mix(in oklch, var(--color-paper) 85%, transparent);
     list-style: none;
   }
 
@@ -73,7 +76,7 @@ const {t} = useI18n()
 
   .rail-link[aria-current="step"] {
     color: var(--color-ink);
-    background: color-mix(in oklch, var(--color-paper) 85%, transparent);
+    font-weight: 600;
   }
 
   .rail-dot {
@@ -90,8 +93,7 @@ const {t} = useI18n()
   }
 
   .rail-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
+    font-size: var(--text-sm);
   }
 
   .rail-sub {

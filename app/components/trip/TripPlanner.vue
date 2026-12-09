@@ -1,6 +1,6 @@
 <template>
   <form class="planner" :aria-labelledby="`${uid}-title`" @submit.prevent="submit">
-    <h2 :id="`${uid}-title`" class="planner-title font-display">{{ t('trips.planner.title') }}</h2>
+    <component :is="`h${level}`" :id="`${uid}-title`" class="planner-title font-display">{{ t('trips.planner.title') }}</component>
     <p class="planner-intro">{{ t('trips.planner.intro') }}</p>
 
     <ol class="planner-stops">
@@ -35,6 +35,9 @@
 import {VEHICLES, type Vehicle} from '~/data/trips'
 import {readPlanQuery, writePlanQuery} from '~/utils/tripQuery'
 import PlaceInput, {type PlaceChoice} from './PlaceInput.vue'
+
+// level: 1 where the planner is the whole page (/trips/plan without a trip).
+withDefaults(defineProps<{level?: 1 | 2}>(), {level: 2})
 
 // "Plan your own trip": an origin, one to five more stops in order, a
 // vehicle; submitting opens /trips/plan with the trip in its URL. Arriving

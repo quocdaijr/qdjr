@@ -7,19 +7,23 @@
     :aria-labelledby="`stop-${index}-title`"
   >
     <div class="stop-panel" :class="{'is-wide': wide}">
-      <component :is="`h${level}`" :id="`stop-${index}-title`" class="stop-title font-display">
-        {{ title }}
-      </component>
+      <div class="stop-head" :class="{'is-sticky': stickyTitle}">
+        <component :is="`h${level}`" :id="`stop-${index}-title`" class="stop-title font-display">
+          {{ title }}
+        </component>
+      </div>
       <slot />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: boolean; wide?: boolean}>(), {
+// stickyTitle: for a stop taller than the screen, so its title stays in view under the header.
+withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: boolean; wide?: boolean; stickyTitle?: boolean}>(), {
   level: 2,
   active: false,
-  wide: false
+  wide: false,
+  stickyTitle: false
 })
 </script>
 
@@ -36,20 +40,27 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 
 /* Frosted paper panel (50 % paper + 18 px blur, DESIGN.md § Surfaces): the
    scene shows through softly.
-   A stop waits, dimmed and slightly low, until it is the centred one; then
-   the panel settles and its contents follow in a short stagger. Only
-   opacity and transform move. */
+   Once the journey is live (.is-live, set on mount), a stop waits, half dimmed
+   and slightly low, until it is the centred one; then the panel settles and its
+   contents follow in a short stagger. Only opacity and transform move. Before
+   that (no JS, before hydration) every stop is fully readable. */
 .stop-panel {
+  --stop-pad-y: var(--space-lg);
+  --stop-pad-x: var(--space-md);
+
   max-width: 65ch;
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--stop-pad-y) var(--stop-pad-x);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   background: color-mix(in oklch, var(--color-paper) 50%, transparent);
   backdrop-filter: blur(18px) saturate(1.3);
   color: var(--color-ink);
-  opacity: 0.35;
-  transform: translateY(16px);
   transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+
+.is-live .stop:not(.is-active) .stop-panel {
+  opacity: 0.5;
+  transform: translateY(16px);
 }
 
 /* No blur support, or the reader asked for less transparency: solid paper. */
@@ -71,9 +82,7 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 }
 
 .stop-panel > * {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition: transform var(--dur-long) var(--ease-out);
 }
 
 .stop-panel > :nth-child(2) { transition-delay: 60ms; }
@@ -83,10 +92,8 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 .stop-panel > :nth-child(6) { transition-delay: 300ms; }
 .stop-panel > :nth-child(n + 7) { transition-delay: 360ms; }
 
-.stop.is-active .stop-panel,
-.stop.is-active .stop-panel > * {
-  opacity: 1;
-  transform: none;
+.is-live .stop:not(.is-active) .stop-panel > * {
+  transform: translateY(8px);
 }
 
 .stop-title {
@@ -99,13 +106,57 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
   min-width: 0;
 }
 
+/* A long stop keeps its title under the header while it scrolls. The head is
+   the scroll-state container; its title turns into a solid band spanning the
+   panel only while stuck (solid, so no text shows through). Without scroll-state
+   queries the band is always on. */
+.stop-head.is-sticky {
+  position: sticky;
+  top: 4.75rem; /* the mobile header row */
+  z-index: 1;
+  container-type: scroll-state;
+  margin-inline: calc(-1 * var(--stop-pad-x));
+}
+
+.stop-head.is-sticky > .stop-title {
+  margin-bottom: var(--space-sm);
+  padding: var(--space-2xs) var(--stop-pad-x);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+@supports not (container-type: scroll-state) {
+  .stop-head.is-sticky > .stop-title {
+    background: var(--color-paper);
+  }
+}
+
+@container scroll-state(stuck: top) {
+  .stop-title {
+    background: var(--color-paper);
+    box-shadow: 0 var(--space-3xs) var(--space-sm) color-mix(in oklch, var(--color-ink) 8%, transparent);
+  }
+}
+
 h1.stop-title {
   font-size: var(--text-2xl);
 }
 
+@media (width >= 48rem) {
+  .stop-head.is-sticky {
+    top: 5.25rem; /* the md header row (py-4) */
+  }
+}
+
+@media (width >= 64rem) {
+  .stop-head.is-sticky {
+    top: 6.25rem; /* the lg header row (py-6) */
+  }
+}
+
 @media (width >= 60rem) {
   .stop-panel {
-    padding: var(--space-xl) var(--space-lg);
+    --stop-pad-y: var(--space-xl);
+    --stop-pad-x: var(--space-lg);
   }
 }
 
