@@ -735,12 +735,23 @@ header nav a {
   margin-bottom: 0;
 }
 
-/* "Expert  PHP (Yii2, Laravel)": wrapped values indent past the level label. */
+/* "Expert  PHP (Yii2, Laravel)": wrapped values indent past the level label.
+   The level column is shared by the row's lines (subgrid) and as wide as its
+   widest label, so a wide face (JetBrains Mono) never runs into the value. */
+.spec dd:has(.spec-line) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-2xs);
+}
+
+.spec dd:has(.spec-line) > p {
+  grid-column: 1 / -1;
+}
+
 .spec-line {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: var(--space-2xs);
 }
 
 /* Ink text (accent text this small cannot hold AA on the glass panel); the

@@ -29,7 +29,7 @@
             </p>
           </div>
 
-          <article class="prose md:prose-lg max-w-none dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
+          <article class="prose md:prose-lg max-w-[68ch] dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
             <div v-html="post.html"/>
           </article>
 

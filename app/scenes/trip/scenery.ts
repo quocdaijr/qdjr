@@ -16,7 +16,8 @@ const SAMPLE_STEP = 0.6 // road samples for the terrain, world units
 const TOWN = {houses: 6, radius: 3.4, clear: 1.6, endClear: 2.6}
 const CITY = {every: 0.8, near: 1.5, far: 3.4, height: [0.6, 1.9] as const, gaps: 0.35}
 const PIN = {side: 2, height: 2.2, bob: 0.15}
-const LABEL = {stop: 1, place: 0.7, rise: 3.4, apart: 7, stack: 1.6}
+// maxPx: near the camera a name stops growing at about body-text size, so it never covers the header or the panel.
+const LABEL = {stop: 1, place: 0.7, rise: 3.4, apart: 7, stack: 1.6, maxPx: 24}
 const CLEAR_TOWN = 4 // nothing grows this close to a town or a city block
 
 export interface Scenery {
@@ -115,7 +116,7 @@ export function buildScenery(
   // Labels close together stack upwards instead of overprinting each other.
   const signs: THREE.Vector3[] = []
   const sign = (text: string, height: number, at: THREE.Vector3) => {
-    const sprite = monoLabel(text, kit.isDark ? '#f3ead3' : '#3f2a1f', height)
+    const sprite = monoLabel(text, kit.isDark ? '#f3ead3' : '#3f2a1f', height, {maxPx: LABEL.maxPx})
     if (!sprite) return
     const near = signs.filter((o) => Math.hypot(o.x - at.x, o.z - at.z) < LABEL.apart)
     let y = at.y

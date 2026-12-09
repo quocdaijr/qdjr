@@ -108,11 +108,11 @@ export const createGalaxyScene: SceneFactory = ({isDark, aspect, reduceMotion = 
   const stopShot = (stop: number, focus: number | null): Shot => {
     const {i, picked, object} = subjectOf(stop, focus)
     const target = object.getWorldPosition(new THREE.Vector3())
-    if (!picked) return chaseShot(target, bodies.radii[i], camera.aspect)
+    if (!picked) return chaseShot(target, bodies.radii[i], camera.aspect, {wide: i === PROJECTS_STOP})
     // Stand outside the orbit, looking back at the craft with Earth behind it
     // (towards the sun could put the camera inside Earth).
     const outward = target.clone().sub(bodies.earth.getWorldPosition(new THREE.Vector3()))
-    return chaseShot(target, picked.userData.radius as number, camera.aspect, {base: ORBITER_STANDOFF, towards: outward})
+    return chaseShot(target, picked.userData.radius as number, camera.aspect, {base: ORBITER_STANDOFF, towards: outward, wide: true})
   }
 
   const ambient = (elapsed: number) => {

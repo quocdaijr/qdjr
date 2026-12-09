@@ -182,4 +182,21 @@ test.describe('about journey', () => {
       expect(errors).toEqual([])
     })
   }
+
+  // In JetBrains Mono "● Proficient" is wider than a fixed 6.5rem column and
+  // ran into its value ("ProficientNode.js").
+  for (const vibe of ['cartoon', 'galaxy', 'terminal']) {
+    test(`skill levels never overlap their values — ${vibe}`, async ({page}) => {
+      await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
+      await page.goto('/en/about')
+      await page.locator('.spec-line').first().waitFor({state: 'attached'})
+      await page.evaluate(() => document.fonts.ready)
+      // The level label must fit its own column, not spill towards the value.
+      const overlaps = await page.locator('.spec-level').evaluateAll((levels) => levels
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => (el as HTMLElement).innerText))
+      expect(overlaps).toEqual([])
+    })
+  }
 })
+

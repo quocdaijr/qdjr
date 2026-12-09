@@ -29,3 +29,13 @@ test('the camera stands on the sunlit side of a planet', () => {
   const t = new THREE.Vector3(10, 0, 0)
   expect(chaseShot(t, 0.5, 1.6).eye.x).toBeLessThan(t.x)
 })
+
+test('a wide panel (the Projects stop) pushes the body farther right, still on screen', () => {
+  const target = new THREE.Vector3(8, 0.5, -3)
+  const normal = project(chaseShot(target, 0.5, 16 / 9), target, 16 / 9)
+  const wide = project(chaseShot(target, 0.5, 16 / 9, {wide: true}), target, 16 / 9)
+  expect(wide.x).toBeGreaterThan(normal.x + 0.1)
+  expect(wide.x).toBeLessThan(0.9)
+  const phone = project(chaseShot(target, 0.5, 0.5, {wide: true}), target, 0.5)
+  expect(Math.abs(phone.x)).toBeLessThan(0.25)
+})
