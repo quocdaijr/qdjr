@@ -44,14 +44,15 @@ test.describe('classic mode (the v3.0.0 look)', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
   })
 
-  test('the corner switch cycles classic → cv → vibes and remembers it', async ({page}) => {
+  test('the corner panel picks each look by name and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
     await openCorner(page)
-    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
-    await button.click()
+    const look = (label: string) => page.locator('.corner-panel .mode-switch label', {hasText: label})
+    await expect(page.locator('.corner-panel .mode-switch input[value="classic"]')).toBeChecked()
+    await look('CV').click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'cv')
-    await button.click()
+    await look('Vibes').click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')

@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {useVibes} from './helpers/mode'
+import {openCorner, useVibes} from './helpers/mode'
 
 useVibes(test)
 
@@ -177,7 +177,8 @@ test.describe('about journey', () => {
         await stop.locator('.picker-item').nth(k).click()
         await page.waitForTimeout(400)
       }
-      await page.locator('.vibe-switch-icon').filter({visible: true}).first().click() // rebuild with a project picked
+      await openCorner(page) // rebuild with a project picked
+      await page.locator('.corner-panel label.vibe-switch-option').filter({hasNotText: new RegExp(vibe, 'i')}).first().click()
       await page.waitForTimeout(1500)
       expect(errors).toEqual([])
     })

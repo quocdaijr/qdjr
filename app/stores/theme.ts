@@ -120,20 +120,11 @@ export const useThemeStore = defineStore('theme', {
       this.setScheme(this.isDarkMode ? 'light' : 'dark')
     },
 
-    toggleMode() {
-      this.setMode(MODES[(MODES.indexOf(this.mode) + 1) % MODES.length])
-    },
-
     setVibe(vibe: Vibe) {
       if (!isVibe(vibe)) return
       this.vibe = vibe
       if (import.meta.client) persist(VIBE_STORAGE_KEY, vibe)
       this.applyTheme()
-    },
-
-    nextVibe() {
-      const index = VIBES.indexOf(this.vibe)
-      this.setVibe(VIBES[(index + 1) % VIBES.length])
     },
 
     // Vibes mode: dark follows the Vietnam clock (called once a minute by

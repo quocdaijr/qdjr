@@ -14,7 +14,7 @@
     </nav>
     <div v-if="store.isVibes" class="hero-vibes reveal" :style="{'--i': 4}">
       <p class="hero-vibes-label">{{ t('vibe.pick') }}</p>
-      <VibeSwitch variant="segmented"/>
+      <VibeSwitch/>
     </div>
   </section>
 </template>

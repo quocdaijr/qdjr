@@ -127,17 +127,6 @@ describe('theme store', () => {
     expect(VIBES).toEqual(['cartoon', 'galaxy', 'terminal'])
   })
 
-  test('nextVibe cycles through all vibes and wraps', () => {
-    const store = useThemeStore()
-
-    store.nextVibe()
-    expect(store.vibe).toBe('galaxy')
-    store.nextVibe()
-    expect(store.vibe).toBe('terminal')
-    store.nextVibe()
-    expect(store.vibe).toBe('cartoon')
-  })
-
   test('syncClock re-evaluates dark mode for a given instant', () => {
     localStorage.setItem(MODE_STORAGE_KEY, 'vibes') // vibes-mode behaviour: data-vibe and the clock
     const store = useThemeStore()
@@ -211,18 +200,6 @@ describe('mode', () => {
     store.setMode('vibes')
     expect(html().dataset.mode).toBe('vibes')
     expect(html().dataset.vibe).toBe(store.vibe)
-  })
-
-  test('toggleMode cycles classic → cv → vibes and persists', () => {
-    const store = useThemeStore()
-    store.setMode('cv')
-    store.toggleMode()
-    expect(store.mode).toBe('vibes')
-    expect(localStorage.getItem(MODE_STORAGE_KEY)).toBe('vibes')
-    store.toggleMode()
-    expect(store.mode).toBe('classic')
-    store.toggleMode()
-    expect(store.mode).toBe('cv')
   })
 
   test('classic follows the OS scheme, not the clock', () => {

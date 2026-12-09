@@ -1,9 +1,9 @@
 {
   "nav": {"home": "Home", "blog": "Blog", "about": "About", "categories": "Categories", "toggleMenu": "Toggle navigation menu"},
-  "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"toDark": "Switch to dark mode", "toLight": "Switch to light mode"},
+  "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"legend": "Light / dark", "toDark": "Switch to dark mode", "toLight": "Switch to light mode"},
   "search": {"label": "Search posts", "placeholder": "Search post ...", "submit": "Search"},
-  "vibe": {"legend": "Vibe", "current": "Vibe: {current}. Switch to {next}", "title": "Switch vibe (now: {current})", "pick": "Pick a vibe"},
-  "mode": {"classic": "Classic", "legend": "Look", "cv": "CV", "vibes": "Vibes", "current": "Look: {current}. Switch to {next}", "title": "Switch look (now: {current})", "pick": "Pick a look"},
+  "vibe": {"legend": "Vibe", "pick": "Pick a vibe"},
+  "mode": {"classic": "Classic", "legend": "Look", "cv": "CV", "vibes": "Vibes", "pick": "Pick a look"},
   "home": {"hi": "Hi, I'm {name} 👋", "moreInfo": "More info", "goToBlog": "Go to my blog", "primary": "Primary", "about": "About me →", "cv": "View my CV →", "blog": "Read the blog →"},
   "cv": {"summary": "Summary", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "more": "More", "contact": "Contact", "print": "Print / Save as PDF"},
   "about": {

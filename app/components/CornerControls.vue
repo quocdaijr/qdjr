@@ -1,12 +1,13 @@
 <template>
-  <!-- Settings, not pages: the look, light/dark and the language, together in the bottom-left corner.
-       On a phone they fold behind one button so they cover no text; on a wider screen the row is always open. -->
-  <div v-click-outside="close" class="corner-controls" :class="{'is-open': isOpen}">
+  <!-- Settings, not pages: the look, the vibe, light/dark and the language, each a labelled
+       choice in one panel behind the corner toggle, so they cover no text until asked for. -->
+  <div v-click-outside="close" class="corner-controls" :class="{'is-open': isOpen}" @keydown.escape="closeToToggle">
     <button
+      ref="toggle"
       type="button"
       class="corner-btn corner-toggle"
       :aria-expanded="isOpen"
-      aria-controls="corner-items"
+      aria-controls="corner-panel"
       :aria-label="t('corner.toggle')"
       @click="isOpen = !isOpen"
     >
@@ -15,18 +16,42 @@
         <path v-else d="M4 7h10 M18 7h2 M4 17h4 M12 17h8 M16 5v4 M10 15v4"/>
       </svg>
     </button>
-    <div id="corner-items" class="corner-items">
-      <ModeSwitch variant="icon"/>
-      <SchemeSwitch/>
-      <LangSwitch/>
+    <div id="corner-panel" class="corner-panel">
+      <!-- Visible group names; each control also names its group for assistive tech (legend / aria-label). -->
+      <div class="corner-group">
+        <span class="corner-group-label" aria-hidden="true">{{ t('mode.legend') }}</span>
+        <ModeSwitch/>
+      </div>
+      <div v-if="store.isVibes" class="corner-group">
+        <span class="corner-group-label" aria-hidden="true">{{ t('vibe.legend') }}</span>
+        <VibeSwitch/>
+      </div>
+      <div class="corner-group corner-group-row">
+        <div class="corner-group">
+          <span class="corner-group-label" aria-hidden="true">{{ t('scheme.legend') }}</span>
+          <SchemeSwitch/>
+        </div>
+        <div class="corner-group">
+          <span class="corner-group-label" aria-hidden="true">{{ t('lang.legend') }}</span>
+          <LangSwitch/>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 const {t} = useI18n()
+const store = useThemeStore()
 const isOpen = ref(false)
+const toggle = ref<HTMLButtonElement | null>(null)
 const close = () => {
   isOpen.value = false
+}
+// Escape folds the panel and hands focus back to the toggle that opened it.
+const closeToToggle = () => {
+  if (!isOpen.value) return
+  close()
+  toggle.value?.focus()
 }
 </script>

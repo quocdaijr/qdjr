@@ -33,22 +33,33 @@ test.describe('cv mode', () => {
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(17, 24, 39)')
   })
 
-  test('on a phone the corner settings fold behind one toggle; wider screens show the row', async ({page}, testInfo) => {
+  test('the corner settings fold behind one toggle at every width; outside tap and Escape close them', async ({page}) => {
     await page.goto('/en/blog')
     await page.waitForLoadState('networkidle')
     const toggle = page.locator('.corner-toggle')
-    const items = page.locator('.corner-controls .corner-items')
-    if (testInfo.project.name !== 'mobile') {
-      await expect(toggle).toBeHidden()
-      await expect(items).toBeVisible()
-      return
-    }
-    await expect(items).toBeHidden()
+    const panel = page.locator('.corner-panel')
+    await expect(panel).toBeHidden()
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await expect(items).toBeVisible()
+    await expect(panel).toBeVisible()
+    await expect(panel).toContainText('Look')
+    await expect(panel).toContainText('Light / dark')
     await page.mouse.click(300, 300) // a tap anywhere else folds it again
-    await expect(items).toBeHidden()
+    await expect(panel).toBeHidden()
+
+    await toggle.click()
+    await panel.locator('.mode-switch input').first().focus()
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
+    await expect(toggle).toBeFocused()
+  })
+
+  test('on the recruiter pages search folds to an icon link; the blog keeps the field', async ({page}) => {
+    await page.goto('/about')
+    await expect(page.locator('header #site-search')).toHaveCount(0)
+    await expect(page.locator('header a.header-search-link').filter({visible: true})).toHaveAttribute('href', /\/blog\/search$/)
+    await page.goto('/blog')
+    await expect(page.locator('header #site-search').filter({visible: true})).toHaveCount(1)
   })
 
   test('the language switcher shows both languages and marks the current one', async ({page}) => {
@@ -110,9 +121,8 @@ test.describe('cv mode', () => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
     await openCorner(page)
-    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
-    await expect(page.locator('header .vibe-switch-icon')).toHaveCount(0)
-    await button.click()
+    await expect(page.locator('.corner-panel .vibe-switch')).toHaveCount(0) // no vibe choice outside vibes
+    await page.locator('.corner-panel .mode-switch label', {hasText: 'Vibes'}).click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
     await expect(page.locator('html')).toHaveAttribute('data-vibe', 'cartoon')
     await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveCount(3)

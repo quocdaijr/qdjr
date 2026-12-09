@@ -235,7 +235,7 @@ The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
 - **`/trips/[slug]` and `/trips/plan`:** Marquee Hero (`TripView.vue`). The trip scene is the
   statement; one glass panel left on wide screens, below a 42svh window onto the scene on phones.
 - **Anchor jumps** land 7rem below the top, clear of the sticky header.
-- **Hit targets** ≥44px; the corner controls are 36px squares inside a 44px-tall reach.
+- **Hit targets** ≥44px; the corner toggle is a 36px square inside a 44px-tall reach; panel choices are 44px.
 
 ## Elevation & Depth
 
@@ -285,7 +285,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - No filled buttons on the profile pages.
 
 ### Navigation
-- **Header:** logo, a hairline search field the menu's height, and two text links, Blog and About;
+- **Header:** logo, a hairline search field the menu's height (on cv's `/` and `/about` folded to a 44px
+  search icon link), and two text links, Blog and About;
   no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the frosted band with its soft shadow.
 - **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
   underlined 2px in the accent at 0.45em. Terminal prefixes each with an accent `--`.
@@ -293,12 +294,16 @@ Quiet and typographic: words carry the action, controls are small and recede unt
   the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
   The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
 
-### Corner controls
-- One row in the bottom-left corner (`CornerControls.vue`): the look (classic → cv → vibes),
-  light/dark, and the language as a VI | EN pair. Always open from 48rem up; below that it folds
-  behind one toggle (a sliders icon, × when open, `aria-expanded`) so it covers no text, and closes on an outside tap.
-- 36px controls, 1px rule edge, 85% paper frosted at 8px blur, muted icons.
-- **Hover:** ink, accent edge. **Current segment:** ink fill, paper text. Hidden in print.
+### Corner settings
+- One toggle in the bottom-left corner (`CornerControls.vue`: a sliders icon, × when open, `aria-expanded`)
+  opens a panel above it at every width, so closed it covers no text. It closes on an outside tap and on
+  Escape, which returns focus to the toggle.
+- The panel holds labelled choices, never blind cycling icons: **Look** (Classic · CV · Vibes, segmented
+  radios), **Vibe** (Cartoon · Galaxy · Terminal, vibes only), **Light / dark** and **Language** (VI | EN).
+  Group names are small muted 600 text; each control also names its group for assistive tech.
+- The panel is solid paper with a 1px rule edge, the card radius and a soft shadow. The 36px toggle is muted, with a 1px rule edge.
+- **Hover:** ink, accent edge. **Current choice:** ink fill, paper text. Hidden in print.
+- The vibe has no other control in the chrome. The home hero keeps its "Pick a vibe" picker as an invitation.
 
 ### Segmented radios
 - Used for the trip vehicle (motorbike · car · coach) and view (Overview · Driver's seat) pickers.
