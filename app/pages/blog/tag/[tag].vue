@@ -2,7 +2,8 @@
   <div class="w-full">
     <HeaderContent :title="`#${tag}`" :description="t('blog.tagDescription', {tag})"/>
 
-    <section v-if="!posts || !posts.length"
+    <p v-if="!posts" role="status" class="my-10 text-center text-2xl text-gray-500 dark:text-gray-300">{{ t('blog.loadFailed') }}</p>
+    <section v-else-if="!posts.length"
              class="flex flex-col items-center my-10 text-center text-2xl text-gray-500 dark:text-gray-300">
       <span class="text-gray-500 pt-2">{{ t('blog.tagEmpty') }}</span>
       <NuxtLinkLocale to="/blog" class="mt-4 text-base text-blue-600 hover:underline dark:text-blue-400">{{ t('blog.back') }}</NuxtLinkLocale>

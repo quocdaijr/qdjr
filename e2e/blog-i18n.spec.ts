@@ -24,9 +24,9 @@ test.describe('bilingual blog', () => {
 
   test('every post in the English list carries a translation label', async ({page}) => {
     await page.goto('/en/blog')
-    const posts = page.locator('main article')
+    const posts = page.locator('main :is(article, .post-list > li)') // cv (default) lists rows
     await expect(posts).toHaveCount(2)
-    await expect(page.locator('main article .translation-badge')).toHaveCount(2)
+    await expect(posts.locator('.translation-badge')).toHaveCount(2)
   })
 
   test('blog chrome is translated', async ({page}) => {
@@ -40,11 +40,11 @@ test.describe('bilingual blog', () => {
     // Untranslated originals (no API key in CI): the title and description are
     // Vietnamese, the badge, date and "Read more" around them are English.
     await page.goto('/en/blog')
-    const first = page.locator('main article').first()
+    const first = page.locator('main :is(article, .post-list > li)').first()
     await expect(first).toBeVisible()
     if (await first.locator('.translation-badge', {hasText: 'Vietnamese only'}).count()) {
       await expect(first).not.toHaveAttribute('lang', /.+/)
-      await expect(first.locator('h2')).toHaveAttribute('lang', 'vi')
+      await expect(first.locator('h2, .post-title')).toHaveAttribute('lang', 'vi')
     }
 
     await page.goto('/en/blog/hello-world')

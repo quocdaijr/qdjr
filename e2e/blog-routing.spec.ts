@@ -19,5 +19,5 @@ test('category route swaps content between categories', async ({ page }) => {
 
 test('blog index renders both posts (status loading state)', async ({ page }) => {
   await page.goto('/blog')
-  await expect(page.locator('article')).toHaveCount(2)
+  await expect(page.locator('main :is(article, .post-list > li)')).toHaveCount(2) // cv (default) lists rows
 })

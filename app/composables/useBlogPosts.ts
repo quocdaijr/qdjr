@@ -34,15 +34,15 @@ export function toBlogPost(post: ApiPost, locale: string, withBody = false): Blo
   }
 }
 
-/** Published posts, newest first, optionally narrowed by category/tag slug. Empty when the API is unreachable. */
-export async function fetchBlogPosts(locale: string, filter: {category?: string; tag?: string} = {}): Promise<BlogPost[]> {
+/** Published posts, newest first, optionally narrowed by category/tag slug. null when the API failed, so pages can say so instead of "no posts". */
+export async function fetchBlogPosts(locale: string, filter: {category?: string; tag?: string} = {}): Promise<BlogPost[] | null> {
   const {$api} = useNuxtApp()
   try {
     const {posts} = await $api.listPosts({...filter, perPage: 100})
     return posts.map((post) => toBlogPost(post, locale))
   } catch (error) {
     console.error('[blog] list failed:', (error as Error).message)
-    return []
+    return null
   }
 }
 

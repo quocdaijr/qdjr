@@ -23,6 +23,13 @@
 const {t} = useI18n()
 const content = useProfile()
 const store = useThemeStore()
+
+// The link preview of the home page: who this is, not the old "small blog" default (nuxt.config).
+useSeoMeta({
+  description: () => `${content.value.profile.displayName}: ${content.value.profile.role}. ${content.value.profile.summary}`,
+  ogTitle: () => `${content.value.profile.displayName} · ${content.value.profile.role}`,
+  ogDescription: () => content.value.profile.summary
+})
 </script>
 
 <style scoped>
