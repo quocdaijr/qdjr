@@ -24,7 +24,7 @@
   "blog": {
     "title": "Blog", "description": "Notes, write-ups and occasional rambling.", "metaTitle": "Blog | QDJr", "siteSuffix": "QDJR",
     "loading": "Loading...", "empty": "No posts yet", "readMore": "Read more", "published": "Published {date}",
-    "author": "Author", "notFound": "Page Not Found", "back": "Back to blog",
+    "author": "Author", "back": "Back to blog",
     "tagDescription": "Posts tagged with {tag}.", "tagEmpty": "No posts with this tag",
     "categoryDescription": "Posts in {category}.", "categoryEmpty": "No posts in this category",
     "searchTitle": "Search", "searchTitleQuery": "Search: {q}", "searchResults": "{count} result | {count} results",

@@ -50,10 +50,6 @@
       </div>
     </div>
 
-    <div v-else class="flex flex-col items-center my-20 text-2xl text-gray-500 dark:text-gray-300">
-      <span>{{ t('blog.notFound') }}</span>
-      <NuxtLinkLocale to="/blog" class="mt-4 text-base text-blue-600 hover:underline dark:text-blue-400">{{ t('blog.back') }}</NuxtLinkLocale>
-    </div>
   </div>
 </template>
 

@@ -142,7 +142,10 @@ test.describe('cv mode', () => {
     await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
     await expect(page.locator('.cv-intro img.cv-photo')).toHaveAttribute('src', '/profile.jpg')
     await expect(page.locator('.vibe-switch')).toHaveCount(0)
-    await page.getByRole('link', {name: 'View my CV →'}).click()
+    // Words carry the action (DESIGN.md): no filled button on a profile page.
+    const cvLink = page.getByRole('link', {name: 'View my CV →'})
+    expect(await cvLink.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+    await cvLink.click()
     await expect(page).toHaveURL(/\/en\/about\/?$/)
   })
 
@@ -155,6 +158,15 @@ test.describe('cv mode', () => {
     await expect(page.locator('.cv')).toBeVisible()
     await expect(page.locator('.cv-head h1')).toBeVisible()
     await expect(page.locator('.cv img.cv-photo')).toBeVisible()
+  })
+
+  test('the cv prints on three A4 pages at most (it was eight)', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'page.pdf is Chromium-only; one project is enough')
+    await page.goto('/en/about')
+    await expect(page.locator('.cv-head h1')).toBeVisible()
+    const pdf = (await page.pdf({format: 'A4'})).toString('latin1')
+    const pages = pdf.match(/\/Type\s*\/Page[^s]/g) ?? []
+    expect(pages.length).toBeLessThanOrEqual(3)
   })
 
   test('printing from a dark OS is still black ink on white paper', async ({page}, testInfo) => {
