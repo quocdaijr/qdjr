@@ -187,11 +187,6 @@
   }
 }
 
-/* Per-vibe nav voice. The header markup is shared; only the dressing moves.
-   terminal → N8 terminal-command: links read as CLI flags.
-   cartoon  → rounded 2 px chips.
-   galaxy   → untouched (the canvas is the mood). */
-
 /* Nav labels never wrap (longer Vietnamese labels like "Giới thiệu"). */
 header nav a {
   white-space: nowrap;
@@ -503,6 +498,24 @@ header nav a {
   .corner-controls {
     display: none;
   }
+}
+
+/* Per-vibe link voice. The markup is shared; only the dressing moves, and
+   only in the underline, so the ink text keeps its contrast on the glass.
+   terminal → links read as CLI flags ("--blog", below).
+   cartoon  → a hand-drawn wavy underline.
+   galaxy   → a dotted underline, a trajectory. */
+[data-vibe="cartoon"] .site-nav > .site-nav-link.router-link-active,
+[data-vibe="cartoon"] .drawer-link.router-link-active,
+[data-vibe="cartoon"] .link {
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+}
+
+[data-vibe="galaxy"] .site-nav > .site-nav-link.router-link-active,
+[data-vibe="galaxy"] .drawer-link.router-link-active,
+[data-vibe="galaxy"] .link {
+  text-decoration-style: dotted;
 }
 
 [data-vibe="terminal"] header nav a > span::before {

@@ -283,12 +283,15 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - **Style:** ink text, 1px underline offset 0.2em, no wrap. Word + arrow for calls to action.
 - **Hover:** underline turns accent and thickens to 2px. **Active:** nudges down 1px.
 - No filled buttons on the profile pages.
+- **Per vibe:** the underline carries the vibe, never the text colour: cartoon draws it wavy,
+  galaxy dotted, terminal keeps it solid (its signature is the `--` flag). Applies to `.link`
+  and the current nav page, header and drawer.
 
 ### Navigation
 - **Header:** logo, a hairline search field the menu's height, and two text links, Blog and About;
   no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the frosted band with its soft shadow.
 - **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
-  underlined 2px in the accent at 0.45em. Terminal prefixes each with an accent `--`.
+  underlined 2px in the accent at 0.45em (wavy in cartoon, dotted in galaxy). Terminal prefixes each with an accent `--`.
 - **Mobile drawer:** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
   the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
   The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
@@ -335,7 +338,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - **Galaxy:** each `/about` section is a solar-system body (the Sun for Hello); the camera rides
   its orbit. Projects is Earth with ten orbiters (moon, satellites, station, meteors, probes).
   Bodies are painted procedurally in a storybook style (shaders, no images). Ambient shooting stars.
-- **Terminal:** the journey is a system-design map over a flowing grid: client (Hello),
+- **Terminal:** the journey is a system-design map over a flowing grid, the grid drawn in a quiet
+  green so the map and its packets carry the phosphor accent: client (Hello),
   api-gateway (Skills), one service per career stage, the k8s cluster whose pods are the projects,
   the contact queue. Request packets flow along the wires. Labels are technical names in both languages.
 - **Projects stop:** a grouped picker (employer → project); switching cross-fades the detail

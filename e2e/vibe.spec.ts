@@ -117,3 +117,16 @@ test.describe('vibe switcher', () => {
     expect(errors).toEqual([])
   })
 })
+
+// Each vibe dresses its links differently (DESIGN.md › vibes): the current
+// nav item and the .link voice share the vibe's underline.
+for (const [vibe, style] of [['cartoon', 'wavy'], ['galaxy', 'dotted'], ['terminal', 'solid']] as const) {
+  test(`the ${vibe} vibe underlines the current page ${style}`, async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'the header nav is desktop-only')
+    await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
+    await page.goto('/blog')
+    const current = page.locator('.site-nav > .site-nav-link.router-link-active')
+    await expect(current).toBeVisible()
+    expect(await current.evaluate((el) => getComputedStyle(el).textDecorationStyle)).toBe(style)
+  })
+}
