@@ -217,7 +217,8 @@ The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
 ### Named Rules
 **The Roman Heading Rule.** Headings are always roman, never italic.
 
-**The No-Webfont-On-Paper Rule.** cv and classic make no Google Fonts requests; webfonts belong to the vibes.
+**The No-Webfont-On-Paper Rule.** cv and classic make no Google Fonts requests, not even a preconnect; webfonts
+belong to the vibes, and each vibe loads only its own stylesheet.
 
 ## Layout
 
@@ -258,7 +259,8 @@ chrome from content.
   support or under `prefers-reduced-transparency`.
 - **Veil** (`.scene-veil`, between canvas and content on pages without panels): 50% of the
   reading ground over the scene, blurred 6px; 85% without blur support, solid under reduced transparency.
-- **Header band:** 85% reading ground, blur 12px, fades in on scroll and stays while the mobile drawer is open, in every look.
+- **Header band:** fades in on scroll and stays while the mobile drawer is open, in every look. Over the scene (vibes)
+  it is 85% reading ground blurred 12px; on paper (cv, classic) it is the solid reading ground.
 - Text over glass or the veil is measured for contrast over the page ground (`e2e/contrast.spec.ts`).
 
 ### Named Rules
@@ -267,7 +269,8 @@ text colour, never by thickening the panel.
 
 **The No-Line Rule.** Header, drawer, and bars separate by fill or a soft shadow, never a hairline.
 
-**The Glass-Only-Over-Scene Rule.** Glass and the veil exist only over the three.js scene; paper pages have none.
+**The Glass-Only-Over-Scene Rule.** Glass, blur and the veil exist only over the three.js scene; paper pages
+(cv, classic) have none, chrome included.
 
 ## Shapes
 
@@ -286,9 +289,10 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 
 ### Navigation
 - **Header:** logo, a hairline search field the menu's height, and two text links, Blog and About;
-  no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the frosted band with its soft shadow.
+  no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the band with its soft shadow (frosted in vibes, solid on paper).
 - **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
   underlined 2px in the accent at 0.45em. Terminal prefixes each with an accent `--`.
+  Classic keeps its v3 voice: gray-600, 600, blue on hover and for the current page, no underline.
 - **Mobile drawer:** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
   the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
   The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
@@ -297,7 +301,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - One row in the bottom-left corner (`CornerControls.vue`): the look (classic → cv → vibes),
   light/dark, and the language as a VI | EN pair. Always open from 48rem up; below that it folds
   behind one toggle (a sliders icon, × when open, `aria-expanded`) so it covers no text, and closes on an outside tap.
-- 36px controls, 1px rule edge, 85% paper frosted at 8px blur, muted icons.
+- 36px controls, 1px rule edge, muted icons, no tooltips (the `aria-label` names them). Solid paper on cv and
+  classic; 85% paper frosted at 8px blur in vibes.
 - **Hover:** ink, accent edge. **Current segment:** ink fill, paper text. Hidden in print.
 
 ### Segmented radios

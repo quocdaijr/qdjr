@@ -23,10 +23,10 @@
         <div class="md:col-span-1 md:pr-12 lg:pr-16">
           <div class="relative h-full pb-4 md:border-r md:pb-0 md:pt-2">
             <div class="md:text-right md:pr-10">
-              <span class="inline-block pt-1 pl-2 font-medium border-l-4 border-teal-600 md:font-normal md:border-l-0 md:pl-0">
+              <span class="inline-block pt-1 pl-2 font-medium border-l-4 border-(--color-accent) [[data-mode=classic]_&]:border-teal-600 md:font-normal md:border-l-0 md:pl-0">
                 {{ formatPostDate(post.publishedAt, locale) }}
               </span>
-              <span class="items-center justify-center hidden w-8 h-8 bg-teal-500 rounded-full text-teal-50 md:inline-flex md:absolute md:-right-4">
+              <span class="items-center justify-center hidden w-8 h-8 bg-(--color-accent) rounded-full text-(--color-paper) [[data-mode=classic]_&]:bg-teal-500 [[data-mode=classic]_&]:text-teal-50 md:inline-flex md:absolute md:-right-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
                 </svg>

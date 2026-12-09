@@ -52,6 +52,16 @@ describe('theme store', () => {
     expect(document.cookie).toContain(`${VIBE_STORAGE_KEY}=galaxy`) // mirrored for the server render
   })
 
+  test('without a saved scheme keeps the one the server took from the cookie', () => {
+    const store = useThemeStore()
+    store.scheme = 'dark'
+    store.initializeTheme(VN_NOON, false)
+
+    expect(store.scheme).toBe('dark')
+    expect(store.isDarkMode).toBe(true)
+    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark')
+  })
+
   test('without a saved vibe keeps the one it already has (from the cookie)', () => {
     const store = useThemeStore()
     store.vibe = 'terminal'

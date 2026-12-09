@@ -1,17 +1,22 @@
-import {isMode, isScheme, isVibe, MODE_STORAGE_KEY, SCHEME_STORAGE_KEY, SCHEME_QUERY, useThemeStore, VIBE_STORAGE_KEY} from '~/stores/theme'
+import {isMode, isScheme, isVibe, MODE_STORAGE_KEY, SCHEME_STORAGE_KEY, SCHEME_QUERY, useThemeStore, VIBE_STORAGE_KEY, type Vibe} from '~/stores/theme'
 import {isNightInVietnam} from '~/utils/vnTime'
 
-// Vibe fonts, vibes mode only. Three static stylesheets (one per vibe): the
-// browser downloads binaries only for text it renders, so the inactive vibes
-// cost one small CSS fetch each. CV mode uses the system stack and loads none.
-const VIBE_FONT_LINKS: Array<{rel: 'stylesheet'; href: string}> = [
-  {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap'},
-  {
+// Vibe fonts, vibes mode only, and only the current vibe's stylesheet (a switch
+// fetches the next one; display=swap shows the fallback meanwhile). CV and classic
+// use the system stack and load none, not even a preconnect (No-Webfont-On-Paper).
+type HeadLink = {rel: string; href: string; crossorigin?: ''}
+const FONT_PRECONNECT: HeadLink[] = [
+  {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+  {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: ''}
+]
+const VIBE_FONT_LINKS: Record<Vibe, HeadLink> = {
+  terminal: {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap'},
+  cartoon: {
     rel: 'stylesheet',
     href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,100,1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap'
   },
-  {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap'}
-]
+  galaxy: {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap'}
+}
 
 // Theme bootstrap. A server render takes mode and vibe from their cookies (it
 // cannot see localStorage); dark mode comes from the Vietnam clock in vibes
@@ -41,7 +46,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       'data-scheme': () => themeStore.scheme ?? undefined,
       class: () => (themeStore.isDarkMode ? 'dark' : undefined)
     },
-    link: () => (themeStore.mode === 'vibes' ? VIBE_FONT_LINKS : [])
+    link: () => (themeStore.mode === 'vibes' ? [...FONT_PRECONNECT, VIBE_FONT_LINKS[themeStore.vibe]] : [])
   })
   if (import.meta.server) return
   nuxtApp.hook('app:suspense:resolve', () => {

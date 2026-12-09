@@ -133,10 +133,6 @@
     @apply font-semibold;
   }
 
-  nav a.router-link-exact-active {
-    @apply text-blue-600 dark:text-blue-400;
-  }
-
   /* C3 typographic link: a word, an arrow, a 1 px underline. No box. */
   .link {
     color: var(--color-ink);
@@ -207,7 +203,6 @@ header nav a {
   z-index: -1;
   background: color-mix(in oklch, var(--reading-ground) 85%, transparent);
   box-shadow: 0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 8%, transparent);
-  backdrop-filter: blur(12px) saturate(1.2);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-short) var(--ease-out);
@@ -215,6 +210,15 @@ header nav a {
 
 .site-header.is-scrolled::before {
   opacity: 1;
+}
+
+/* On paper (cv, classic) the band is a solid fill; it is frosted only over the three.js scene. */
+:where([data-mode="cv"], [data-mode="classic"]) .site-header::before {
+  background: var(--reading-ground);
+}
+
+[data-mode="vibes"] .site-header::before {
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -281,6 +285,38 @@ header nav a {
   font-weight: 600;
   text-decoration: underline 2px var(--color-accent);
   text-underline-offset: 0.45em;
+}
+
+/* Classic keeps its v3.0.0 nav voice: gray-600, 600 weight, blue on hover and for the current page, no underline.
+   The dark scheme only swaps the two colours (on <html>), so the link rules stay single. */
+[data-mode="classic"] {
+  --classic-nav: var(--vibe-gray-600);
+  --classic-nav-hi: var(--vibe-blue-600);
+}
+
+.dark[data-mode="classic"] {
+  --classic-nav: var(--vibe-gray-300);
+  --classic-nav-hi: var(--vibe-blue-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-mode="classic"]:not([data-scheme]) {
+    --classic-nav: var(--vibe-gray-300);
+    --classic-nav-hi: var(--vibe-blue-400);
+  }
+}
+
+[data-mode="classic"] .site-nav > .site-nav-link {
+  padding: 0 1.25rem;
+  color: var(--classic-nav);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+[data-mode="classic"] .site-nav > .site-nav-link:hover,
+[data-mode="classic"] .site-nav > .site-nav-link.router-link-active {
+  color: var(--classic-nav-hi);
+  text-decoration: none;
 }
 
 /* Hallmark · component: mobile drawer · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
@@ -424,6 +460,11 @@ header nav a {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
   color: var(--color-muted);
+  background: var(--color-paper);
+}
+
+/* Frosted only over the scene; solid paper on cv and classic (Glass-Only-Over-Scene). */
+[data-mode="vibes"] :is(.corner-btn, .corner-seg) {
   background: color-mix(in oklch, var(--color-paper) 85%, transparent);
   backdrop-filter: blur(8px);
 }
@@ -669,10 +710,17 @@ header nav a {
 .prose {
   --tw-prose-body: var(--vibe-gray-700);
   --tw-prose-headings: var(--vibe-gray-900);
-  --tw-prose-links: var(--vibe-blue-600);
+  --tw-prose-links: var(--vibe-gray-900);
   --tw-prose-invert-body: var(--vibe-gray-300);
   --tw-prose-invert-headings: var(--vibe-gray-50);
-  --tw-prose-invert-links: var(--vibe-blue-400);
+  --tw-prose-invert-links: var(--vibe-gray-50);
+}
+
+/* Accent-On-Glass: links are ink; the accent lives in the underline.
+   :where keeps it under the corner/nav link rules (no-descending-specificity). */
+.prose :where(a) {
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
 }
 
 /* The unlayered .prose rule above outranks the plugin's layered

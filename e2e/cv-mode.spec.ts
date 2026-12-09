@@ -86,6 +86,7 @@ test.describe('cv mode', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(0)
     await expect(page.locator('.scene-veil')).toHaveCount(0)
     expect(await page.locator('link[href*="fonts.googleapis.com/css2"]').count()).toBe(0)
+    expect(await page.locator('link[rel="preconnect"][href*="fonts."]').count()).toBe(0) // No-Webfont-On-Paper
     const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
     expect(font).not.toMatch(/Bricolage|JetBrains|Geist/)
   })
@@ -115,7 +116,9 @@ test.describe('cv mode', () => {
     await button.click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
     await expect(page.locator('html')).toHaveAttribute('data-vibe', 'cartoon')
-    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveCount(3)
+    // Only the current vibe's stylesheet (cartoon: Fraunces), never all three.
+    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveCount(1)
+    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveAttribute('href', /Fraunces/)
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
