@@ -8,20 +8,11 @@
         <div class="w-full sm:px-3 text-gray-800 dark:text-gray-200 leading-normal">
           <PostTranslationNotice :post="post"/>
 
-          <div class="md:flex md:justify-between items-center mb-8 font-bold">
-            <span v-if="post.category" class="flex items-center text-right text-gray-700 dark:text-gray-200">
-              <NuxtLinkLocale :to="`/blog/category/${post.category}`" class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-                </svg>
-                <span>{{ post.category }}</span>
-              </NuxtLinkLocale>
-            </span>
-            <span class="text-sm text-gray-600 dark:text-gray-300">
-              {{ t('blog.published', {date: formatPostDate(post.publishedAt, locale, 'long')}) }}
-            </span>
-          </div>
+          <!-- Meta reads as quiet text: muted, normal weight; the category is a text link. -->
+          <p class="post-meta md:flex md:justify-between items-baseline mb-8 text-sm font-normal text-(--color-muted)">
+            <NuxtLinkLocale v-if="post.category" :to="`/blog/category/${post.category}`" class="link">{{ post.category }}</NuxtLinkLocale>
+            <span>{{ t('blog.published', {date: formatPostDate(post.publishedAt, locale, 'long')}) }}</span>
+          </p>
 
           <div v-if="post.description" class="my-4" :lang="articleLang">
             <p class="pb-6 font-semibold break-normal text-gray-700 text-lg md:text-xl dark:text-gray-200">
@@ -29,31 +20,27 @@
             </p>
           </div>
 
-          <article class="prose md:prose-lg max-w-none dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
+          <article class="prose md:prose-lg max-w-[68ch] dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
             <div v-html="post.html"/>
           </article>
 
           <hr class="w-60 mx-auto text-gray-200 dark:text-gray-600">
         </div>
 
-        <div v-if="post.tags && post.tags.length" class="text-gray-500 mt-6">
-          <NuxtLinkLocale v-for="tag in post.tags" :key="tag" :to="`/blog/tag/${tag}`"
-                    class="inline-flex items-center font-bold leading-sm px-3 py-1 mr-1 rounded-full
-                           bg-gray-300 text-gray-700 dark:bg-gray-700 dark:text-gray-300">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-            </svg>
-            <span class="h-6 pl-1 pt-1 mb-1 text-sm">{{ tag }}</span>
-          </NuxtLinkLocale>
+        <p v-if="post.tags && post.tags.length" class="post-tags mt-6 sm:px-3 text-sm text-(--color-muted)">
+          <NuxtLinkLocale v-for="tag in post.tags" :key="tag" :to="`/blog/tag/${tag}`" class="link">#{{ tag }}</NuxtLinkLocale>
+        </p>
+
+        <!-- The way on: back to the list, and the neighbouring posts when the list is at hand. -->
+        <!-- role, not <nav>: main.css bolds every router-link-active inside a nav, and "← Blog" is one here. -->
+        <div class="post-nav mt-10 sm:px-3 text-sm" role="navigation" :aria-label="t('blog.title')">
+          <NuxtLinkLocale to="/blog" class="link">{{ t('blog.backTo') }}</NuxtLinkLocale>
+          <NuxtLinkLocale v-if="newer" :to="newer.path" class="link post-nav-newer" rel="prev">{{ t('blog.prev') }}</NuxtLinkLocale>
+          <NuxtLinkLocale v-if="older" :to="older.path" class="link post-nav-older" rel="next">{{ t('blog.next') }}</NuxtLinkLocale>
         </div>
       </div>
     </div>
 
-    <div v-else class="flex flex-col items-center my-20 text-2xl text-gray-500 dark:text-gray-300">
-      <span>{{ t('blog.notFound') }}</span>
-      <NuxtLinkLocale to="/blog" class="mt-4 text-base text-blue-600 hover:underline dark:text-blue-400">{{ t('blog.back') }}</NuxtLinkLocale>
-    </div>
   </div>
 </template>
 
@@ -69,6 +56,12 @@ const {data: post} = await useAsyncData(`blog-${locale.value}-${slug}`, () => fe
 if (!post.value) {
   throw createError({statusCode: 404, statusMessage: 'Page Not Found', fatal: true})
 }
+
+// Neighbours from the (cached) list, fetched lazily: the post renders even when the list fails.
+const {data: list} = useAsyncData(`blog-neighbours-${locale.value}`, () => fetchBlogPosts(locale.value), {lazy: true, server: false})
+const here = computed(() => (list.value ?? []).findIndex((p) => p.slug === slug))
+const newer = computed(() => (here.value > 0 ? list.value![here.value - 1] : null))
+const older = computed(() => (here.value >= 0 ? list.value![here.value + 1] ?? null : null))
 
 // The language of the text actually shown, for screen readers and hyphenation.
 const articleLang = computed(() => (post.value?.originalOnly || locale.value === 'vi' ? 'vi' : 'en'))
@@ -101,3 +94,16 @@ function toIso(value: unknown): string {
   return Number.isNaN(d.getTime()) ? '' : d.toISOString()
 }
 </script>
+
+<style scoped>
+.post-meta > * + *,
+.post-tags > * + * {
+  margin-inline-start: var(--space-sm);
+}
+
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+</style>

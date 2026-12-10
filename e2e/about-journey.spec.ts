@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {useVibes} from './helpers/mode'
+import {openCorner, useVibes} from './helpers/mode'
 
 useVibes(test)
 
@@ -177,9 +177,66 @@ test.describe('about journey', () => {
         await stop.locator('.picker-item').nth(k).click()
         await page.waitForTimeout(400)
       }
-      await page.locator('.vibe-switch-icon').filter({visible: true}).first().click() // rebuild with a project picked
+      await openCorner(page) // rebuild with a project picked
+      await page.locator('.corner-panel label.vibe-switch-option').filter({hasNotText: new RegExp(vibe, 'i')}).first().click()
       await page.waitForTimeout(1500)
       expect(errors).toEqual([])
     })
   }
+
+  // In JetBrains Mono "● Proficient" is wider than a fixed 6.5rem column and
+  // ran into its value ("ProficientNode.js").
+  for (const vibe of ['cartoon', 'galaxy', 'terminal']) {
+    test(`skill levels never overlap their values — ${vibe}`, async ({page}) => {
+      await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
+      await page.goto('/en/about')
+      await page.locator('.spec-line').first().waitFor({state: 'attached'})
+      await page.evaluate(() => document.fonts.ready)
+      // The level label must fit its own column, not spill towards the value.
+      const overlaps = await page.locator('.spec-level').evaluateAll((levels) => levels
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => (el as HTMLElement).innerText))
+      expect(overlaps).toEqual([])
+    })
+  }
+
+  test('a long stop keeps its title under the header while it scrolls', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'one viewport is enough')
+    await page.setViewportSize({width: 1280, height: 700})
+    await page.goto('/en/about')
+    await page.waitForLoadState('networkidle')
+    const panel = page.locator('#stop-1 .stop-panel')
+    const box = (await panel.boundingBox())!
+    expect(box.height).toBeGreaterThan(700) // the case this guards: a stop taller than the screen
+    // Scroll so the middle of the panel is on screen: its top is far above the header.
+    await page.evaluate(({y, h}) => window.scrollTo(0, y + window.scrollY + h / 2 - 350), {y: box.y, h: box.height})
+    await page.waitForTimeout(300)
+    const headerBottom = (await page.locator('.site-header').boundingBox())!
+    const title = (await page.locator('#stop-1-title').boundingBox())!
+    expect(title.y).toBeGreaterThanOrEqual(headerBottom.y + headerBottom.height - 1)
+    expect(title.y).toBeLessThan(headerBottom.y + headerBottom.height + 40)
+  })
+
+  test('the rail reads on one backing, its labels at the small text size', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'the rail is desktop-only')
+    await page.goto('/en/about')
+    const list = page.locator('.rail-list')
+    await expect(list).toBeVisible()
+    expect(await list.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
+    expect(await page.locator('.rail-label').first().evaluate((el) => getComputedStyle(el).fontSize)).toBe('14px')
+  })
 })
+
+test.describe('about journey without JavaScript', () => {
+  test.use({javaScriptEnabled: false})
+
+  test('every stop is readable before (or without) the script that reveals them', async ({page}) => {
+    await page.goto('/en/about')
+    for (const id of ['#stop-1', `#stop-${CONTACT_STOP}`]) {
+      const panel = page.locator(`${id} .stop-panel`)
+      expect(await panel.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+      expect(await panel.locator('> *').last().evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+    }
+  })
+})
+

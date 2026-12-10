@@ -44,14 +44,15 @@ test.describe('classic mode (the v3.0.0 look)', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
   })
 
-  test('the corner switch cycles classic → cv → vibes and remembers it', async ({page}) => {
+  test('the corner panel picks each look by name and remembers it', async ({page}) => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
     await openCorner(page)
-    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
-    await button.click()
+    const look = (label: string) => page.locator('.corner-panel .mode-switch label', {hasText: label})
+    await expect(page.locator('.corner-panel .mode-switch input[value="classic"]')).toBeChecked()
+    await look('CV').click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'cv')
-    await button.click()
+    await look('Vibes').click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
@@ -76,5 +77,20 @@ test.describe('classic mode (the v3.0.0 look)', () => {
   test('/about never scrolls sideways', async ({page}) => {
     await page.goto('/en/about')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+
+  test('printing /about from a dark OS is dark ink on white paper', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'one project is enough')
+    await page.goto('/en/about')
+    await page.emulateMedia({colorScheme: 'dark', media: 'print'})
+    // The aside text is gray-600 / dark:gray-300: in print it must read as ink, not a light grey.
+    const lightness = await page.locator('.classic-about aside').evaluate((el) => {
+      const probe = document.createElement('canvas').getContext('2d')!
+      probe.fillStyle = getComputedStyle(el).color
+      probe.fillRect(0, 0, 1, 1)
+      const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
+      return (Math.max(r, g, b) + Math.min(r, g, b)) / 2 / 255
+    })
+    expect(lightness).toBeLessThan(0.5)
   })
 })

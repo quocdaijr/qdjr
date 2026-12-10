@@ -3,13 +3,14 @@
   <footer class="site-footer">
     <div class="flex flex-col justify-center items-center mt-16 text-sm text-gray-600 dark:text-gray-300">
       <SocialLinks size="sm" class="mb-3"/>
-      <Clock />
+      <!-- A ticking clock is motion on the paper cv; classic (v3) and vibes keep it. -->
+      <Clock v-if="!themeStore.isCv"/>
       <div class="flex mb-2 space-x-2">
         <div class="flex items-center">
           <span>{{ $t('footer.madeWith') }}&nbsp;</span>
           <span>
             &nbsp;
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-500" viewBox="0 0 20 20"
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-(--color-accent) [[data-mode=classic]_&]:text-red-500" viewBox="0 0 20 20"
               fill="currentColor">
               <path fill-rule="evenodd"
                 d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
@@ -27,7 +28,7 @@
       <!--      </div>-->
     </div>
     <!-- Same small frosted control as the bottom-left row, mirrored on the right. -->
-    <button v-show="isScrolled" type="button" :aria-label="$t('footer.scrollTop')" :title="$t('footer.scrollTop')"
+    <button v-show="isScrolled" type="button" :aria-label="$t('footer.scrollTop')"
             class="corner-btn back-to-top" @click="scrollTop">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5 M6 11l6-6 6 6"/>
@@ -46,6 +47,11 @@ export default {
   name: "Footer",
   components: { Clock },
   data: () => ({isScrolled: false}),
+  computed: {
+    themeStore() {
+      return useThemeStore()
+    }
+  },
   mounted() {
     window.addEventListener('scroll', this.onScroll, {passive: true})
   },

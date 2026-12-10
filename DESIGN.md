@@ -1,5 +1,5 @@
 ---
-name: qdjr.me
+name: qdjr.dev
 description: A backend engineer's plain CV up front, three painted worlds one switch away.
 colors:
   cv-paper: "oklch(99% 0.003 250deg)"
@@ -119,7 +119,7 @@ components:
     width: "56rem"
 ---
 
-# Design System: qdjr.me
+# Design System: qdjr.dev
 
 ## Overview
 
@@ -217,7 +217,8 @@ The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
 ### Named Rules
 **The Roman Heading Rule.** Headings are always roman, never italic.
 
-**The No-Webfont-On-Paper Rule.** cv and classic make no Google Fonts requests; webfonts belong to the vibes.
+**The No-Webfont-On-Paper Rule.** cv and classic make no Google Fonts requests, not even a preconnect; webfonts
+belong to the vibes, and each vibe loads only its own stylesheet.
 
 ## Layout
 
@@ -235,7 +236,7 @@ The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
 - **`/trips/[slug]` and `/trips/plan`:** Marquee Hero (`TripView.vue`). The trip scene is the
   statement; one glass panel left on wide screens, below a 42svh window onto the scene on phones.
 - **Anchor jumps** land 7rem below the top, clear of the sticky header.
-- **Hit targets** ≥44px; the corner controls are 36px squares inside a 44px-tall reach.
+- **Hit targets** ≥44px; the corner toggle is a 36px square inside a 44px-tall reach; panel choices are 44px.
 
 ## Elevation & Depth
 
@@ -258,7 +259,8 @@ chrome from content.
   support or under `prefers-reduced-transparency`.
 - **Veil** (`.scene-veil`, between canvas and content on pages without panels): 50% of the
   reading ground over the scene, blurred 6px; 85% without blur support, solid under reduced transparency.
-- **Header band:** 85% reading ground, blur 12px, fades in on scroll and stays while the mobile drawer is open, in every look.
+- **Header band:** fades in on scroll and stays while the mobile drawer is open, in every look. Over the scene (vibes)
+  it is 85% reading ground blurred 12px; on paper (cv, classic) it is the solid reading ground.
 - Text over glass or the veil is measured for contrast over the page ground (`e2e/contrast.spec.ts`).
 
 ### Named Rules
@@ -267,7 +269,8 @@ text colour, never by thickening the panel.
 
 **The No-Line Rule.** Header, drawer, and bars separate by fill or a soft shadow, never a hairline.
 
-**The Glass-Only-Over-Scene Rule.** Glass and the veil exist only over the three.js scene; paper pages have none.
+**The Glass-Only-Over-Scene Rule.** Glass, blur and the veil exist only over the three.js scene; paper pages
+(cv, classic) have none, chrome included.
 
 ## Shapes
 
@@ -283,22 +286,31 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - **Style:** ink text, 1px underline offset 0.2em, no wrap. Word + arrow for calls to action.
 - **Hover:** underline turns accent and thickens to 2px. **Active:** nudges down 1px.
 - No filled buttons on the profile pages.
+- **Per vibe:** the underline carries the vibe, never the text colour: cartoon draws it wavy,
+  galaxy dotted, terminal keeps it solid (its signature is the `--` flag). Applies to `.link`
+  and the current nav page, header and drawer.
 
 ### Navigation
-- **Header:** logo, a hairline search field the menu's height, and two text links, Blog and About;
-  no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the frosted band with its soft shadow.
+- **Header:** logo, a hairline search field the menu's height (on cv's `/` and `/about` folded to a 44px
+  search icon link), and two text links, Blog and About;
+  no box around them. Pinned in every look, so the menu is always reachable: clear at the top, then the band with its soft shadow (frosted in vibes, solid on paper).
 - **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
-  underlined 2px in the accent at 0.45em. Terminal prefixes each with an accent `--`.
+  underlined 2px in the accent at 0.45em (wavy in cartoon, dotted in galaxy). Terminal prefixes each with an accent `--`.
+  Classic keeps its v3 voice: gray-600, 600, blue on hover and for the current page, no underline.
 - **Mobile drawer:** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
   the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
   The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
 
-### Corner controls
-- One row in the bottom-left corner (`CornerControls.vue`): the look (classic → cv → vibes),
-  light/dark, and the language as a VI | EN pair. Always open from 48rem up; below that it folds
-  behind one toggle (a sliders icon, × when open, `aria-expanded`) so it covers no text, and closes on an outside tap.
-- 36px controls, 1px rule edge, 85% paper frosted at 8px blur, muted icons.
-- **Hover:** ink, accent edge. **Current segment:** ink fill, paper text. Hidden in print.
+### Corner settings
+- One toggle in the bottom-left corner (`CornerControls.vue`: a sliders icon, × when open, `aria-expanded`)
+  opens a panel above it at every width, so closed it covers no text. It closes on an outside tap and on
+  Escape, which returns focus to the toggle.
+- The panel holds labelled choices, never blind cycling icons: **Look** (Classic · CV · Vibes, segmented
+  radios), **Vibe** (Cartoon · Galaxy · Terminal, vibes only), **Light / dark** and **Language** (VI | EN).
+  Group names are small muted 600 text; each control also names its group for assistive tech.
+- The panel is solid paper with a 1px rule edge, the card radius and a soft shadow. The 36px toggle is muted, with a 1px rule edge and no tooltip (its `aria-label` names it): solid paper on cv and classic, 85% paper frosted at 8px blur in vibes.
+- **Hover:** ink, accent edge. **Current choice:** ink fill, paper text. Hidden in print.
+- The vibe has no other control in the chrome. The home hero keeps its "Pick a vibe" picker as an invitation.
 
 ### Segmented radios
 - Used for the trip vehicle (motorbike · car · coach) and view (Overview · Driver's seat) pickers.
@@ -335,7 +347,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - **Galaxy:** each `/about` section is a solar-system body (the Sun for Hello); the camera rides
   its orbit. Projects is Earth with ten orbiters (moon, satellites, station, meteors, probes).
   Bodies are painted procedurally in a storybook style (shaders, no images). Ambient shooting stars.
-- **Terminal:** the journey is a system-design map over a flowing grid: client (Hello),
+- **Terminal:** the journey is a system-design map over a flowing grid, the grid drawn in a quiet
+  green so the map and its packets carry the phosphor accent: client (Hello),
   api-gateway (Skills), one service per career stage, the k8s cluster whose pods are the projects,
   the contact queue. Request packets flow along the wires. Labels are technical names in both languages.
 - **Projects stop:** a grouped picker (employer → project); switching cross-fades the detail

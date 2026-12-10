@@ -45,3 +45,10 @@ test('blog post emits article meta', async ({page}) => {
   await expect(page).toHaveTitle(/Hello, World/)
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
 })
+
+test('the home page previews as the person, not the old blog default', async ({page}) => {
+  await page.goto('/en')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Senior Backend Software Engineer/)
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Quoc Dai Nguyen/)
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /small blog/)
+})

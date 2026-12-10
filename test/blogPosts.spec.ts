@@ -45,8 +45,13 @@ describe('fetchBlogPosts', () => {
     expect(calls[0]).toMatchObject({tag: 'nuxt'})
   })
 
-  test('returns an empty list when the API is down', async () => {
+  test('returns null (not an empty list) when the API is down', async () => {
     setMockApi({listPosts: async () => { throw new Error('ECONNREFUSED') }})
+    expect(await fetchBlogPosts('vi')).toBeNull()
+  })
+
+  test('returns an empty list when the API answers with no posts', async () => {
+    setMockApi({listPosts: async () => ({posts: [], total: 0})})
     expect(await fetchBlogPosts('vi')).toEqual([])
   })
 })

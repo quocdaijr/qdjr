@@ -13,9 +13,11 @@ import {createPackets} from './packets'
 // career stage → the projects cluster → the contact queue). The camera glides
 // from node to node; on Projects, picking a project zooms onto its pod.
 // Hex because THREE.Color cannot parse oklch(); mirrors tokens.css terminal.
+// floor: the flowing grid, quieter than the map so the architecture and its
+// packets carry the accent rather than a neon floor.
 const PALETTE = {
-  dark: {bg: 0x0b1410, grid: 0x39ff8a, solid: 0x1b3b2a, label: '#39ff8a'},
-  light: {bg: 0xeef5f0, grid: 0x13884a, solid: 0xb9d6c4, label: '#0e6a39'}
+  dark: {bg: 0x0b1410, grid: 0x39ff8a, floor: 0x1d5236, solid: 0x1b3b2a, label: '#39ff8a'},
+  light: {bg: 0xeef5f0, grid: 0x13884a, floor: 0x9cc7ad, solid: 0xb9d6c4, label: '#0e6a39'}
 } as const
 
 const GRID_SIZE = 80
@@ -74,8 +76,8 @@ export const createTerminalScene: SceneFactory = ({isDark, aspect, reduceMotion 
   const camera = new THREE.PerspectiveCamera(CAMERA_FOV, aspect, 0.1, 200)
 
   // Two tiles of the same terrain, leap-frogging so the flow never shows an edge.
-  const tileA = buildTerrain(colors.grid)
-  const tileB = buildTerrain(colors.grid)
+  const tileA = buildTerrain(colors.floor)
+  const tileB = buildTerrain(colors.floor)
   const map = buildArchitecture(ARCH, colors, POOL_NAMES, loadAssets && typeof window !== 'undefined')
   const packets = createPackets(ARCH, colors.grid, detail)
   scene.add(tileA, tileB, map.group, packets.mesh)

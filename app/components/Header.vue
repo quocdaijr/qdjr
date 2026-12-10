@@ -12,11 +12,16 @@
         </NuxtLinkLocale>
       </div>
       <!-- The nav keeps its natural width (labels differ per language); search takes the rest. -->
-      <PostSearch class="flex-1 min-w-0 mx-4"/>
-      <NavBar class="shrink-0" device="pc" :categories="categories"/>
-      <div v-if="themeStore.isVibes" class="shrink-0 flex justify-end gap-2">
-        <VibeSwitch variant="icon"/>
+      <!-- On the cv's recruiter pages (/ and /about) search folds to an icon: the menu leads there. -->
+      <div v-if="isSearchFolded" class="flex-1 min-w-0 mx-4 flex justify-end">
+        <NuxtLinkLocale to="/blog/search" class="header-search-link" :aria-label="$t('search.label')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4"/>
+          </svg>
+        </NuxtLinkLocale>
       </div>
+      <PostSearch v-else class="flex-1 min-w-0 mx-4"/>
+      <NavBar class="shrink-0" device="pc" :categories="categories"/>
     </div>
     <div class="md:hidden flex items-center max-w-(--breakpoint-lg) mx-auto">
       <div v-click-outside="closeNav" class="w-2/12 flex justify-center">
@@ -47,10 +52,14 @@
           <NavBar device="mobile" :method-toggle-nav="closeNav" :categories="categories"/>
         </div>
       </div>
-      <PostSearch class="flex-1 min-w-0 mx-2"/>
-      <div v-if="themeStore.isVibes" class="shrink-0 flex justify-end gap-1">
-        <VibeSwitch variant="icon"/>
+      <div v-if="isSearchFolded" class="flex-1 min-w-0 mx-2 flex justify-end">
+        <NuxtLinkLocale to="/blog/search" class="header-search-link" :aria-label="$t('search.label')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4"/>
+        </svg>
+      </NuxtLinkLocale>
       </div>
+      <PostSearch v-else class="flex-1 min-w-0 mx-2"/>
       <div class="w-2/12 flex justify-end">
         <NuxtLinkLocale to="/" class="inline-block hover:scale-125">
           <span class="sr-only">{{ $t('nav.home') }}</span>
@@ -78,6 +87,10 @@ export default {
   computed: {
     themeStore() {
       return useThemeStore()
+    },
+    isSearchFolded() {
+      const page = String(this.$route.name ?? '').split('___')[0]
+      return this.themeStore.isCv && (page === 'index' || page === 'about')
     },
     logoSrc() {
       // Fallback to light logo if theme store isn't initialized

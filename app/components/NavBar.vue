@@ -6,10 +6,6 @@
     <NuxtLinkLocale to="/about" class="drawer-link" @click="methodToggleNav">
       <span>{{ $t('nav.about') }}</span>
     </NuxtLinkLocale>
-    <!-- The look, light/dark and the language live in the corner row; only the vibe picker is here. -->
-    <div v-if="store.isVibes" class="drawer-settings">
-      <VibeSwitch variant="segmented"/>
-    </div>
     <div v-if="categories" v-click-outside="closeCatMenu"
          class="relative flex items-center px-5 py-3 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
       <div class="w-full flex justify-between items-center" @click="toggleCatMenu">
@@ -95,11 +91,6 @@ export default {
     categories: {
       type: Array,
       default: null
-    }
-  },
-  computed: {
-    store() {
-      return useThemeStore()
     }
   },
   methods: {

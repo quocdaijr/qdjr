@@ -3,7 +3,6 @@
     type="button"
     class="corner-btn scheme-switch"
     :aria-label="store.isDarkMode ? t('scheme.toLight') : t('scheme.toDark')"
-    :title="store.isDarkMode ? t('scheme.toLight') : t('scheme.toDark')"
     @click="store.toggleScheme()"
   >
     <!-- The look it switches to: a sun from dark, a moon from light. -->

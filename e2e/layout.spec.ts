@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {enableVibes} from './helpers/mode'
+import {enableVibes, modeCookie} from './helpers/mode'
 
 // Guards the Tailwind v4 utility renames that are structural rather than
 // cosmetic. `max-w-screen-lg` and `flex-grow` were removed in v4; if their
@@ -101,3 +101,19 @@ test('blog routes do not inherit the journey smooth scroll', async ({page}, test
   const behavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
   expect(behavior).toBe('auto')
 })
+
+// The error page used to render outside the layout: no header, no language
+// switch, a single filled button as the only way out.
+for (const look of ['cv', 'classic', 'vibes']) {
+  test(`the 404 page keeps the site chrome and offers ways out — ${look}`, async ({page}) => {
+    await page.context().addCookies([modeCookie(look)])
+    const response = await page.goto('/en/page-that-does-not-exist')
+    expect(response?.status()).toBe(404)
+    await expect(page.locator('.site-header')).toBeVisible()
+    await expect(page.locator('.site-footer')).toBeVisible()
+    await expect(page.getByRole('heading', {level: 1, name: '404'})).toBeVisible()
+    await expect(page.locator('main button')).toHaveCount(0)
+    await page.locator('main').getByRole('link', {name: 'Back to home →'}).click()
+    await expect(page).toHaveURL(/\/en\/?$/)
+  })
+}

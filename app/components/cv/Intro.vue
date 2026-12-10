@@ -8,8 +8,8 @@
         <a v-for="row in contactLinks" :key="row.label" :href="row.href" class="link">{{ row.value }}</a>
       </p>
       <nav class="cv-intro-links" :aria-label="t('home.primary')">
-        <NuxtLinkLocale to="/about" class="cv-intro-action cv-intro-action-primary">{{ t('home.cv') }}</NuxtLinkLocale>
-        <NuxtLinkLocale to="/blog" class="cv-intro-action">{{ t('home.blog') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/about" class="link cv-intro-action cv-intro-action-primary">{{ t('home.cv') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/blog" class="link cv-intro-action">{{ t('home.blog') }}</NuxtLinkLocale>
       </nav>
     </div>
     <img :src="content.profile.photo" :alt="content.profile.photoAlt" width="224" height="224" class="cv-photo">
@@ -91,26 +91,17 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-xs);
+  gap: var(--space-xs) var(--space-lg);
   margin-top: var(--space-xs);
 }
 
-/* States: default · hover · focus-visible · active. One filled action, one outlined. */
+/* Words carry the action (DESIGN.md: no filled buttons on profile pages):
+   the .link voice, tall enough to tap; the CV leads by weight alone. */
 .cv-intro-action {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-ink);
-  border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-.cv-intro-action:hover {
-  background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+  font-size: var(--text-md);
 }
 
 .cv-intro-action:focus-visible {
@@ -118,17 +109,8 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
   outline-offset: 2px;
 }
 
-.cv-intro-action:active {
-  transform: translateY(1px);
-}
-
 .cv-intro-action-primary {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.cv-intro-action-primary:hover {
-  background: color-mix(in oklch, var(--color-ink) 85%, var(--color-paper));
+  font-weight: 600;
 }
 
 @media (width >= 48rem) {

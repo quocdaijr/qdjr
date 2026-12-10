@@ -1,4 +1,4 @@
-// Light/dark on qdjr.me follows the clock in Vietnam (UTC+7, no DST) instead
+// Light/dark on qdjr.dev follows the clock in Vietnam (UTC+7, no DST) instead
 // of a manual toggle: visitors see the site the way the author does right now.
 
 export const VN_UTC_OFFSET_HOURS = 7

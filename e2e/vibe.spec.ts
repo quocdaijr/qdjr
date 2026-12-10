@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test'
-import {useVibes} from './helpers/mode'
+import {openCorner, useVibes} from './helpers/mode'
 
 useVibes(test)
 
@@ -11,21 +11,22 @@ const SEGMENTED_OPTION = (label: string) => `label.vibe-switch-option:has-text("
 const SCENE_WAIT = {timeout: 15_000}
 
 test.describe('vibe switcher', () => {
-  test('in vibes mode the default vibe is cartoon and the header button cycles without console errors', async ({page}) => {
+  test('in vibes mode the default vibe is cartoon and the corner panel picks each vibe by name without console errors', async ({page}) => {
     const errors: string[] = []
     page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()))
     page.on('pageerror', (err) => errors.push(err.message))
 
     await page.goto('/blog')
+    await page.waitForLoadState('networkidle') // hydrated: the clicks must reach Vue
     await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'cartoon')
+    await expect(page.locator('header .vibe-switch')).toHaveCount(0) // no second home for the setting
 
-    const button = page.locator('header .vibe-switch-icon').filter({visible: true}).first()
-    await button.click()
-    await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'galaxy')
-    await button.click()
-    await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'terminal')
-    await button.click()
-    await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'cartoon')
+    await openCorner(page)
+    const panel = page.locator('.corner-panel')
+    for (const [label, vibe] of [['Galaxy', 'galaxy'], ['Terminal', 'terminal'], ['Cartoon', 'cartoon']]) {
+      await panel.locator(SEGMENTED_OPTION(label)).click()
+      await expect(page.locator(HTML)).toHaveAttribute('data-vibe', vibe)
+    }
 
     expect(errors).toEqual([])
   })
@@ -36,7 +37,9 @@ test.describe('vibe switcher', () => {
     const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
     expect(font).toContain('Bricolage Grotesque')
 
-    await page.locator('header .vibe-switch-icon').filter({visible: true}).first().click()
+    await page.waitForLoadState('networkidle')
+    await openCorner(page)
+    await page.locator('.corner-panel').locator(SEGMENTED_OPTION('Galaxy')).click()
     await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'galaxy')
     await page.reload()
     await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'galaxy')
@@ -54,21 +57,29 @@ test.describe('vibe switcher', () => {
     expect(html).not.toMatch(/<html[^>]*data-vibe=/) // inlined CSS mentions data-vibe in a production build
   })
 
-  test('the mobile drawer exposes the segmented control', async ({page}, testInfo) => {
+  test('the mobile drawer holds pages only; the vibe lives in the corner panel', async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'drawer exists only below md')
 
     await page.goto('/blog')
+    await page.waitForLoadState('networkidle')
     await page.click(HAMBURGER)
-    await page.locator(SEGMENTED_OPTION('Galaxy')).click()
+    await expect(page.locator('#mobile-nav .vibe-switch')).toHaveCount(0)
+  })
 
-    await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'galaxy')
+  test('the home picker and the corner panel are separate radio groups that agree', async ({page}) => {
+    await page.goto('/en')
+    await page.waitForLoadState('networkidle')
+    await openCorner(page)
+    await page.locator('.corner-panel').locator(SEGMENTED_OPTION('Galaxy')).click()
+    await expect(page.locator('.hero input[value="galaxy"]')).toBeChecked()
+    await expect(page.locator('.corner-panel input[value="galaxy"]')).toBeChecked()
   })
 
   test('hero control switches the vibe and the heading renders before any canvas', async ({page}) => {
     await page.goto('/en')
 
     await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
-    // The mobile drawer holds a second (hidden) segmented control; scope to the hero.
+    // The corner panel holds a second segmented control; scope to the hero.
     await page.locator('.hero').locator(SEGMENTED_OPTION('Cartoon')).click()
 
     await expect(page.locator(HTML)).toHaveAttribute('data-vibe', 'cartoon')
@@ -117,3 +128,16 @@ test.describe('vibe switcher', () => {
     expect(errors).toEqual([])
   })
 })
+
+// Each vibe dresses its links differently (DESIGN.md › vibes): the current
+// nav item and the .link voice share the vibe's underline.
+for (const [vibe, style] of [['cartoon', 'wavy'], ['galaxy', 'dotted'], ['terminal', 'solid']] as const) {
+  test(`the ${vibe} vibe underlines the current page ${style}`, async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'the header nav is desktop-only')
+    await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
+    await page.goto('/blog')
+    const current = page.locator('.site-nav > .site-nav-link.router-link-active')
+    await expect(current).toBeVisible()
+    expect(await current.evaluate((el) => getComputedStyle(el).textDecorationStyle)).toBe(style)
+  })
+}
