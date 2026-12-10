@@ -133,10 +133,6 @@
     @apply font-semibold;
   }
 
-  nav a.router-link-exact-active {
-    @apply text-blue-600 dark:text-blue-400;
-  }
-
   /* C3 typographic link: a word, an arrow, a 1 px underline. No box. */
   .link {
     color: var(--color-ink);
@@ -187,11 +183,6 @@
   }
 }
 
-/* Per-vibe nav voice. The header markup is shared; only the dressing moves.
-   terminal → N8 terminal-command: links read as CLI flags.
-   cartoon  → rounded 2 px chips.
-   galaxy   → untouched (the canvas is the mood). */
-
 /* Nav labels never wrap (longer Vietnamese labels like "Giới thiệu"). */
 header nav a {
   white-space: nowrap;
@@ -207,7 +198,6 @@ header nav a {
   z-index: -1;
   background: color-mix(in oklch, var(--reading-ground) 85%, transparent);
   box-shadow: 0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 8%, transparent);
-  backdrop-filter: blur(12px) saturate(1.2);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-short) var(--ease-out);
@@ -215,6 +205,15 @@ header nav a {
 
 .site-header.is-scrolled::before {
   opacity: 1;
+}
+
+/* On paper (cv, classic) the band is a solid fill; it is frosted only over the three.js scene. */
+:where([data-mode="cv"], [data-mode="classic"]) .site-header::before {
+  background: var(--reading-ground);
+}
+
+[data-mode="vibes"] .site-header::before {
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -241,6 +240,32 @@ header nav a {
   background: color-mix(in oklch, var(--color-paper) 85%, transparent);
   backdrop-filter: blur(8px);
   border-radius: var(--radius-pill);
+}
+
+/* The folded search on the cv's / and /about: a 44 px icon link to the search page. */
+.header-search-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.header-search-link:hover {
+  color: var(--color-ink);
+}
+
+.header-search-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.header-search-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* Hallmark · component: nav · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
@@ -281,6 +306,38 @@ header nav a {
   font-weight: 600;
   text-decoration: underline 2px var(--color-accent);
   text-underline-offset: 0.45em;
+}
+
+/* Classic keeps its v3.0.0 nav voice: gray-600, 600 weight, blue on hover and for the current page, no underline.
+   The dark scheme only swaps the two colours (on <html>), so the link rules stay single. */
+[data-mode="classic"] {
+  --classic-nav: var(--vibe-gray-600);
+  --classic-nav-hi: var(--vibe-blue-600);
+}
+
+.dark[data-mode="classic"] {
+  --classic-nav: var(--vibe-gray-300);
+  --classic-nav-hi: var(--vibe-blue-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-mode="classic"]:not([data-scheme]) {
+    --classic-nav: var(--vibe-gray-300);
+    --classic-nav-hi: var(--vibe-blue-400);
+  }
+}
+
+[data-mode="classic"] .site-nav > .site-nav-link {
+  padding: 0 1.25rem;
+  color: var(--classic-nav);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+[data-mode="classic"] .site-nav > .site-nav-link:hover,
+[data-mode="classic"] .site-nav > .site-nav-link.router-link-active {
+  color: var(--classic-nav-hi);
+  text-decoration: none;
 }
 
 /* Hallmark · component: mobile drawer · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
@@ -355,27 +412,6 @@ header nav a {
   text-underline-offset: 0.4em;
 }
 
-.drawer-settings {
-  margin-top: var(--space-md);
-}
-
-/* The vibe picker spans the drawer: three equal options that fit at any phone width. */
-.nav-mobile .drawer-settings .vibe-switch {
-  display: flex;
-  width: 100%;
-}
-
-.nav-mobile .drawer-settings .vibe-switch-option {
-  flex: 1;
-  min-width: 0;
-}
-
-.nav-mobile .drawer-settings .vibe-switch-label {
-  justify-content: center;
-  width: 100%;
-  padding: 0 var(--space-3xs);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nav-mobile,
   .nav-mobile.is-open {
@@ -383,39 +419,53 @@ header nav a {
   }
 }
 
-/* Hallmark · component: corner controls · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
-   The look, light/dark and the language: one row of small frosted controls in the bottom-left corner.
-   waive: disabled, loading, error, success: each acts at once on the page and has no pending or failed state */
+/* Hallmark · component: corner settings · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v3.0.0
+   One toggle in the bottom-left corner opens a panel of labelled choices above it: the look, the
+   vibe (vibes only), light/dark and the language. Closed, it covers no text at any width.
+   waive: disabled, loading, error, success: each choice acts at once on the page and has no pending or failed state */
 .corner-controls {
   position: fixed;
   bottom: var(--space-md);
   left: var(--space-md);
   z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
 }
 
-.corner-items {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-/* Wide screens: the row is always open, no toggle. */
-.corner-controls > .corner-toggle {
+.corner-panel {
+  position: absolute;
+  bottom: calc(100% + var(--space-2xs));
+  left: 0;
   display: none;
+  gap: var(--space-sm);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-md));
+  padding: var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: 0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 12%, transparent);
+  color: var(--color-ink);
 }
 
-/* Phones: folded behind the toggle until tapped, so the row covers no text. */
-@media (width < 48rem) {
-  .corner-controls > .corner-toggle {
-    display: inline-flex;
-  }
+.corner-controls.is-open > .corner-panel {
+  display: grid;
+}
 
-  .corner-controls:not(.is-open) .corner-items {
-    display: none;
-  }
+.corner-group {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3xs);
+}
+
+.corner-group-row {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--space-md);
+}
+
+.corner-group-label {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .corner-btn,
@@ -424,6 +474,11 @@ header nav a {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
   color: var(--color-muted);
+  background: var(--color-paper);
+}
+
+/* Frosted only over the scene; solid paper on cv and classic (Glass-Only-Over-Scene). */
+[data-mode="vibes"] :is(.corner-btn, .corner-seg) {
   background: color-mix(in oklch, var(--color-paper) 85%, transparent);
   backdrop-filter: blur(8px);
 }
@@ -503,6 +558,24 @@ header nav a {
   .corner-controls {
     display: none;
   }
+}
+
+/* Per-vibe link voice. The markup is shared; only the dressing moves, and
+   only in the underline, so the ink text keeps its contrast on the glass.
+   terminal → links read as CLI flags ("--blog", below).
+   cartoon  → a hand-drawn wavy underline.
+   galaxy   → a dotted underline, a trajectory. */
+[data-vibe="cartoon"] .site-nav > .site-nav-link.router-link-active,
+[data-vibe="cartoon"] .drawer-link.router-link-active,
+[data-vibe="cartoon"] .link {
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+}
+
+[data-vibe="galaxy"] .site-nav > .site-nav-link.router-link-active,
+[data-vibe="galaxy"] .drawer-link.router-link-active,
+[data-vibe="galaxy"] .link {
+  text-decoration-style: dotted;
 }
 
 [data-vibe="terminal"] header nav a > span::before {
@@ -669,10 +742,17 @@ header nav a {
 .prose {
   --tw-prose-body: var(--vibe-gray-700);
   --tw-prose-headings: var(--vibe-gray-900);
-  --tw-prose-links: var(--vibe-blue-600);
+  --tw-prose-links: var(--vibe-gray-900);
   --tw-prose-invert-body: var(--vibe-gray-300);
   --tw-prose-invert-headings: var(--vibe-gray-50);
-  --tw-prose-invert-links: var(--vibe-blue-400);
+  --tw-prose-invert-links: var(--vibe-gray-50);
+}
+
+/* Accent-On-Glass: links are ink; the accent lives in the underline.
+   :where keeps it under the corner/nav link rules (no-descending-specificity). */
+.prose :where(a) {
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
 }
 
 /* The unlayered .prose rule above outranks the plugin's layered
@@ -735,12 +815,23 @@ header nav a {
   margin-bottom: 0;
 }
 
-/* "Expert  PHP (Yii2, Laravel)": wrapped values indent past the level label. */
+/* "Expert  PHP (Yii2, Laravel)": wrapped values indent past the level label.
+   The level column is shared by the row's lines (subgrid) and as wide as its
+   widest label, so a wide face (JetBrains Mono) never runs into the value. */
+.spec dd:has(.spec-line) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-2xs);
+}
+
+.spec dd:has(.spec-line) > p {
+  grid-column: 1 / -1;
+}
+
 .spec-line {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: var(--space-2xs);
 }
 
 /* Ink text (accent text this small cannot hold AA on the glass panel); the

@@ -19,8 +19,9 @@ export function useMode(test: TestType<{page: Page}, object>, mode: string) {
   test.beforeEach(async ({page}) => page.context().addCookies([modeCookie(mode)]))
 }
 
-/** On a phone the corner settings fold behind a toggle: open them (a no-op on wider screens). */
+/** The corner settings fold behind a toggle at every width: open the panel (a no-op when it is open). */
 export async function openCorner(page: Page) {
+  await page.waitForLoadState('networkidle') // hydrated: the toggle click must reach Vue
   const toggle = page.locator('.corner-toggle')
-  if (await toggle.isVisible() && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
 }

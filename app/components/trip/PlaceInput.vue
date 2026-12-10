@@ -1,5 +1,5 @@
 <template>
-  <div class="place">
+  <div class="place" :class="{'is-picked': model}">
     <input
       :id="id"
       v-model="query"
@@ -12,7 +12,7 @@
       :aria-expanded="open"
       :aria-controls="`${id}-list`"
       :aria-activedescendant="active >= 0 ? `${id}-option-${active}` : undefined"
-      :aria-invalid="state === 'error' || undefined"
+      :aria-invalid="state === 'error' || (missing && !model) || undefined"
       aria-autocomplete="list"
       @input="onInput"
       @keydown.down.prevent="move(1)"
@@ -49,7 +49,8 @@ export interface PlaceChoice extends PlanStop {
   detail?: string
 }
 
-defineProps<{id: string}>()
+// missing: the form was submitted without a place picked here.
+defineProps<{id: string; missing?: boolean}>()
 const model = defineModel<PlaceChoice | null>({required: true})
 const {t, locale} = useI18n()
 
@@ -123,9 +124,15 @@ function close() {
   active.value = -1
 }
 
+// Leaving the field drops a search still on its way: its answer would open a
+// list nobody is looking at, and "Searching…" would stay behind.
 function onBlur() {
   close()
-  if (state.value === 'empty') state.value = 'idle'
+  if (state.value === 'loading') {
+    clearTimeout(timer)
+    asked++
+  }
+  if (state.value !== 'error') state.value = 'idle'
 }
 
 onBeforeUnmount(() => clearTimeout(timer))
@@ -133,7 +140,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 <style scoped>
 /* Hallmark · component: combobox · genre: per DESIGN.md · theme: active vibe
- * states: default · hover · focus · active (option) · disabled n/a · loading · error · success (a place picked) */
+ * states: default · hover · focus · active (option) · disabled n/a · loading · error (search failed, or missing on submit) · success (a place picked: ink edge + check) */
 .place {
   position: relative;
   min-width: 0;
@@ -160,8 +167,28 @@ onBeforeUnmount(() => clearTimeout(timer))
   outline-offset: 2px;
 }
 
+/* Error: a dashed ink edge, an empty slot to fill. It must not read as
+   focus, which is a solid accent outline (the same hue in cv). */
 .place-input[aria-invalid="true"] {
-  border-color: var(--color-accent);
+  border-style: dashed;
+  border-color: var(--color-ink);
+}
+
+/* Success: a place is picked. Ink edge and a check, room kept for it. */
+.is-picked .place-input {
+  padding-inline-end: calc(var(--space-sm) + 1.25em);
+  border-color: var(--color-ink);
+}
+
+.is-picked::after {
+  position: absolute;
+  top: 22px;
+  right: var(--space-sm);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 0;
+  content: "✓";
+  pointer-events: none;
 }
 
 .place-input::placeholder {

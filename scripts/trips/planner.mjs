@@ -11,7 +11,7 @@
 // behind one another).
 import {alongKm, decodePolyline6, gridPoints, joinRings, legBoundaries, paddedBbox, pathKm, pickLandmarks, pickPlaces, placeHighlights, resample, roadFeatures, thinRing} from './pipeline.mjs'
 
-export const USER_AGENT = 'qdjr.me-trips/1.0 (+https://qdjr.me)'
+export const USER_AGENT = 'qdjr.dev-trips/1.0 (+https://qdjr.dev)'
 const HEADERS = {'User-Agent': USER_AGENT, 'Content-Type': 'application/json'}
 const VALHALLA = 'https://valhalla1.openstreetmap.de'
 const PHOTON = 'https://photon.komoot.io'

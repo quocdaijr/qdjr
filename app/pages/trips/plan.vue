@@ -9,14 +9,16 @@
     </template>
   </TripView>
 
+  <section v-else-if="!valid" class="plan-empty">
+    <!-- No trip in the link: not a dead end, the planner itself. -->
+    <TripPlanner :level="1"/>
+  </section>
+
   <section v-else class="plan">
     <div class="plan-panel">
       <NuxtLinkLocale :to="editLink" class="link plan-back">{{ t('trips.planner.edit') }}</NuxtLinkLocale>
       <h1 class="plan-title font-display">{{ title }}</h1>
-      <template v-if="!valid">
-        <p>{{ t('trips.planner.badStops') }}</p>
-      </template>
-      <template v-else-if="failure">
+      <template v-if="failure">
         <p class="plan-error" role="alert">{{ failure }}</p>
         <button type="button" class="link plan-retry" @click="load">{{ t('trips.planner.retry') }}</button>
       </template>
@@ -89,6 +91,10 @@ useSeoMeta({title: () => `${title.value} | ${t('trips.planner.metaTitle')}`, rob
 </script>
 
 <style scoped>
+.plan-empty {
+  padding: var(--space-xl) 0;
+}
+
 /* Hallmark · macrostructure: Marquee Hero (the trip scene, once planned) · tone: playful · anchor hue: per vibe accent
  * waiting state: the same glass panel as the trip page · design-system: DESIGN.md · designed-as-app */
 .plan {

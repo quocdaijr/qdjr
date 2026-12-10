@@ -1,12 +1,12 @@
 <template>
   <form class="planner" :aria-labelledby="`${uid}-title`" @submit.prevent="submit">
-    <h2 :id="`${uid}-title`" class="planner-title font-display">{{ t('trips.planner.title') }}</h2>
+    <component :is="`h${level}`" :id="`${uid}-title`" class="planner-title font-display">{{ t('trips.planner.title') }}</component>
     <p class="planner-intro">{{ t('trips.planner.intro') }}</p>
 
     <ol class="planner-stops">
       <li v-for="(stop, i) in stops" :key="stop.key" class="planner-stop">
         <label :for="`${uid}-${stop.key}`" class="planner-label">{{ i === 0 ? t('trips.planner.from') : t('trips.planner.to', {n: i}) }}</label>
-        <PlaceInput :id="`${uid}-${stop.key}`" v-model="stop.place"/>
+        <PlaceInput :id="`${uid}-${stop.key}`" v-model="stop.place" :missing="tried"/>
         <div class="planner-tools">
           <button type="button" class="planner-tool" :disabled="i === 0" :aria-label="t('trips.planner.up', {place: labelOf(i)})" @click="swap(i, i - 1)">↑</button>
           <button type="button" class="planner-tool" :disabled="i === stops.length - 1" :aria-label="t('trips.planner.down', {place: labelOf(i)})" @click="swap(i, i + 1)">↓</button>
@@ -26,7 +26,7 @@
 
     <div class="planner-submit">
       <button type="submit" class="link planner-go" :aria-describedby="ready ? undefined : `${uid}-need`">{{ t('trips.planner.submit') }}</button>
-      <p v-if="tried && !ready" :id="`${uid}-need`" class="planner-need" role="alert">{{ t('trips.planner.needAll') }}</p>
+      <p v-if="tried && !ready" :id="`${uid}-need`" class="planner-need" role="alert">{{ t('trips.planner.needOne', {field: fieldOf(firstMissing)}) }}</p>
     </div>
   </form>
 </template>
@@ -35,6 +35,9 @@
 import {VEHICLES, type Vehicle} from '~/data/trips'
 import {readPlanQuery, writePlanQuery} from '~/utils/tripQuery'
 import PlaceInput, {type PlaceChoice} from './PlaceInput.vue'
+
+// level: 1 where the planner is the whole page (/trips/plan without a trip).
+withDefaults(defineProps<{level?: 1 | 2}>(), {level: 2})
 
 // "Plan your own trip": an origin, one to five more stops in order, a
 // vehicle; submitting opens /trips/plan with the trip in its URL. Arriving
@@ -54,8 +57,10 @@ const stops = ref(prefill.stops.length >= MIN_STOPS ? prefill.stops.slice(0, MAX
 const vehicle = ref<Vehicle>(prefill.vehicle)
 const tried = ref(false)
 const ready = computed(() => stops.value.every((s) => s.place))
+const firstMissing = computed(() => stops.value.findIndex((s) => !s.place))
 
-const labelOf = (i: number) => stops.value[i]?.place?.name ?? (i === 0 ? t('trips.planner.from') : t('trips.planner.to', {n: i}))
+const fieldOf = (i: number) => (i === 0 ? t('trips.planner.from') : t('trips.planner.to', {n: i}))
+const labelOf = (i: number) => stops.value[i]?.place?.name ?? fieldOf(i)
 const add = () => stops.value.push(entry(null))
 const remove = (i: number) => stops.value.splice(i, 1)
 function swap(a: number, b: number) {
@@ -66,7 +71,10 @@ function swap(a: number, b: number) {
 
 function submit() {
   tried.value = true
-  if (!ready.value) return
+  if (!ready.value) {
+    document.getElementById(`${uid}-${stops.value[firstMissing.value]!.key}`)?.focus()
+    return
+  }
   const chosen = stops.value.map((s) => ({name: s.place!.name, lat: s.place!.lat, lng: s.place!.lng}))
   navigateTo({path: localePath('/trips/plan'), query: writePlanQuery(chosen, vehicle.value)})
 }
@@ -74,7 +82,7 @@ function submit() {
 
 <style scoped>
 /* Hallmark · component: form (planner) · genre: per DESIGN.md · theme: active vibe
- * states: default · hover · focus · active · disabled (tools at the ends) · error (needAll) · loading/success: on /trips/plan */
+ * states: default · hover · focus · active · disabled (tools at the ends) · error (needOne: names and focuses the first empty field) · loading/success: on /trips/plan */
 .planner {
   display: grid;
   gap: var(--space-sm);
@@ -173,9 +181,25 @@ function submit() {
   gap: var(--space-2xs);
 }
 
+/* The missing field, named: ink and bold, the accent kept to a dot. */
 .planner-need {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
   margin: 0;
+  color: var(--color-ink);
   font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.planner-need::before {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: "";
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

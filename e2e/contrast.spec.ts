@@ -97,7 +97,7 @@ for (const look of ['classic', 'cv']) for (const scheme of ['light', 'dark'] as 
     const failures: Failure[] = []
     for (const path of PAGES) {
       await page.goto(path)
-      await page.locator('main, svg.emoji-error').first().waitFor()
+      await page.locator('main').first().waitFor()
       await page.waitForTimeout(600)
       const found = await page.evaluate(collectFailures)
       failures.push(...found.map((f) => ({page: path, ...f})))
@@ -118,7 +118,7 @@ for (const vibe of VIBES) {
       const failures: Failure[] = []
       for (const path of PAGES) {
         await page.goto(path)
-        await page.locator('main, svg.emoji-error').first().waitFor()
+        await page.locator('main').first().waitFor()
         await page.waitForTimeout(600)
         // Journey stops reveal on scroll; reveal them all so every panel is measured.
         await page.evaluate(() => document.querySelectorAll('.stop').forEach((s) => s.classList.add('is-active')))

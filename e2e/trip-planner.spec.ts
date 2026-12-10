@@ -38,13 +38,27 @@ async function pick(page: Page, nth: number, typed: string, name: string) {
 test('plans a trip from the form and shows it with its itinerary', async ({page}) => {
   const asked = await mockApis(page)
   await page.goto('/trips')
+  await page.waitForLoadState('networkidle') // hydrated: typing and submitting must reach Vue
   await expect(page.getByRole('heading', {name: 'Tự lên lịch trình'})).toBeVisible()
 
-  // Submitting before picking says what is missing.
+  // Submitting before picking names the first missing field, marks every
+  // empty one and puts the cursor in the first.
   await page.getByRole('button', {name: 'Lên lịch trình →'}).click()
-  await expect(page.getByRole('alert')).toHaveText('Chọn đủ địa điểm từ list gợi ý trước đã nhé.')
+  await expect(page.getByRole('alert')).toHaveText('Chọn địa điểm cho “Điểm đi” từ list gợi ý nhé.')
+  await expect(page.getByRole('combobox').nth(0)).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByRole('combobox').nth(1)).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByRole('combobox').nth(0)).toBeFocused()
+  // Missing reads differently from focus: a dashed ink edge, not the solid accent.
+  const edge = (n: number) => page.getByRole('combobox').nth(n).evaluate((el) => getComputedStyle(el).borderTopStyle)
+  expect(await edge(1)).toBe('dashed')
 
   await pick(page, 0, 'Chợ Bến', 'Chợ Bến Thành')
+  // A picked place reads as picked, and is no longer marked missing.
+  await expect(page.locator('.place').nth(0)).toHaveClass(/is-picked/)
+  await expect(page.getByRole('combobox').nth(0)).not.toHaveAttribute('aria-invalid', 'true')
+  expect(await edge(0)).toBe('solid')
+  await page.getByRole('button', {name: 'Lên lịch trình →'}).click()
+  await expect(page.getByRole('alert')).toHaveText('Chọn địa điểm cho “Điểm đến 1” từ list gợi ý nhé.')
   // Keyboard: arrows and Enter pick a suggestion too.
   await page.getByRole('combobox').nth(1).fill('Phan')
   await expect(page.getByRole('option')).toHaveCount(1)
@@ -67,6 +81,7 @@ test('plans a trip from the form and shows it with its itinerary', async ({page}
 test('adds, reorders and removes stops', async ({page}) => {
   await mockApis(page)
   await page.goto('/trips')
+  await page.waitForLoadState('networkidle') // hydrated: typing and submitting must reach Vue
   await pick(page, 0, 'Chợ', 'Chợ Bến Thành')
   await pick(page, 1, 'Phan', 'Phan Thiết')
   await page.getByRole('button', {name: '+ Thêm điểm đến'}).click()
@@ -101,14 +116,26 @@ test('switching vehicle asks for that vehicle’s road', async ({page}) => {
   await expect(page.locator('.trip-meta')).toContainText(`${CURATED.variants.car.distanceKm} km`)
 })
 
-test('a link without stops says so', async ({page}) => {
-  await page.goto('/trips/plan')
-  await expect(page.getByText('Link này không có lịch trình nào.')).toBeVisible()
-})
-
 test('the server render of a shared plan link only shows the waiting panel; the browser asks for the road', async ({request}) => {
   // A crawler following a shared link must not spend a plan on the OSM services.
   const html = await (await request.get('/trips/plan?stop=10.77253,106.69804,A&stop=10.9289,108.1021,B&v=car')).text()
   expect(html).toContain('plan-loading')
   expect(html).not.toContain('trip-panel')
+})
+
+test('leaving a field mid-search does not leave "Searching…" behind', async ({page}) => {
+  await page.route('**/api/trips/places?*', () => {}) // never answers
+  await page.goto('/trips')
+  await page.waitForLoadState('networkidle') // hydrated: typing and submitting must reach Vue
+  await page.getByRole('combobox').nth(0).fill('Chợ Bến')
+  await expect(page.locator('.place-message').first()).toHaveText('Đang tìm…')
+  await page.getByRole('combobox').nth(1).focus()
+  await expect(page.locator('.place-message')).toHaveCount(0)
+})
+
+test('/trips/plan without a trip in the link is the planner, not a dead end', async ({page}) => {
+  await page.goto('/en/trips/plan')
+  await expect(page.getByRole('heading', {level: 1, name: 'Plan your own trip'})).toBeVisible()
+  await expect(page.locator('form.planner')).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('Edit the trip')
 })

@@ -33,22 +33,33 @@ test.describe('cv mode', () => {
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(17, 24, 39)')
   })
 
-  test('on a phone the corner settings fold behind one toggle; wider screens show the row', async ({page}, testInfo) => {
+  test('the corner settings fold behind one toggle at every width; outside tap and Escape close them', async ({page}) => {
     await page.goto('/en/blog')
     await page.waitForLoadState('networkidle')
     const toggle = page.locator('.corner-toggle')
-    const items = page.locator('.corner-controls .corner-items')
-    if (testInfo.project.name !== 'mobile') {
-      await expect(toggle).toBeHidden()
-      await expect(items).toBeVisible()
-      return
-    }
-    await expect(items).toBeHidden()
+    const panel = page.locator('.corner-panel')
+    await expect(panel).toBeHidden()
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await expect(items).toBeVisible()
+    await expect(panel).toBeVisible()
+    await expect(panel).toContainText('Look')
+    await expect(panel).toContainText('Light / dark')
     await page.mouse.click(300, 300) // a tap anywhere else folds it again
-    await expect(items).toBeHidden()
+    await expect(panel).toBeHidden()
+
+    await toggle.click()
+    await panel.locator('.mode-switch input').first().focus()
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
+    await expect(toggle).toBeFocused()
+  })
+
+  test('on the recruiter pages search folds to an icon link; the blog keeps the field', async ({page}) => {
+    await page.goto('/about')
+    await expect(page.locator('header #site-search')).toHaveCount(0)
+    await expect(page.locator('header a.header-search-link').filter({visible: true})).toHaveAttribute('href', /\/blog\/search$/)
+    await page.goto('/blog')
+    await expect(page.locator('header #site-search').filter({visible: true})).toHaveCount(1)
   })
 
   test('the language switcher shows both languages and marks the current one', async ({page}) => {
@@ -86,6 +97,7 @@ test.describe('cv mode', () => {
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(0)
     await expect(page.locator('.scene-veil')).toHaveCount(0)
     expect(await page.locator('link[href*="fonts.googleapis.com/css2"]').count()).toBe(0)
+    expect(await page.locator('link[rel="preconnect"][href*="fonts."]').count()).toBe(0) // No-Webfont-On-Paper
     const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
     expect(font).not.toMatch(/Bricolage|JetBrains|Geist/)
   })
@@ -110,12 +122,13 @@ test.describe('cv mode', () => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
     await openCorner(page)
-    const button = page.locator('.mode-switch-icon').filter({visible: true}).first()
-    await expect(page.locator('header .vibe-switch-icon')).toHaveCount(0)
-    await button.click()
+    await expect(page.locator('.corner-panel .vibe-switch')).toHaveCount(0) // no vibe choice outside vibes
+    await page.locator('.corner-panel .mode-switch label', {hasText: 'Vibes'}).click()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
     await expect(page.locator('html')).toHaveAttribute('data-vibe', 'cartoon')
-    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveCount(3)
+    // Only the current vibe's stylesheet (cartoon: Fraunces), never all three.
+    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveCount(1)
+    await expect(page.locator('link[href*="fonts.googleapis.com/css2"]')).toHaveAttribute('href', /Fraunces/)
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'vibes')
@@ -142,7 +155,10 @@ test.describe('cv mode', () => {
     await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
     await expect(page.locator('.cv-intro img.cv-photo')).toHaveAttribute('src', '/profile.jpg')
     await expect(page.locator('.vibe-switch')).toHaveCount(0)
-    await page.getByRole('link', {name: 'View my CV →'}).click()
+    // Words carry the action (DESIGN.md): no filled button on a profile page.
+    const cvLink = page.getByRole('link', {name: 'View my CV →'})
+    expect(await cvLink.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+    await cvLink.click()
     await expect(page).toHaveURL(/\/en\/about\/?$/)
   })
 
@@ -155,6 +171,15 @@ test.describe('cv mode', () => {
     await expect(page.locator('.cv')).toBeVisible()
     await expect(page.locator('.cv-head h1')).toBeVisible()
     await expect(page.locator('.cv img.cv-photo')).toBeVisible()
+  })
+
+  test('the cv prints on three A4 pages at most (it was eight)', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'page.pdf is Chromium-only; one project is enough')
+    await page.goto('/en/about')
+    await expect(page.locator('.cv-head h1')).toBeVisible()
+    const pdf = (await page.pdf({format: 'A4'})).toString('latin1')
+    const pages = pdf.match(/\/Type\s*\/Page[^s]/g) ?? []
+    expect(pages.length).toBeLessThanOrEqual(3)
   })
 
   test('printing from a dark OS is still black ink on white paper', async ({page}, testInfo) => {

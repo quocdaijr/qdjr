@@ -6,7 +6,8 @@
       <span class="text-gray-500 pt-2">{{ t('blog.loading') }}</span>
     </section>
 
-    <section v-else-if="!posts || !posts.length"
+    <p v-else-if="!posts" role="status" class="my-10 text-center text-2xl text-gray-500 dark:text-gray-300">{{ t('blog.loadFailed') }}</p>
+    <section v-else-if="!posts.length"
              class="flex flex-col items-center my-10 text-center text-2xl text-gray-500 dark:text-gray-300">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path d="M9 9a2 2 0 114 0 2 2 0 01-4 0z"/>
@@ -17,16 +18,28 @@
       <span class="text-gray-500 pt-2">{{ t('blog.empty') }}</span>
     </section>
 
+    <!-- cv: a plain list (date, title, one line), like the rest of the sheet. -->
+    <ol v-else-if="store.isCv" class="post-list">
+      <li v-for="post in posts" :key="post.path" class="post-row">
+        <span class="post-date">{{ formatPostDate(post.publishedAt, locale) }}</span>
+        <div class="post-body">
+          <NuxtLinkLocale :to="post.path" class="link post-title" :lang="post.originalOnly ? 'vi' : undefined">{{ post.title }}</NuxtLinkLocale>
+          <PostTranslationBadge :post="post"/>
+          <p v-if="post.description" class="post-desc" :lang="post.originalOnly ? 'vi' : undefined">{{ post.description }}</p>
+        </div>
+      </li>
+    </ol>
+
     <section v-else class="py-10 text-gray-500 dark:text-gray-300">
       <article v-for="post in posts" :key="post.path"
                class="max-w-(--breakpoint-lg) mx-auto md:grid md:grid-cols-4">
         <div class="md:col-span-1 md:pr-12 lg:pr-16">
           <div class="relative h-full pb-4 md:border-r md:pb-0 md:pt-2">
             <div class="md:text-right md:pr-10">
-              <span class="inline-block pt-1 pl-2 font-medium border-l-4 border-teal-600 md:font-normal md:border-l-0 md:pl-0">
+              <span class="inline-block pt-1 pl-2 font-medium border-l-4 border-(--color-accent) [[data-mode=classic]_&]:border-teal-600 md:font-normal md:border-l-0 md:pl-0">
                 {{ formatPostDate(post.publishedAt, locale) }}
               </span>
-              <span class="items-center justify-center hidden w-8 h-8 bg-teal-500 rounded-full text-teal-50 md:inline-flex md:absolute md:-right-4">
+              <span class="items-center justify-center hidden w-8 h-8 bg-(--color-accent) rounded-full text-(--color-paper) [[data-mode=classic]_&]:bg-teal-500 [[data-mode=classic]_&]:text-teal-50 md:inline-flex md:absolute md:-right-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
                 </svg>
@@ -66,6 +79,7 @@
 
 <script setup lang="ts">
 const {t, locale} = useI18n()
+const store = useThemeStore()
 
 useHead(() => ({title: t('blog.metaTitle')}))
 useSeoMeta({
@@ -76,3 +90,48 @@ useSeoMeta({
 
 const {data: posts, status} = await useAsyncData(`blog-list-${locale.value}`, () => fetchBlogPosts(locale.value))
 </script>
+
+<style scoped>
+/* cv list: the sheet's label | value rhythm, no stripe, pill or "Read more". */
+.post-list {
+  max-width: var(--breakpoint-lg, 64rem);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-sm);
+  list-style: none;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.post-date {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15em;
+}
+
+.post-title {
+  white-space: normal;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.post-desc {
+  margin: var(--space-3xs) 0 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (width < 40rem) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3xs);
+  }
+}
+</style>

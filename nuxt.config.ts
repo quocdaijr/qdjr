@@ -84,10 +84,8 @@ export default defineNuxtConfig({
         { name: 'format-detection', content: 'telephone=no' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        // Vibe font stylesheets are injected by plugins/theme.ts in vibes mode only.
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        // Vibe fonts and their preconnects are injected by plugins/theme.ts in vibes mode only.
       ]
     }
   },

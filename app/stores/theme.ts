@@ -82,7 +82,9 @@ export const useThemeStore = defineStore('theme', {
         this.vibe = isVibe(saved) ? saved : this.vibe
         persist(VIBE_STORAGE_KEY, this.vibe)
         const scheme = localStorage.getItem(SCHEME_STORAGE_KEY)
-        this.scheme = isScheme(scheme) ? scheme : null
+        // A cookie-only choice (the server read it) survives an empty localStorage.
+        this.scheme = isScheme(scheme) ? scheme : this.scheme
+        if (this.scheme) persist(SCHEME_STORAGE_KEY, this.scheme)
         this.isDarkMode = this.darkFor(now, prefersDark)
         this.applyTheme()
         this.isInitialized = true
@@ -120,20 +122,11 @@ export const useThemeStore = defineStore('theme', {
       this.setScheme(this.isDarkMode ? 'light' : 'dark')
     },
 
-    toggleMode() {
-      this.setMode(MODES[(MODES.indexOf(this.mode) + 1) % MODES.length])
-    },
-
     setVibe(vibe: Vibe) {
       if (!isVibe(vibe)) return
       this.vibe = vibe
       if (import.meta.client) persist(VIBE_STORAGE_KEY, vibe)
       this.applyTheme()
-    },
-
-    nextVibe() {
-      const index = VIBES.indexOf(this.vibe)
-      this.setVibe(VIBES[(index + 1) % VIBES.length])
     },
 
     // Vibes mode: dark follows the Vietnam clock (called once a minute by
