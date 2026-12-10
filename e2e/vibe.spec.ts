@@ -4,7 +4,6 @@ import {openCorner, useVibes} from './helpers/mode'
 useVibes(test)
 
 const HTML = 'html'
-const HAMBURGER = 'header button.w-10.h-10'
 // The radio itself is sr-only; users (and Playwright) click its visible label.
 const SEGMENTED_OPTION = (label: string) => `label.vibe-switch-option:has-text("${label}")`
 // The scene mounts once the page has settled after load (4 s on phones, whenIdle + SCENE_SETTLE_MS).
@@ -57,13 +56,12 @@ test.describe('vibe switcher', () => {
     expect(html).not.toMatch(/<html[^>]*data-vibe=/) // inlined CSS mentions data-vibe in a production build
   })
 
-  test('the mobile drawer holds pages only; the vibe lives in the corner panel', async ({page}, testInfo) => {
-    test.skip(testInfo.project.name !== 'mobile', 'drawer exists only below md')
+  test('the phone header holds pages only; the vibe lives in the corner panel', async ({page}, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'the phone header row exists only below md')
 
     await page.goto('/blog')
-    await page.waitForLoadState('networkidle')
-    await page.click(HAMBURGER)
-    await expect(page.locator('#mobile-nav .vibe-switch')).toHaveCount(0)
+    await expect(page.locator('.header-row-mobile .site-nav-link')).toHaveCount(2)
+    await expect(page.locator('header .vibe-switch')).toHaveCount(0)
   })
 
   test('the home picker and the corner panel are separate radio groups that agree', async ({page}) => {
@@ -136,7 +134,7 @@ for (const [vibe, style] of [['cartoon', 'wavy'], ['galaxy', 'dotted'], ['termin
     test.skip(testInfo.project.name !== 'desktop', 'the header nav is desktop-only')
     await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
     await page.goto('/blog')
-    const current = page.locator('.site-nav > .site-nav-link.router-link-active')
+    const current = page.locator('.site-nav > .site-nav-link.router-link-active').filter({visible: true})
     await expect(current).toBeVisible()
     expect(await current.evaluate((el) => getComputedStyle(el).textDecorationStyle)).toBe(style)
   })

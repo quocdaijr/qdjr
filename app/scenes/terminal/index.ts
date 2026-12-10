@@ -13,10 +13,11 @@ import {createPackets} from './packets'
 // career stage → the projects cluster → the contact queue). The camera glides
 // from node to node; on Projects, picking a project zooms onto its pod.
 // Hex because THREE.Color cannot parse oklch(); mirrors tokens.css terminal.
-// floor: the flowing grid, quieter than the map so the architecture and its
-// packets carry the accent rather than a neon floor.
+// floor: the flowing grid, a near-grey green well under the map so the architecture and its
+// packets carry the accent. grid (the map): the accent's hue at a calmer chroma, oklch(80% .14 150),
+// not a stock neon.
 const PALETTE = {
-  dark: {bg: 0x0b1410, grid: 0x39ff8a, floor: 0x1d5236, solid: 0x1b3b2a, label: '#39ff8a'},
+  dark: {bg: 0x0b1410, grid: 0x75d78d, floor: 0x213324, solid: 0x1b3b2a, label: '#75d78d'},
   light: {bg: 0xeef5f0, grid: 0x13884a, floor: 0x9cc7ad, solid: 0xb9d6c4, label: '#0e6a39'}
 } as const
 

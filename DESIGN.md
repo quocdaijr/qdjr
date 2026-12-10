@@ -154,12 +154,12 @@ Every look and vibe ships both schemes.
 - Paper first: the default look is quiet, fast, printable, and effect-free.
 - Words carry the action: underlined links, no filled buttons on profile pages.
 - One accent per look, used on ≤3% of any viewport.
-- Hue never moves between light and dark; only lightness and chroma.
+- A look's hue band never moves between light and dark; within it, hue follows lightness.
 - The worlds are opt-in and whole: their scene, fonts, and palette arrive together.
 
 ## Colors
 
-Each look owns one neutral ramp and one accent, all OKLCH; light and dark share the hue.
+Each look owns one neutral ramp and one accent, all OKLCH; light and dark share the hue band.
 
 ### Primary
 - **Ledger Blue** (`cv-accent` / `cv-accent-dark`): the cv accent. Link underlines on hover,
@@ -185,8 +185,12 @@ Each look owns one neutral ramp and one accent, all OKLCH; light and dark share 
 **The Three Percent Rule.** The accent covers ≤3% of any viewport: the active rail dot,
 skill-level dots, link underlines, focus rings, the prompt glyph. Never a background.
 
-**The Fixed Hue Rule.** Light and dark of the same look share a hue; only lightness and chroma
-move. `tokens.css` is OKLCH only.
+**The Fixed Hue Rule.** Light and dark of the same look share one hue band, and within it hue
+follows lightness, not role: light tones sit at the band's light end (cartoon cream 85deg, galaxy
+lavender 260deg), dark tones at its dark end (cocoa 50deg, indigo 280deg). So cartoon's paper is
+cream in light and cocoa in dark, and its ink the reverse: one rule, applied both ways. An accent
+may lean up to 15deg toward yellow as it lightens for dark (cartoon 40→45, galaxy 65→80), the way
+warm pigments do. cv, classic and terminal hold a single hue. `tokens.css` is OKLCH only.
 
 **The Accent-On-Glass Rule.** Small accent-coloured text does not survive glass at AA: on panels
 the accent is a dot or a rule beside ink text, never the text itself.
@@ -297,7 +301,9 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - **Nav links:** 0.875rem / 500, muted, 44px tall; hover to ink; the current page is ink, 600,
   underlined 2px in the accent at 0.45em (wavy in cartoon, dotted in galaxy). Terminal prefixes each with an accent `--`.
   Classic keeps its v3 voice: gray-600, 600, blue on hover and for the current page, no underline.
-- **Mobile drawer:** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
+- **Phone header (cv, vibes):** one row, logo left, then the search icon (44px, to `/blog/search`)
+  and the two nav links inline. Two links need no drawer.
+- **Mobile drawer (classic only, its v3 row: hamburger left, logo right):** a solid reading-ground sheet from the left under the 4.75rem header row (max 20rem),
   the page dimmed 24% ink behind it; big 1.25rem / 600 links 48px tall, the current page underlined in the accent.
   The page behind stops scrolling (overflow on `<html>`), so the header and its close button stay on screen.
 
