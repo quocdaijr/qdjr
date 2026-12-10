@@ -6,6 +6,8 @@ test.describe('sticky header', () => {
   for (const [mode, path] of [['cv', '/'], ['cv', '/about'], ['cv', '/blog'], ['classic', '/'], ['classic', '/about']]) {
     test(`stays at the top after scrolling ${path} (${mode})`, async ({page}) => {
       await page.context().addCookies([modeCookie(mode)])
+      // A short window, so every page overflows it: classic's home fits a whole phone screen.
+      await page.setViewportSize({width: page.viewportSize()!.width, height: 480})
       await page.goto(path)
       const header = page.locator('body header').first()
       await expect(header).toBeVisible()
