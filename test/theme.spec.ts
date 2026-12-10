@@ -294,18 +294,31 @@ describe('mode', () => {
 })
 
 describe('light/dark choice', () => {
-  test('toggleScheme flips the current look, marks <html> and remembers it', () => {
+  test('setScheme picks a look, marks <html> and remembers it', () => {
     const store = useThemeStore()
     store.initializeTheme(VN_NOON, false)
-    store.toggleScheme()
+    store.setScheme('dark')
     expect(store.isDarkMode).toBe(true)
     expect(html().classList.contains('dark')).toBe(true)
     expect(html().dataset.scheme).toBe('dark')
     expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark')
     expect(document.cookie).toContain(`${SCHEME_STORAGE_KEY}=dark`)
-    store.toggleScheme()
+    store.setScheme('light')
     expect(store.isDarkMode).toBe(false)
     expect(html().dataset.scheme).toBe('light')
+  })
+
+  test('clearScheme forgets the choice and follows the OS again', () => {
+    vi.stubGlobal('matchMedia', () => ({matches: true}))
+    const store = useThemeStore()
+    store.initializeTheme(VN_NOON, true)
+    store.setScheme('light')
+    store.clearScheme()
+    expect(store.scheme).toBeNull()
+    expect(store.isDarkMode).toBe(true)
+    expect(html().dataset.scheme).toBeUndefined()
+    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBeNull()
+    expect(document.cookie).not.toContain(`${SCHEME_STORAGE_KEY}=light`)
   })
 
   test('a saved choice beats the OS scheme and later OS changes', () => {

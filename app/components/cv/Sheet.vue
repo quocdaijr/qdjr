@@ -148,7 +148,7 @@ const contactRows = computed(() => {
 
 .cv-name {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: var(--step-2xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -158,7 +158,7 @@ const contactRows = computed(() => {
 
 .cv-role {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   color: var(--color-muted);
 }
 
@@ -218,7 +218,7 @@ const contactRows = computed(() => {
 
 .cv-section h2 {
   margin: 0 0 var(--space-sm);
-  font-size: var(--text-lg);
+  font-size: var(--step-lg);
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-ink);
@@ -226,7 +226,7 @@ const contactRows = computed(() => {
 
 .cv-section h3 {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   font-weight: 700;
   line-height: 1.3;
 }

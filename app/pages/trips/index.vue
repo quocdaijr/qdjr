@@ -73,7 +73,7 @@ useSeoMeta({title: () => t('trips.metaTitle'), description: () => t('trips.descr
 
 .trip-title {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--step-lg);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;

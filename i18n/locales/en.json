@@ -1,6 +1,6 @@
 {
   "nav": {"home": "Home", "blog": "Blog", "about": "About", "toggleMenu": "Toggle navigation menu"},
-  "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"legend": "Light / dark", "toDark": "Switch to dark mode", "toLight": "Switch to light mode"},
+  "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"legend": "Light / dark", "auto": "Auto", "light": "Light", "dark": "Dark"},
   "search": {"label": "Search posts", "placeholder": "Search post ...", "submit": "Search"},
   "vibe": {"legend": "Vibe", "pick": "Pick a vibe"},
   "mode": {"classic": "Classic", "legend": "Look", "cv": "CV", "vibes": "Vibes", "pick": "Pick a look"},

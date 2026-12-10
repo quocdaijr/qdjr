@@ -119,7 +119,7 @@ useSeoMeta({title: () => `${title.value} | ${t('trips.planner.metaTitle')}`, rob
 
 .plan-title {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: var(--step-xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;

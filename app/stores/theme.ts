@@ -118,8 +118,15 @@ export const useThemeStore = defineStore('theme', {
       this.applyTheme()
     },
 
-    toggleScheme() {
-      this.setScheme(this.isDarkMode ? 'light' : 'dark')
+    // "Auto": forget the choice, so the clock (vibes) or the OS scheme rules again.
+    clearScheme() {
+      this.scheme = null
+      if (import.meta.client) {
+        localStorage.removeItem(SCHEME_STORAGE_KEY)
+        document.cookie = `${SCHEME_STORAGE_KEY}=; path=/; max-age=0; samesite=lax`
+        this.isDarkMode = this.darkFor(new Date(), window.matchMedia(SCHEME_QUERY).matches)
+      }
+      this.applyTheme()
     },
 
     setVibe(vibe: Vibe) {

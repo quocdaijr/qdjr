@@ -11,6 +11,8 @@
     <nav class="hero-links reveal" :style="{'--i': 3}" :aria-label="t('home.primary')">
       <NuxtLinkLocale to="/about" class="link">{{ t('home.about') }}</NuxtLinkLocale>
       <NuxtLinkLocale to="/blog" class="link">{{ t('home.blog') }}</NuxtLinkLocale>
+      <!-- A recruiter who lands in vibes still gets the printable CV in one tap: the cv look's /about. -->
+      <NuxtLinkLocale v-if="store.isVibes" to="/about" class="link hero-cv" @click="store.setMode('cv')">{{ t('home.cv') }}</NuxtLinkLocale>
     </nav>
     <div v-if="store.isVibes" class="hero-vibes reveal" :style="{'--i': 4}">
       <p class="hero-vibes-label">{{ t('vibe.pick') }}</p>
@@ -46,7 +48,7 @@ useSeoMeta({
 
 .hero-display {
   margin: 0;
-  font-size: var(--text-display);
+  font-size: var(--step-display);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -59,7 +61,7 @@ useSeoMeta({
   content: "$ whoami" / ""; /* decorative: keep it out of the h1 accessible name */
   display: block;
   margin-bottom: var(--space-2xs);
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--color-accent);
@@ -67,7 +69,7 @@ useSeoMeta({
 
 .hero-role {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   color: var(--color-muted);
 }
 
@@ -94,7 +96,7 @@ useSeoMeta({
   flex-wrap: wrap;
   gap: var(--space-md);
   margin-top: var(--space-sm);
-  font-size: var(--text-md);
+  font-size: var(--step-md);
 }
 
 .hero-vibes {

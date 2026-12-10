@@ -3,9 +3,9 @@
     <HeaderContent v-if="post" :title="post.title" :background="post.cover || ''" :lang="articleLang"/>
 
     <div v-if="post"
-         class="flex pb-8 px-1 sm:px-2 my-12 border-b md:col-span-3 border-gray-200 dark:border-gray-600 w-full max-w-(--breakpoint-lg) mx-auto">
+         class="cv-column flex pb-8 px-1 sm:px-2 my-12 border-b md:col-span-3 border-gray-200 dark:border-gray-600 w-full max-w-(--breakpoint-lg) mx-auto">
       <div class="w-full grow text-base">
-        <div class="w-full sm:px-3 text-gray-800 dark:text-gray-200 leading-normal">
+        <div class="post-inset w-full sm:px-3 text-gray-800 dark:text-gray-200 leading-normal">
           <PostTranslationNotice :post="post"/>
 
           <!-- Meta reads as quiet text: muted, normal weight; the category is a text link. -->
@@ -15,7 +15,7 @@
           </p>
 
           <div v-if="post.description" class="my-4" :lang="articleLang">
-            <p class="pb-6 font-semibold break-normal text-gray-700 text-lg md:text-xl dark:text-gray-200">
+            <p class="post-lede pb-6 font-semibold break-normal text-gray-700 text-lg md:text-xl dark:text-gray-200">
               {{ post.description }}
             </p>
           </div>
@@ -27,13 +27,13 @@
           <hr class="w-60 mx-auto text-gray-200 dark:text-gray-600">
         </div>
 
-        <p v-if="post.tags && post.tags.length" class="post-tags mt-6 sm:px-3 text-sm text-(--color-muted)">
+        <p v-if="post.tags && post.tags.length" class="post-tags post-inset mt-6 sm:px-3 text-sm text-(--color-muted)">
           <NuxtLinkLocale v-for="tag in post.tags" :key="tag" :to="`/blog/tag/${tag}`" class="link">#{{ tag }}</NuxtLinkLocale>
         </p>
 
         <!-- The way on: back to the list, and the neighbouring posts when the list is at hand. -->
         <!-- role, not <nav>: main.css bolds every router-link-active inside a nav, and "← Blog" is one here. -->
-        <div class="post-nav mt-10 sm:px-3 text-sm" role="navigation" :aria-label="t('blog.title')">
+        <div class="post-nav post-inset mt-10 sm:px-3 text-sm" role="navigation" :aria-label="t('blog.title')">
           <NuxtLinkLocale to="/blog" class="link">{{ t('blog.backTo') }}</NuxtLinkLocale>
           <NuxtLinkLocale v-if="newer" :to="newer.path" class="link post-nav-newer" rel="prev">{{ t('blog.prev') }}</NuxtLinkLocale>
           <NuxtLinkLocale v-if="older" :to="older.path" class="link post-nav-older" rel="next">{{ t('blog.next') }}</NuxtLinkLocale>
@@ -96,6 +96,38 @@ function toIso(value: unknown): string {
 </script>
 
 <style scoped>
+/* cv: the column's own padding is the gutter; the inner sm:px-3 insets would push the text off the head's edge. */
+[data-mode="cv"] .post-inset {
+  padding-inline: 0;
+}
+
+/* The date sits beside the category, not at the far end of the column. */
+[data-mode="cv"] .post-meta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* cv and vibes: the lede is the article's first paragraph, a step up, not a second title.
+   Classic keeps its v3 lede. */
+html:not([data-mode="classic"]) .post-lede {
+  max-width: 40em; /* the article's measure, so the lede doesn't run wider than the body under it */
+  font-size: var(--step-md);
+  font-weight: 400;
+}
+
+/* Tailwind Typography wraps inline code in literal backticks; cv and vibes mark it with a tint instead. */
+html:not([data-mode="classic"]) .prose :where(code):not(:where(pre *))::before,
+html:not([data-mode="classic"]) .prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+html:not([data-mode="classic"]) .prose :where(code):not(:where(pre *)) {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25em;
+  background: var(--color-paper-2);
+  font-weight: 500;
+}
+
 .post-meta > * + *,
 .post-tags > * + * {
   margin-inline-start: var(--space-sm);

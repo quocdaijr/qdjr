@@ -7,6 +7,7 @@
       <p class="error-message">{{ message }}</p>
       <p class="error-links">
         <NuxtLinkLocale to="/" class="link error-link">{{ t('error.home') }} →</NuxtLinkLocale>
+        <NuxtLinkLocale to="/about" class="link error-link">{{ t('home.cv') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/blog" class="link error-link">{{ t('home.blog') }}</NuxtLinkLocale>
       </p>
     </section>
@@ -47,7 +48,7 @@ const message = computed(() => {
 
 .error-code {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: var(--step-2xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.2em;

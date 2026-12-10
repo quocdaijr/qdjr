@@ -104,6 +104,8 @@ export const PROFILE_EN: ProfileContent = {
     {label: 'Name', value: 'Quoc Dai Nguyen'},
     {label: 'Phone', value: '+84969-113-505', href: 'tel:+84969113505'},
     {label: 'Email', value: 'quocdaijr@gmail.com', href: 'mailto:quocdaijr@gmail.com'},
+    {label: 'LinkedIn', value: 'linkedin.com/in/quocdaijr', href: 'https://www.linkedin.com/in/quocdaijr'},
+    {label: 'GitHub', value: 'github.com/quocdaijr', href: 'https://github.com/quocdaijr'},
     {label: 'Experience', value: '6+ years in backend development'},
     {label: 'Role', value: 'Senior Backend Software Engineer'},
     {label: 'Date of Birth', value: '27/10/1996'},

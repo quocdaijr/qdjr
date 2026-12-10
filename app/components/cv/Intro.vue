@@ -58,7 +58,7 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
 
 .cv-intro-name {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: var(--step-2xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -68,7 +68,7 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
 
 .cv-intro-role {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   color: var(--color-muted);
 }
 
@@ -101,7 +101,7 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
 }
 
 .cv-intro-action:focus-visible {

@@ -49,10 +49,11 @@ export const PALETTE: Readonly<Record<'light' | 'dark', Colors>> = {
     flowers: [0xef704c, 0xf2c14e, 0xffffff, 0xc8453a, 0x9b7fd6]
   },
   dark: {
-    sky: 0x3c4777, skyTop: 0x141c46, horizon: 0x3c4777, sunlight: 0x9fb2ff, petal: 0xf7c6cf, firefly: 0xf6f08a,
+    // A warm night under the cocoa chrome (hue ~35deg); only the zenith cools toward plum.
+    sky: 0x52352d, skyTop: 0x250e12, horizon: 0x52352d, sunlight: 0x9fb2ff, petal: 0xf7c6cf, firefly: 0xf6f08a,
     ground: 0x4a3426, cliff: 0x3a2a20, grass: 0x557f45, leaf: 0x3d6b45, leafDark: 0x2a4d36,
     trunk: 0x5a3b2a, wall: 0xe9d9b8, roof: 0xb9583a, accent: 0xca4e36, rail: 0x6c7178, sleeper: 0x5e3f2a,
-    ballast: 0x8f8470, platform: 0xa8977a, water: 0x2f4f7a, cloud: 0x8f96bf, stone: 0x8c857a, window: 0xffb15c,
+    ballast: 0x8f8470, platform: 0xa8977a, water: 0x2f4f7a, cloud: 0x978179, stone: 0x8c857a, window: 0xffb15c,
     glow: 0xffc36b, train: 0xb9472f, trainDark: 0x2b1c14, metal: 0x3a3e45, paddy: 0x7e8f45,
     flowers: [0xc9604a, 0xc9a24a, 0xd9cfc4, 0xa83a30, 0x7d68ad]
   }

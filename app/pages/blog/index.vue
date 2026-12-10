@@ -19,7 +19,7 @@
     </section>
 
     <!-- cv: a plain list (date, title, one line), like the rest of the sheet. -->
-    <ol v-else-if="store.isCv" class="post-list">
+    <ol v-else-if="store.isCv" class="post-list cv-column">
       <li v-for="post in posts" :key="post.path" class="post-row">
         <span class="post-date">{{ formatPostDate(post.publishedAt, locale) }}</span>
         <div class="post-body">
@@ -94,9 +94,7 @@ const {data: posts, status} = await useAsyncData(`blog-list-${locale.value}`, ()
 <style scoped>
 /* cv list: the sheet's label | value rhythm, no stripe, pill or "Read more". */
 .post-list {
-  max-width: var(--breakpoint-lg, 64rem);
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-sm);
+  padding-block: var(--space-xl);
   list-style: none;
 }
 
@@ -116,7 +114,7 @@ const {data: posts, status} = await useAsyncData(`blog-list-${locale.value}`, ()
 
 .post-title {
   white-space: normal;
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   font-weight: 600;
 }
 

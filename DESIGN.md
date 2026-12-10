@@ -147,7 +147,8 @@ mirrored to a `mode` cookie so the server renders the right one):
 
 Light/dark follows the OS in cv and classic and the clock in UTC+7 in vibes
 (`app/utils/vnTime.ts`, night 18:00–06:00), until the visitor picks one with the corner switch:
-that choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every look.
+that choice (`scheme` in localStorage + cookie, `html[data-scheme]`) beats both, in every look,
+until they pick **Auto**, which forgets it.
 Every look and vibe ships both schemes.
 
 **Key Characteristics:**
@@ -211,7 +212,7 @@ their world.
   Geist Mono for rail labels and the clock.
 
 ### Hierarchy
-The scale is a 1.25 ratio (`--text-sm` … `--text-2xl` in `tokens.css`).
+The scale is a 1.25 ratio (`--text-sm`, `--text-base`, then `--step-md` … `--step-2xl` and `--step-display` in `tokens.css`; the `--step-*` names keep Tailwind's own `text-lg/xl/2xl` at their stock sizes).
 - **Display** (700, `clamp(2.75rem, 5vw + 1rem, 5.25rem)`, tracking −0.03em): the name as the statement on `/` in vibes.
 - **Headline** (700, 2.4414rem, 1.1, −0.02em): the name on the CV sheet.
 - **Title** (700, 1.5625rem, 1.2): CV section headings; 1.25rem / 1.3 for entries within them.
@@ -309,10 +310,11 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 
 ### Corner settings
 - One toggle in the bottom-left corner (`CornerControls.vue`: a sliders icon, × when open, `aria-expanded`)
-  opens a panel above it at every width, so closed it covers no text. It closes on an outside tap and on
+  opens a panel above it at every width. Closed, it covers no text on desktop; on phones the footer
+  keeps its links clear of the toggle's column, and mid-scroll body text may pass under it. It closes on an outside tap and on
   Escape, which returns focus to the toggle.
 - The panel holds labelled choices, never blind cycling icons: **Look** (Classic · CV · Vibes, segmented
-  radios), **Vibe** (Cartoon · Galaxy · Terminal, vibes only), **Light / dark** and **Language** (VI | EN).
+  radios), **Vibe** (Cartoon · Galaxy · Terminal, vibes only), **Light / dark** (Auto · Light · Dark; Auto clears the choice) and **Language** (VI | EN).
   Group names are small muted 600 text; each control also names its group for assistive tech.
 - The panel is solid paper with a 1px rule edge, the card radius and a soft shadow. The 44px toggle is muted, with a 1px rule edge and no tooltip (its `aria-label` names it): solid paper on cv and classic, 85% paper frosted at 8px blur in vibes.
 - **Hover:** ink, accent edge. **Current choice:** ink fill, paper text. Hidden in print.
@@ -378,7 +380,7 @@ Quiet and typographic: words carry the action, controls are small and recede unt
   right of the panel) and **Driver's seat** (eye height, wider lens, closer haze).
 - The itinerary follows the vehicle (`aria-current="step"`) with an accent dot on the current place.
 - Trip pages credit Valhalla and "© OpenStreetMap contributors" (ODbL). Map data never comes from Google.
-- Scene palettes live in `PALETTE` constants under `app/scenes/{terminal,cartoon,galaxy}/` and mirror the tokens' hues.
+- Scene palettes live in `PALETTE` constants under `app/scenes/{terminal,cartoon,galaxy}/` and mirror the tokens' hues (cartoon's night sky is warm plum-cocoa under the cocoa chrome, not navy).
 
 ## Do's and Don'ts
 
