@@ -15,7 +15,7 @@
   </section>
 
   <section v-else class="plan">
-    <div class="plan-panel">
+    <div class="plan-panel glass-panel">
       <NuxtLinkLocale :to="editLink" class="link plan-back">{{ t('trips.planner.edit') }}</NuxtLinkLocale>
       <h1 class="plan-title font-display">{{ title }}</h1>
       <template v-if="failure">
@@ -110,24 +110,8 @@ useSeoMeta({title: () => `${title.value} | ${t('trips.planner.metaTitle')}`, rob
   justify-items: start;
   max-width: 26rem;
   padding: var(--space-lg) var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: color-mix(in oklch, var(--color-paper) 50%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3);
-  color: var(--color-ink);
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-  .plan-panel {
-    background: var(--color-paper);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .plan-panel {
-    background: var(--color-paper);
-  }
-}
 
 .plan-back {
   font-size: var(--text-sm);

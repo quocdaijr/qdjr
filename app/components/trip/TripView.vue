@@ -1,6 +1,6 @@
 <template>
   <section class="trip">
-    <div class="trip-panel">
+    <div class="trip-panel glass-panel">
       <NuxtLinkLocale :to="back.to" class="link trip-back">{{ back.label }}</NuxtLinkLocale>
       <h1 class="trip-title font-display">{{ trip.title[lang] }}</h1>
       <p v-if="trip.summary[lang]" class="trip-summary">{{ trip.summary[lang] }}</p>
@@ -129,24 +129,8 @@ onBeforeUnmount(() => {
   justify-items: start;
   max-width: 26rem;
   padding: var(--space-lg) var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: color-mix(in oklch, var(--color-paper) 50%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3);
-  color: var(--color-ink);
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-  .trip-panel {
-    background: var(--color-paper);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .trip-panel {
-    background: var(--color-paper);
-  }
-}
 
 .trip-back {
   font-size: var(--text-sm);
