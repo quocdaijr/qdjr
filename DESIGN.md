@@ -200,7 +200,8 @@ the accent is a dot or a rule beside ink text, never the text itself.
 
 **Display Font:** system UI stack in cv and classic; per vibe otherwise
 **Body Font:** system UI stack in cv and classic; per vibe otherwise
-**Label/Mono Font:** `ui-monospace` stack (cv); per vibe otherwise
+**Label/Mono Font:** `ui-monospace` stack (cv); per vibe otherwise. Cartoon sets its small labels (rail, vibe
+picker, periods, project group, pager) in the body face at 600 with tabular numerals; mono stays for code.
 
 **Character:** On paper the type is the reader's own system font, set tightly at display sizes
 and comfortably at 1rem / 1.6 for reading. The vibes each bring a full pairing that belongs to
@@ -321,7 +322,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - The vibe has no other control in the chrome. The home hero keeps its "Pick a vibe" picker as an invitation.
 
 ### Segmented radios
-- Used for the trip vehicle (motorbike · car · coach) and view (Overview · Driver's seat) pickers.
+- Used for the trip vehicle (Motorbike · Car · Coach) and view (Overview · Driver's seat) pickers. The vehicle
+  strings are lowercase for use mid-sentence; the segmented label capitalises its first letter.
 - 44px options, 0.875rem; hover paper-2; checked is an ink fill with paper text, 600; focus ring on the option.
 
 ### Print button (CV)
@@ -361,6 +363,8 @@ Quiet and typographic: words carry the action, controls are small and recede unt
   the contact queue. Request packets flow along the wires. Labels are technical names in both languages.
 - **Projects stop:** a grouped picker (employer → project); switching cross-fades the detail
   (opacity + 6px, `--dur-short`); the rail shows a sub-dot per project.
+  The selected item is marked by fill and edge, never a side stripe; wide wordmark logos show as a
+  monogram tile in the list. The detail has no kicker: the group is already the list's label.
 - **Interaction:** drag to look around (a press moving under 5px is still a click); wheel zoom on
   `/`, ⌘/ctrl + wheel or pinch on the journey, − / + buttons bottom-left (hidden below 40rem); a
   reset appears once the view moves. Scene objects are pointer-only shortcuts (the rail and the

@@ -15,7 +15,9 @@
               @click="select(i)"
               @keydown="onKey"
             >
-              <img :src="projects[i].image" alt="" width="28" height="28" loading="lazy" class="picker-thumb">
+              <!-- A wide wordmark is unreadable at 28px: it becomes a monogram tile. -->
+              <span v-if="wide[i]" class="picker-thumb picker-mono" aria-hidden="true">{{ monogram(projects[i].alt) }}</span>
+              <img v-else :src="projects[i].image" alt="" width="28" height="28" loading="lazy" class="picker-thumb" @load="measure(i, $event)">
               <span class="picker-name">{{ projects[i].alt }}</span>
             </button>
           </li>
@@ -26,22 +28,19 @@
     <div :id="detailId" class="picker-detail" aria-live="polite">
       <Transition name="pick" mode="out-in">
         <article :key="selected" class="picker-card">
-          <p class="project-kicker font-mono">
-            {{ project.group }}
-            <span v-if="!project.url" class="project-internal">· {{ t('about.internal') }}</span>
-          </p>
           <img :src="project.image" :alt="project.alt" width="72" height="72" class="project-logo">
           <h3 class="picker-title font-display">{{ project.name }}</h3>
           <p class="project-description">{{ project.description }}</p>
           <p class="project-role">{{ project.role }}</p>
           <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer" class="link">{{ t('about.visitLive') }}</a>
+          <p v-else class="project-internal">{{ t('about.internal') }}</p>
         </article>
       </Transition>
       <div class="picker-step">
         <button type="button" class="picker-arrow" :aria-label="t('about.prevProject')" @click="select(wrap(selected - 1))">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <span class="font-mono">{{ t('about.projectCount', {n: String(selected + 1).padStart(2, '0'), total: projects.length}) }}</span>
+        <span class="picker-count font-mono">{{ t('about.projectCount', {n: String(selected + 1).padStart(2, '0'), total: projects.length}) }}</span>
         <button type="button" class="picker-arrow" :aria-label="t('about.nextProject')" @click="select(wrap(selected + 1))">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -63,6 +62,15 @@ const selected = ref(0)
 const buttons: HTMLButtonElement[] = []
 
 const project = computed(() => props.projects[selected.value])
+
+const WIDE_RATIO = 1.3
+const wide = ref<Record<number, boolean>>({})
+function measure(i: number, event: Event) {
+  const img = event.target as HTMLImageElement
+  if (img.naturalWidth > img.naturalHeight * WIDE_RATIO) wide.value = {...wide.value, [i]: true}
+}
+// "Tuoi Tre News" → "TTN", "SSO Tuoitre" → "ST": at most three initials.
+const monogram = (name: string) => name.split(/\s+/).map((word) => word[0]).join('').slice(0, 3).toUpperCase()
 
 // Contiguous runs of the same employer, in data order.
 const groups = computed(() =>
@@ -185,7 +193,6 @@ onBeforeUnmount(() => (focus.value = null))
   color: var(--color-ink);
   border-color: var(--color-rule);
   background: var(--color-paper-2);
-  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 .picker-thumb {
@@ -216,15 +223,20 @@ onBeforeUnmount(() => (focus.value = null))
   overflow-wrap: anywhere;
 }
 
-.project-kicker {
-  margin: 0 0 var(--space-sm);
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
+.project-internal {
+  margin: 0;
   color: var(--color-muted);
+  font-size: var(--text-sm);
 }
 
-.project-internal {
-  color: var(--color-accent);
+.picker-mono {
+  display: grid;
+  place-items: center;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .project-logo {

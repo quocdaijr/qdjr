@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
 }
 
 .it-stop {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .it-place {
@@ -254,6 +254,11 @@ onBeforeUnmount(() => {
 .trip-resume:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.is-current {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 .is-current::before {
