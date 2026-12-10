@@ -87,6 +87,20 @@ function visibleRing(ring: THREE.Vector3[], centre: THREE.Vector3, road: THREE.C
 
 const AUTOPLAY: TripControl = {view: 'overview', target: null}
 
+// The sticky header's band (logo, search, nav): a sign drawn there would print through the nav.
+const HEADER_BAND_PX = 112
+const projected = new THREE.Vector3()
+
+function hideUnderHeader(labels: readonly THREE.Sprite[], camera: THREE.Camera) {
+  if (typeof window === 'undefined') return
+  camera.updateMatrixWorld()
+  // getWorldPosition reads the board's matrix as of the last render: the board doesn't move.
+  for (const label of labels) {
+    label.getWorldPosition(projected).project(camera)
+    label.visible = ((1 - projected.y) / 2) * window.innerHeight > HEADER_BAND_PX
+  }
+}
+
 export function createTripScene({trip, vehicle, locale, control = () => AUTOPLAY, onProgress}: TripSceneOptions): SceneFactory {
   const variant = trip.variants[vehicle]
   if (!variant) throw new Error(`trip ${trip.slug} has no road for ${vehicle}`)
@@ -251,6 +265,7 @@ export function createTripScene({trip, vehicle, locale, control = () => AUTOPLAY
         sky.position.copy(eye)
         camera.lookAt(look)
         camera.userData.look = look
+        hideUnderHeader(scenery.labels, camera)
       }
     }
   }

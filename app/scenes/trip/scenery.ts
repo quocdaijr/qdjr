@@ -26,6 +26,8 @@ export interface Scenery {
   bores: THREE.Object3D[]
   /** Clickable towns and pins: the vehicle drives to the stop or place they stand for. */
   targets: {object: THREE.Object3D; kind: 'stop' | 'place'; index: number}[]
+  /** Place-name signs, hidden while they pass under the page header. */
+  labels: THREE.Sprite[]
   update(elapsed: number): void
 }
 
@@ -115,6 +117,7 @@ export function buildScenery(
   const occupied: THREE.Vector2[] = [] // town and city footprints, kept clear of trees
   // Labels close together stack upwards instead of overprinting each other.
   const signs: THREE.Vector3[] = []
+  const labels: THREE.Sprite[] = []
   const sign = (text: string, height: number, at: THREE.Vector3) => {
     const sprite = monoLabel(text, kit.isDark ? '#f3ead3' : '#3f2a1f', height, {maxPx: LABEL.maxPx})
     if (!sprite) return
@@ -124,6 +127,7 @@ export function buildScenery(
     sprite.position.copy(at).setY(y)
     sprite.renderOrder = 10 // after the transparent sea and lakes, which would otherwise veil it
     signs.push(sprite.position)
+    labels.push(sprite)
     group.add(sprite)
   }
 
@@ -203,6 +207,7 @@ export function buildScenery(
   return {
     group,
     targets,
+    labels,
     bores: road.bores,
     update(elapsed) {
       pins.forEach((head, i) => (head.position.y = PIN.height + 0.3 + Math.sin(elapsed * 2 + i) * PIN.bob))

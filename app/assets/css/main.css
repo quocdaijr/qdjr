@@ -747,6 +747,11 @@ html:not(.dark)[data-vibe="cartoon"] .glass-panel {
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
 
+/* Vehicle names are lowercase in sentences ("planning a route by car"); as choices they start upper case. */
+.seg-option > span::first-letter {
+  text-transform: uppercase;
+}
+
 .seg-input {
   position: absolute;
   inset: 0;
@@ -954,4 +959,12 @@ html {
 .scene-dragging * {
   cursor: grabbing !important;
   user-select: none;
+}
+
+/* Cartoon is a storybook, not an editor: its small labels (rail, vibe picker, periods, project
+   group and pager) speak in the body face, numbers tabular. Code stays mono. */
+html[data-vibe="cartoon"] :is(.rail-label, .vibe-switch-option, .journey-period, .picker-group, .picker-count, .scene-tip) {
+  font-family: var(--vibe-font-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }

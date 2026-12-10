@@ -231,6 +231,10 @@ const contactRows = computed(() => {
   line-height: 1.3;
 }
 
+.cv-projects + h3 {
+  margin-top: var(--space-md);
+}
+
 .cv-section p {
   margin: 0 0 var(--space-2xs);
 }

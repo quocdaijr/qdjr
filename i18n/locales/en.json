@@ -1,7 +1,7 @@
 {
   "nav": {"home": "Home", "blog": "Blog", "about": "About", "toggleMenu": "Toggle navigation menu"},
   "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"legend": "Light / dark", "auto": "Auto", "light": "Light", "dark": "Dark"},
-  "search": {"label": "Search posts", "placeholder": "Search post ...", "submit": "Search"},
+  "search": {"label": "Search posts", "placeholder": "Search posts…", "submit": "Search"},
   "vibe": {"legend": "Vibe", "pick": "Pick a vibe"},
   "mode": {"classic": "Classic", "legend": "Look", "cv": "CV", "vibes": "Vibes", "pick": "Pick a look"},
   "home": {"hi": "Hi, I'm {name} 👋", "moreInfo": "More info", "goToBlog": "Go to my blog", "primary": "Primary", "about": "About me →", "cv": "View my CV →", "blog": "Read the blog →"},
@@ -12,7 +12,7 @@
     "major": "Major", "degree": "Degree", "position": "Position", "technologies": "Technologies",
     "thirdParties": "3rd parties", "keyAchievements": "Key Achievements",
     "projects": "Projects", "prevProject": "Previous project", "nextProject": "Next project", "projectList": "Project list",
-    "projectCount": "Project {n} / {total}", "internal": "internal", "visitLive": "Visit live →",
+    "projectCount": "Project {n} / {total}", "internal": "Internal, not public", "visitLive": "Visit live →",
     "meta": {
       "title": "Quoc Dai Nguyen - Senior Backend Software Engineer",
       "description": "Quoc Dai Nguyen - Senior Backend Software Engineer with 6+ years of experience building and operating high-performance backend systems for media and e-commerce platforms",

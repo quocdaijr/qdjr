@@ -27,7 +27,7 @@ test.describe('languages', () => {
 
     await page.goto('/en/blog')
     await expect(page.locator('header nav').filter({visible: true}).first()).toContainText('About')
-    await expect(page.locator('#site-search').first()).toHaveAttribute('placeholder', 'Search post ...')
+    await expect(page.locator('#site-search').first()).toHaveAttribute('placeholder', 'Search posts…')
   })
 
   test('nav labels stay on one line and clear of the search box at every desktop width', async ({page}, testInfo) => {
