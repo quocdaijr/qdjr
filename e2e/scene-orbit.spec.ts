@@ -1,4 +1,5 @@
 import {expect, test, type Page} from '@playwright/test'
+import {HAS_SCENE_HOOK, NO_SCENE_HOOK} from './helpers/site'
 import {useVibes} from './helpers/mode'
 
 useVibes(test)
@@ -9,6 +10,7 @@ const camera = (page: Page) =>
 const distance = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 test.describe('scene orbit and zoom', () => {
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   test.beforeEach(({page: _page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'mouse + desktop layout')
   })

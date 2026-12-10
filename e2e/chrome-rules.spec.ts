@@ -1,10 +1,11 @@
 import {expect, test, type Page} from '@playwright/test'
 import {modeCookie} from './helpers/mode'
+import {siteCookie} from './helpers/site'
 
 // DESIGN.md rules for the shared chrome, checked in each look.
 
 const setMode = (page: Page, mode: string, vibe?: string) =>
-  page.context().addCookies([modeCookie(mode), ...(vibe ? [{name: 'vibe', value: vibe, domain: 'localhost', path: '/'}] : [])])
+  page.context().addCookies([modeCookie(mode), ...(vibe ? [siteCookie('vibe', vibe)] : [])])
 
 const bandBlur = (page: Page) =>
   page.locator('.site-header').first().evaluate((el) => getComputedStyle(el, '::before').backdropFilter)
@@ -48,7 +49,7 @@ test('the page title wears the vibe display face', async ({page}) => {
 test('classic keeps its v3 nav voice: the current page in blue, no underline', async ({page}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'the inline nav is desktop-only')
   await setMode(page, 'classic')
-  await page.context().addCookies([{name: 'scheme', value: 'light', domain: 'localhost', path: '/'}])
+  await page.context().addCookies([siteCookie('scheme', 'light')])
   await page.goto('/blog')
   const current = page.locator('.site-nav > .site-nav-link.router-link-active').filter({visible: true})
   const style = await current.evaluate((el) => ({color: getComputedStyle(el).color, line: getComputedStyle(el).textDecorationLine}))

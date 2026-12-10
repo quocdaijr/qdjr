@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test'
 import {enableVibes} from './helpers/mode'
+import {HAS_SCENE_HOOK, NO_SCENE_HOOK} from './helpers/site'
 
 // The /trips showcase: a list of trips, and a trip page whose itinerary
 // follows the vehicle the scene drives on its own.
@@ -29,6 +30,7 @@ test('a trip page shows its itinerary, the credits and the moving place', async 
 })
 
 test('picking another vehicle changes the road and the scene', async ({page}, testInfo) => {
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   test.skip(testInfo.project.name !== 'desktop', 'scene hook checks on one project are enough')
   await page.goto('/en/trips/sg-phanthiet')
   await expect(page.getByText('Motorbikes may not use expressways')).toBeVisible()
@@ -46,6 +48,7 @@ test('an unknown trip is a 404', async ({page}) => {
 })
 
 test('switching language on a trip page keeps the trip scene', async ({page}, testInfo) => {
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   test.skip(testInfo.project.name !== 'desktop', 'the switch sits in the desktop header')
   await page.goto('/trips/sg-dalat')
   await expect.poll(() => hasVehicle(page, 'coach')).toBe(true)
@@ -68,6 +71,7 @@ test('picking a place drives the vehicle there and parks it until told to drive 
 })
 
 test("switching to the driver's seat keeps the scene and is a radio", async ({page}, testInfo) => {
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   test.skip(testInfo.project.name !== 'desktop', 'scene hook checks on one project are enough')
   await page.goto('/en/trips/sg-dalat')
   await page.getByRole('radio', {name: "Driver's seat"}).check()
@@ -77,6 +81,7 @@ test("switching to the driver's seat keeps the scene and is a radio", async ({pa
 })
 
 test('leaving a trip page for the home page brings back the vibe scene', async ({page}, testInfo) => {
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   await enableVibes(page)
   test.skip(testInfo.project.name !== 'desktop', 'scene hook checks on one project are enough')
   await page.goto('/trips/sg-dalat')

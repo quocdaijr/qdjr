@@ -1,5 +1,6 @@
 import {expect, test, type Page} from '@playwright/test'
 import {useVibes} from './helpers/mode'
+import {HAS_SCENE_HOOK, NO_SCENE_HOOK} from './helpers/site'
 
 useVibes(test)
 
@@ -38,6 +39,7 @@ async function clickablePoint(page: Page, candidates: Array<{name: string; type:
 for (const [vibe, names] of Object.entries(NAMES)) {
   test(`clicking the ${vibe} scene goes to a section and picks a project`, async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'pointer + desktop layout')
+    test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
     test.setTimeout(60_000)
     await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
     await page.goto('/about')
@@ -78,6 +80,7 @@ test('clicking a panel never triggers the scene behind it', async ({page}, testI
 
 test('hovering a scene object shows its name', async ({page}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'pointer only')
+  test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
   await page.addInitScript(() => localStorage.setItem('vibe', 'galaxy'))
   await page.goto('/en/about')
   await page.locator('#stop-2').scrollIntoViewIfNeeded()
