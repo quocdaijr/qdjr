@@ -104,4 +104,15 @@ const links = computed(() => {
   width: 2rem;
   height: 2rem;
 }
+
+/* Phones: one row between the corner toggle's columns (Footer, main.css); 40px targets, above the 24px minimum. */
+@media (width < 40rem) {
+  .social-sm {
+    gap: 0;
+  }
+
+  .social-sm a {
+    min-width: 2.5rem;
+  }
+}
 </style>

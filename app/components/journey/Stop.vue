@@ -81,7 +81,7 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 
 .stop-title {
   margin: 0 0 var(--space-md);
-  font-size: var(--text-xl);
+  font-size: var(--step-xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -121,7 +121,7 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 }
 
 h1.stop-title {
-  font-size: var(--text-2xl);
+  font-size: var(--step-2xl);
 }
 
 @media (width >= 48rem) {

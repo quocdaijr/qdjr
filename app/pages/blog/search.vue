@@ -5,6 +5,9 @@
       :description="q ? t('blog.searchResults', {count: results.length}, results.length) : t('blog.searchHint')"
     />
 
+    <!-- Phones (cv, vibes) fold the header search into an icon that leads here, so the field lives on the page. -->
+    <PostSearch v-if="!store.isClassic" input-id="page-search" :autofocus="!q" class="search-page-field md:hidden"/>
+
     <section v-if="!q"
              class="flex flex-col items-center my-10 text-center text-2xl text-gray-500 dark:text-gray-300">
       <span class="text-gray-500 pt-2">{{ t('blog.searchEnter') }}</span>
@@ -19,7 +22,7 @@
       <NuxtLinkLocale to="/blog" class="mt-4 text-base text-blue-600 hover:underline dark:text-blue-400">{{ t('blog.back') }}</NuxtLinkLocale>
     </section>
 
-    <section v-else class="py-10 max-w-(--breakpoint-lg) mx-auto">
+    <section v-else class="search-results cv-column py-10 max-w-(--breakpoint-lg) mx-auto">
       <NuxtLinkLocale v-for="post in results" :key="post.path" :to="post.path"
                 class="block py-4 px-2 border-b border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800">
         <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100" :lang="post.originalOnly ? 'vi' : undefined">{{ post.title }}</h2>
@@ -35,6 +38,7 @@
 const route = useRoute()
 const {t, locale} = useI18n()
 
+const store = useThemeStore()
 const q = computed(() => String(route.query.q ?? '').trim())
 
 useHead(() => ({
@@ -53,3 +57,14 @@ const results = computed(() => {
   return (posts.value || []).filter((post) => matchesQuery(post, q.value))
 })
 </script>
+
+<style scoped>
+.search-page-field {
+  padding: 0 var(--space-md);
+}
+
+/* cv: results start on the column's edge, under the page head. */
+[data-mode="cv"] .search-results > a {
+  padding-inline: 0;
+}
+</style>

@@ -1,8 +1,8 @@
 <template>
   <div class="flex justify-center">
     <form :action="localePath('/blog/search')" role="search" class="post-search" @submit.prevent="submit">
-      <label for="site-search" class="sr-only">{{ t('search.label') }}</label>
-      <input id="site-search" v-model="q" name="q" type="search" class="post-search-input"
+      <label :for="inputId" class="sr-only">{{ t('search.label') }}</label>
+      <input :id="inputId" ref="input" v-model="q" name="q" type="search" class="post-search-input"
              :placeholder="t('search.placeholder')">
       <button type="submit" class="post-search-submit" :aria-label="t('search.submit')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
@@ -15,6 +15,14 @@
 
 <script setup lang="ts">
 defineOptions({name: 'PostSearch'})
+
+// inputId: the header's field is #site-search; a second field on the search page needs its own id.
+// autofocus: the search page focuses its field when there is no query yet.
+const props = withDefaults(defineProps<{inputId?: string; autofocus?: boolean}>(), {inputId: 'site-search', autofocus: false})
+const input = ref<HTMLInputElement | null>(null)
+onMounted(() => {
+  if (props.autofocus) input.value?.focus()
+})
 
 // This form used to submit to /search — a route that has never existed, so the
 // header search box 404'd on every use. It now searches the blog (posts from the qdjr-admin API).

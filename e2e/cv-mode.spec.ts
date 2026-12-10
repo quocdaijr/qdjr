@@ -17,7 +17,7 @@ test.describe('cv mode', () => {
     await page.goto('/blog')
     await page.waitForLoadState('networkidle')
     await openCorner(page)
-    await page.locator('.corner-controls .scheme-switch').click()
+    await page.locator('.corner-controls .scheme-switch label', {hasText: 'Dark'}).click()
     await expect(page.locator('html')).toHaveClass(/dark/)
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
     await page.reload()
@@ -27,10 +27,14 @@ test.describe('cv mode', () => {
     // A light choice on a dark OS stays light: the OS media query no longer applies.
     await page.emulateMedia({colorScheme: 'dark'})
     await openCorner(page)
-    await page.locator('.corner-controls .scheme-switch').click()
+    await page.locator('.corner-controls .scheme-switch label', {hasText: 'Light'}).click()
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'light')
     await expect(page.locator('html')).not.toHaveClass(/dark/)
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(17, 24, 39)')
+    // Auto hands it back to the (dark) OS and forgets the choice.
+    await page.locator('.corner-controls .scheme-switch label', {hasText: 'Auto'}).click()
+    await expect(page.locator('html')).not.toHaveAttribute('data-scheme')
+    await expect(page.locator('html')).toHaveClass(/dark/)
   })
 
   test('the corner settings fold behind one toggle at every width; outside tap and Escape close them', async ({page}) => {

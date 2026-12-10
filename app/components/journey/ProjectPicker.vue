@@ -210,7 +210,7 @@ onBeforeUnmount(() => (focus.value = null))
 
 .picker-title {
   margin: 0 0 var(--space-sm);
-  font-size: var(--text-lg);
+  font-size: var(--step-lg);
   font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -239,7 +239,7 @@ onBeforeUnmount(() => (focus.value = null))
 
 .project-description {
   margin: 0 0 var(--space-sm);
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   line-height: 1.45;
 }
 

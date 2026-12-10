@@ -94,7 +94,7 @@ function submit() {
 
 .planner-title {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--step-lg);
   font-weight: 700;
   letter-spacing: -0.02em;
 }

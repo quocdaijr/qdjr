@@ -101,6 +101,8 @@ export const PROFILE_VI: ProfileContent = {
     {label: 'Họ tên', value: 'Nguyễn Quốc Đại'},
     {label: 'Điện thoại', value: '+84969-113-505', href: 'tel:+84969113505'},
     {label: 'Email', value: 'quocdaijr@gmail.com', href: 'mailto:quocdaijr@gmail.com'},
+    {label: 'LinkedIn', value: 'linkedin.com/in/quocdaijr', href: 'https://www.linkedin.com/in/quocdaijr'},
+    {label: 'GitHub', value: 'github.com/quocdaijr', href: 'https://github.com/quocdaijr'},
     {label: 'Kinh nghiệm', value: 'Hơn 6 năm làm backend'},
     {label: 'Vị trí', value: 'Senior Backend Software Engineer'},
     {label: 'Ngày sinh', value: '27/10/1996'},

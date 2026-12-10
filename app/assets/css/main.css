@@ -362,6 +362,21 @@ header nav a {
   }
 }
 
+/* Cartoon light: the meadow and roofs behind the 50% glass are bright and saturated, so the
+   panel's secondary text takes a darker muted than the page ground needs (the see-through rule). */
+html:not(.dark)[data-vibe="cartoon"] .glass-panel {
+  --color-muted: oklch(40% 0.045 55deg);
+}
+
+/* cv reading column: the page head, a post's meta, lede and body, and the post list share one
+   left edge and the sheet's measure, instead of each container bringing its own gutter. */
+[data-mode="cv"] .cv-column {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
 /* Hallmark · component: mobile drawer · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    A solid sheet from the left under the header, the page dimmed behind it; big links, the current page in ink with the accent underline.
    waive: disabled, loading, error, success: two links to pages, which cannot be unavailable or pending */
@@ -407,7 +422,7 @@ header nav a {
   padding: 0 var(--space-sm);
   border-radius: var(--radius-pill);
   color: var(--color-muted);
-  font-size: var(--text-md);
+  font-size: var(--step-md);
   font-weight: 600;
   text-decoration: none;
   transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
@@ -479,8 +494,8 @@ header nav a {
 }
 
 .corner-group-row {
-  grid-auto-flow: column;
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
 }
 
@@ -573,6 +588,14 @@ header nav a {
 /* Room under the footer, so the end of every page can scroll clear of the fixed row. */
 .site-footer {
   padding-bottom: calc(var(--corner-size) + var(--space-md));
+}
+
+/* Phones: a short page shows the footer at load, right where the corner toggle sits; keep its
+   links clear of the toggle's column (SocialLinks tightens its row to fit). */
+@media (width < 40rem) {
+  .site-footer {
+    padding-inline: calc(var(--corner-size) + var(--space-sm));
+  }
 }
 
 @media print {
@@ -695,6 +718,7 @@ header nav a {
 .seg {
   display: flex;
   flex-wrap: wrap;
+  width: fit-content;
   margin: 0;
   padding: 0;
   border: var(--rule-hair) solid var(--color-rule);
