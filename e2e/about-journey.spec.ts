@@ -12,6 +12,7 @@ const PROJECT_COUNT = 10
 test.describe('about journey', () => {
   test('renders one stop per section, with ordered ids', async ({page}) => {
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
 
     await expect(page.locator('[data-stop]')).toHaveCount(STOP_COUNT)
     for (let i = 0; i < STOP_COUNT; i++) {
@@ -24,6 +25,7 @@ test.describe('about journey', () => {
 
   test('only the centred stop is revealed; the next one waits', async ({page}) => {
     await page.goto('/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     await page.locator(`#stop-${PROJECTS_STOP}`).waitFor()
 
     await page.locator(`#stop-${PROJECTS_STOP}`).scrollIntoViewIfNeeded()
@@ -38,6 +40,7 @@ test.describe('about journey', () => {
   test('rail tracks the centred stop on desktop', async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'rail is hidden below 60rem')
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     await expect(page.locator('.rail-link')).toHaveText(['Hello', 'What I do', 'HCMUNRE', 'Applancer', 'Tuoi Tre', 'FireGroup', 'Projects', 'Say hello'])
 
     await page.locator('#stop-4').scrollIntoViewIfNeeded()
@@ -55,12 +58,14 @@ test.describe('about journey', () => {
 
   test('panels carry a section title only, no stage number', async ({page}) => {
     await page.goto('/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     await page.locator('#stop-0').waitFor()
     await expect(page.locator('.stop-stage')).toHaveCount(0)
   })
 
   test('journey panels are frosted glass over the scene', async ({page}) => {
     await page.goto('/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     const panel = page.locator('#stop-0 .stop-panel')
     await panel.waitFor()
     const {filter, alpha} = await panel.evaluate((el) => {
@@ -76,6 +81,7 @@ test.describe('about journey', () => {
 
   test('the journey page opts into smooth scrolling (blog routes do not)', async ({page}) => {
     await page.goto('/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     await page.locator('#stop-0').waitFor()
 
     const behavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
@@ -86,6 +92,7 @@ test.describe('about journey', () => {
     test.skip(testInfo.project.name !== 'mobile', 'mobile-only: the skills stop is more than one viewport tall')
     await page.goto('/about')
     await page.locator('#stop-1').waitFor() // SPA: stops mount after load
+    await page.waitForLoadState('networkidle') // hydrated: the observer that tracks the active stop is live
 
     // Scroll so the viewport centre sits well inside the skills stop
     // (document-relative top, not offsetTop, which is relative to the z-10 wrapper).
@@ -107,6 +114,7 @@ test.describe('about journey', () => {
     await page.addInitScript(() => localStorage.setItem('vibe', 'cartoon'))
 
     await page.goto('/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     await expect(page.locator('canvas.vibe-scene')).toHaveCount(1)
     for (const stop of [3, 6, 7, 0, 5]) {
       await page.locator(`#stop-${stop}`).scrollIntoViewIfNeeded()
@@ -120,6 +128,7 @@ test.describe('about journey', () => {
 
   test('the projects picker switches the detail by click and keyboard', async ({page}) => {
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: the clicks must reach Vue
     const stop = page.locator(`#stop-${PROJECTS_STOP}`)
     await stop.scrollIntoViewIfNeeded()
     const items = stop.locator('.picker-item')
@@ -150,6 +159,7 @@ test.describe('about journey', () => {
   test('switching projects does not change the stop height', async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'one layout is enough')
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: the clicks must reach Vue
     const stop = page.locator(`#stop-${PROJECTS_STOP}`)
     await stop.scrollIntoViewIfNeeded()
     const heights: number[] = []
@@ -170,6 +180,7 @@ test.describe('about journey', () => {
       await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
 
       await page.goto('/about')
+      await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
       const stop = page.locator(`#stop-${PROJECTS_STOP}`)
       await stop.scrollIntoViewIfNeeded()
       await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', String(PROJECTS_STOP))
@@ -190,6 +201,7 @@ test.describe('about journey', () => {
     test(`skill levels never overlap their values — ${vibe}`, async ({page}) => {
       await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
       await page.goto('/en/about')
+      await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
       await page.locator('.spec-line').first().waitFor({state: 'attached'})
       await page.evaluate(() => document.fonts.ready)
       // The level label must fit its own column, not spill towards the value.
@@ -220,6 +232,7 @@ test.describe('about journey', () => {
   test('the rail reads on one backing, its labels at the small text size', async ({page}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'the rail is desktop-only')
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     const list = page.locator('.rail-list')
     await expect(list).toBeVisible()
     expect(await list.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
@@ -232,6 +245,7 @@ test.describe('about journey without JavaScript', () => {
 
   test('every stop is readable before (or without) the script that reveals them', async ({page}) => {
     await page.goto('/en/about')
+    await page.waitForLoadState('networkidle') // hydrated: scrolling and clicks must reach the live journey
     for (const id of ['#stop-1', `#stop-${CONTACT_STOP}`]) {
       const panel = page.locator(`${id} .stop-panel`)
       expect(await panel.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')

@@ -134,6 +134,7 @@ for (const [vibe, style] of [['cartoon', 'wavy'], ['galaxy', 'dotted'], ['termin
     test.skip(testInfo.project.name !== 'desktop', 'the header nav is desktop-only')
     await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
     await page.goto('/blog')
+    await page.waitForLoadState('networkidle') // hydrated: the saved vibe has replaced the server's default
     const current = page.locator('.site-nav > .site-nav-link.router-link-active').filter({visible: true})
     await expect(current).toBeVisible()
     expect(await current.evaluate((el) => getComputedStyle(el).textDecorationStyle)).toBe(style)
