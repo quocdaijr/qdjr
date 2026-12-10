@@ -18,8 +18,10 @@ const drawerX = async (page: Page) => (await page.locator(DRAWER).boundingBox())
  * This only reproduces with a real browser event — a synthetic dispatchEvent runs inside a
  * single JS stack, so Vue's re-render never flushes mid-propagation.
  */
-test.describe('mobile nav drawer', () => {
+// Only classic keeps the v3.0.0 drawer on phones; cv and vibes put the two links in the header row.
+test.describe('mobile nav drawer (classic)', () => {
   test.beforeEach(async ({page}) => {
+    await page.context().addCookies([modeCookie('classic')])
     await page.goto('/')
     await page.waitForLoadState('networkidle') // hydrated: the click must reach Vue
     await expect(page.locator(HAMBURGER)).toBeVisible()
@@ -69,7 +71,7 @@ test.describe('mobile nav drawer', () => {
     await expect.poll(() => drawerX(page)).toBeLessThan(0)
   })
 
-  for (const mode of ['cv', 'classic']) {
+  for (const mode of ['classic']) {
     // Regression: overflow:hidden on <body> made it a scroll container, so the sticky header
     // scrolled away with the page and the open drawer had no close button on screen.
     test(`opened after scrolling, the header and its close button stay on screen (${mode})`, async ({page}) => {
@@ -90,3 +92,24 @@ test.describe('mobile nav drawer', () => {
     await expect(page.locator(`${DRAWER} a[href="/blog"]`)).toBeHidden()
   })
 })
+
+for (const mode of ['cv', 'vibes']) {
+  test(`phones in ${mode} show the logo left and Blog and About in the header row, no drawer`, async ({page}) => {
+    await page.context().addCookies([modeCookie(mode)])
+    await page.goto('/en/blog')
+    await page.waitForLoadState('networkidle')
+    await expect(page.locator(HAMBURGER)).toHaveCount(0)
+    await expect(page.locator(DRAWER)).toHaveCount(0)
+    const row = page.locator('.header-row-mobile')
+    const logo = (await row.getByRole('link', {name: 'Home'}).boundingBox())!
+    const blog = row.getByRole('link', {name: 'Blog', exact: true})
+    const about = row.getByRole('link', {name: 'About'})
+    await expect(blog).toBeVisible()
+    await expect(about).toBeVisible()
+    expect(logo.x).toBeLessThan((await blog.boundingBox())!.x)
+    // The whole row fits the phone: nothing spills past the right edge.
+    expect((await about.boundingBox())!.x + (await about.boundingBox())!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+    await about.click()
+    await expect(page).toHaveURL(/\/en\/about\/?$/)
+  })
+}

@@ -54,12 +54,14 @@ test.describe('cv mode', () => {
     await expect(toggle).toBeFocused()
   })
 
-  test('on the recruiter pages search folds to an icon link; the blog keeps the field', async ({page}) => {
+  test('on the recruiter pages search folds to an icon link; the blog keeps the field on desktop', async ({page}, testInfo) => {
     await page.goto('/about')
     await expect(page.locator('header #site-search')).toHaveCount(0)
     await expect(page.locator('header a.header-search-link').filter({visible: true})).toHaveAttribute('href', /\/blog\/search$/)
     await page.goto('/blog')
-    await expect(page.locator('header #site-search').filter({visible: true})).toHaveCount(1)
+    // Phones always fold it: the row holds the logo, the icon and the two links.
+    const field = page.locator('header #site-search').filter({visible: true})
+    await expect(field).toHaveCount(testInfo.project.name === 'mobile' ? 0 : 1)
   })
 
   test('the language switcher shows both languages and marks the current one', async ({page}) => {

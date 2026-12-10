@@ -14,16 +14,24 @@
       <!-- The nav keeps its natural width (labels differ per language); search takes the rest. -->
       <!-- On the cv's recruiter pages (/ and /about) search folds to an icon: the menu leads there. -->
       <div v-if="isSearchFolded" class="flex-1 min-w-0 mx-4 flex justify-end">
-        <NuxtLinkLocale to="/blog/search" class="header-search-link" :aria-label="$t('search.label')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-            <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4"/>
-          </svg>
-        </NuxtLinkLocale>
+        <HeaderSearchLink/>
       </div>
       <PostSearch v-else class="flex-1 min-w-0 mx-4"/>
       <NavBar class="shrink-0" device="pc"/>
     </div>
-    <div class="md:hidden flex items-center max-w-(--breakpoint-lg) mx-auto">
+    <!-- Phones, cv and vibes: logo left, then search and the two page links inline; no drawer for two links. -->
+    <div v-if="!themeStore.isClassic" class="header-row-mobile md:hidden flex items-center max-w-(--breakpoint-lg) mx-auto px-3">
+      <NuxtLinkLocale to="/" class="inline-block shrink-0">
+        <span class="sr-only">{{ $t('nav.home') }}</span>
+        <img class="w-10" :src="logoSrc" alt="QDJr" width="40" height="40">
+      </NuxtLinkLocale>
+      <div class="flex-1 min-w-0 flex justify-end">
+        <HeaderSearchLink/>
+      </div>
+      <NavBar class="shrink-0" device="pc"/>
+    </div>
+    <!-- Phones, classic: the v3.0.0 row, hamburger and drawer left, logo right. -->
+    <div v-else class="md:hidden flex items-center max-w-(--breakpoint-lg) mx-auto">
       <div v-click-outside="closeNav" class="w-2/12 flex justify-center">
         <button
           type="button"
@@ -53,11 +61,7 @@
         </div>
       </div>
       <div v-if="isSearchFolded" class="flex-1 min-w-0 mx-2 flex justify-end">
-        <NuxtLinkLocale to="/blog/search" class="header-search-link" :aria-label="$t('search.label')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-        <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4"/>
-        </svg>
-      </NuxtLinkLocale>
+        <HeaderSearchLink/>
       </div>
       <PostSearch v-else class="flex-1 min-w-0 mx-2"/>
       <div class="w-2/12 flex justify-end">
@@ -73,10 +77,11 @@
 <script>
 import NavBar from "~/components/NavBar";
 import PostSearch from "~/components/post/Search";
+import HeaderSearchLink from "~/components/HeaderSearchLink";
 
 export default {
   name: "Header",
-  components: {PostSearch, NavBar},
+  components: {PostSearch, NavBar, HeaderSearchLink},
   data() {
     return {
       isOpenMenu: false,

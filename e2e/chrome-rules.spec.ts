@@ -50,7 +50,7 @@ test('classic keeps its v3 nav voice: the current page in blue, no underline', a
   await setMode(page, 'classic')
   await page.context().addCookies([{name: 'scheme', value: 'light', domain: 'localhost', path: '/'}])
   await page.goto('/blog')
-  const current = page.locator('.site-nav > .site-nav-link.router-link-active')
+  const current = page.locator('.site-nav > .site-nav-link.router-link-active').filter({visible: true})
   const style = await current.evaluate((el) => ({color: getComputedStyle(el).color, line: getComputedStyle(el).textDecorationLine}))
   expect(style.color).toBe(await resolved(page, '--vibe-blue-600'))
   expect(style.line).toBe('none')

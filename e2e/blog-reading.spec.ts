@@ -36,7 +36,7 @@ async function mockPosts(page: Page, {fail}: {fail?: boolean} = {}) {
 async function openBlogFromAbout(page: Page) {
   await page.goto('/about')
   await page.waitForLoadState('networkidle') // hydrated: the click must route client-side
-  await page.locator('.site-nav a[href$="/blog"]').click()
+  await page.locator('.site-nav a[href$="/blog"]').filter({visible: true}).click()
   await expect(page).toHaveURL(/\/blog$/)
 }
 
