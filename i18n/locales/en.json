@@ -1,11 +1,11 @@
 {
-  "nav": {"home": "Home", "blog": "Blog", "about": "About", "categories": "Categories", "toggleMenu": "Toggle navigation menu"},
+  "nav": {"home": "Home", "blog": "Blog", "about": "About", "toggleMenu": "Toggle navigation menu"},
   "lang": {"switchTo": "Switch to {language}", "legend": "Language"}, "corner": {"toggle": "Display settings"}, "scheme": {"legend": "Light / dark", "toDark": "Switch to dark mode", "toLight": "Switch to light mode"},
   "search": {"label": "Search posts", "placeholder": "Search post ...", "submit": "Search"},
   "vibe": {"legend": "Vibe", "pick": "Pick a vibe"},
   "mode": {"classic": "Classic", "legend": "Look", "cv": "CV", "vibes": "Vibes", "pick": "Pick a look"},
   "home": {"hi": "Hi, I'm {name} 👋", "moreInfo": "More info", "goToBlog": "Go to my blog", "primary": "Primary", "about": "About me →", "cv": "View my CV →", "blog": "Read the blog →"},
-  "cv": {"summary": "Summary", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "more": "More", "contact": "Contact", "print": "Print / Save as PDF"},
+  "cv": {"summary": "Summary", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "more": "More", "otherSkills": "Other skills", "contact": "Contact", "print": "Print / Save as PDF"},
   "about": {
     "stops": "Journey stops", "hello": "Hello", "whatIDo": "What I do", "sayHello": "Say hello",
     "scrollHint": "Scroll to continue ↓", "expert": "Expert", "proficient": "Proficient",
@@ -38,9 +38,9 @@
     "readOriginal": "Read the original (Vietnamese) →"
   },
   "scene": {"loading": "Loading the 3D scene…", "view": "3D view", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "resetView": "Reset view", "fun": {"whistle": "Blow the whistle", "spin": "Spin the windmill", "comet": "Catch the comet", "burst": "Send a burst of requests"}},
-  "footer": {"madeWith": "Made with", "by": "by NguyenQuocDai", "scrollTop": "Back to top"},
+  "footer": {"madeWith": "Made with", "by": "by Quoc Dai Nguyen", "scrollTop": "Back to top"},
   "error": {
-    "400": "Bad request!", "401": "Access is not allowed!", "403": "You aren't permitted to see this!",
-    "404": "Sorry, We couldn't find what you are looking for!", "default": "Something went wrong!", "home": "Back to home"
+    "400": "That request isn't valid.", "401": "You need to sign in to see this page.", "403": "You don't have access to this.",
+    "404": "Couldn't find the page you're looking for.", "default": "Something went wrong.", "home": "Back to home"
   }
 }

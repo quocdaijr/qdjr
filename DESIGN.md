@@ -236,7 +236,7 @@ belong to the vibes, and each vibe loads only its own stylesheet.
 - **`/trips/[slug]` and `/trips/plan`:** Marquee Hero (`TripView.vue`). The trip scene is the
   statement; one glass panel left on wide screens, below a 42svh window onto the scene on phones.
 - **Anchor jumps** land 7rem below the top, clear of the sticky header.
-- **Hit targets** ≥44px; the corner toggle is a 36px square inside a 44px-tall reach; panel choices are 44px.
+- **Hit targets** ≥44px; the corner toggle, back-to-top and scene view controls are 44px squares (`--corner-size`); panel choices are 44px.
 
 ## Elevation & Depth
 
@@ -308,7 +308,7 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 - The panel holds labelled choices, never blind cycling icons: **Look** (Classic · CV · Vibes, segmented
   radios), **Vibe** (Cartoon · Galaxy · Terminal, vibes only), **Light / dark** and **Language** (VI | EN).
   Group names are small muted 600 text; each control also names its group for assistive tech.
-- The panel is solid paper with a 1px rule edge, the card radius and a soft shadow. The 36px toggle is muted, with a 1px rule edge and no tooltip (its `aria-label` names it): solid paper on cv and classic, 85% paper frosted at 8px blur in vibes.
+- The panel is solid paper with a 1px rule edge, the card radius and a soft shadow. The 44px toggle is muted, with a 1px rule edge and no tooltip (its `aria-label` names it): solid paper on cv and classic, 85% paper frosted at 8px blur in vibes.
 - **Hover:** ink, accent edge. **Current choice:** ink fill, paper text. Hidden in print.
 - The vibe has no other control in the chrome. The home hero keeps its "Pick a vibe" picker as an invitation.
 

@@ -18,6 +18,7 @@
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
+  --corner-size: 2.75rem; /* every corner and scene control: one 44px hit target */
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2rem;
@@ -209,31 +210,15 @@
   --vibe-blue-600: oklch(48% 0.14 250deg);
   --vibe-blue-700: oklch(42% 0.12 250deg);
   --vibe-blue-900: oklch(28% 0.07 250deg);
+  --dark-paper: oklch(16% 0.015 250deg);
+  --dark-paper-2: oklch(20% 0.018 250deg);
+  --dark-rule: oklch(32% 0.02 250deg);
+  --dark-muted: oklch(70% 0.02 250deg);
+  --dark-ink: oklch(93% 0.01 250deg);
+  --dark-accent: oklch(76% 0.12 250deg);
+  --dark-focus: oklch(76% 0.12 250deg);
 }
 
-/* cv · dark: the OS scheme, before any script (media query) and after
-   hydration (the .dark class the store applies from matchMedia). */
-.dark[data-mode="cv"] {
-  --color-paper: oklch(16% 0.015 250deg);
-  --color-paper-2: oklch(20% 0.018 250deg);
-  --color-rule: oklch(32% 0.02 250deg);
-  --color-muted: oklch(70% 0.02 250deg);
-  --color-ink: oklch(93% 0.01 250deg);
-  --color-accent: oklch(76% 0.12 250deg);
-  --color-focus: oklch(76% 0.12 250deg);
-}
-
-@media (prefers-color-scheme: dark) {
-  [data-mode="cv"]:not([data-scheme]) {
-    --color-paper: oklch(16% 0.015 250deg);
-    --color-paper-2: oklch(20% 0.018 250deg);
-    --color-rule: oklch(32% 0.02 250deg);
-    --color-muted: oklch(70% 0.02 250deg);
-    --color-ink: oklch(93% 0.01 250deg);
-    --color-accent: oklch(76% 0.12 250deg);
-    --color-focus: oklch(76% 0.12 250deg);
-  }
-}
 
 /* ---- mode: classic ----
    The pre-three.js v3.0.0 look: Tailwind's stock gray and blue ramps (values
@@ -270,28 +255,35 @@
   --color-ink: var(--vibe-gray-700);
   --color-accent: var(--vibe-blue-600);
   --color-focus: var(--vibe-blue-600);
+  --dark-paper: var(--vibe-gray-900);
+  --dark-paper-2: var(--vibe-gray-800);
+  --dark-rule: var(--vibe-gray-600);
+  --dark-muted: var(--vibe-gray-300);
+  --dark-ink: var(--vibe-gray-100);
+  --dark-accent: var(--vibe-blue-400);
+  --dark-focus: var(--vibe-blue-400);
 }
 
-/* classic · dark: the OS scheme, before any script (media query) and after
-   hydration (the .dark class). */
-.dark[data-mode="classic"] {
-  --color-paper: var(--vibe-gray-900);
-  --color-paper-2: var(--vibe-gray-800);
-  --color-rule: var(--vibe-gray-600);
-  --color-muted: var(--vibe-gray-300);
-  --color-ink: var(--vibe-gray-100);
-  --color-accent: var(--vibe-blue-400);
-  --color-focus: var(--vibe-blue-400);
+/* cv and classic · dark: the OS scheme before any script (media query), the .dark class after
+   hydration. Each mode names its dark palette (--dark-*) once, in its own block above. */
+.dark:is([data-mode="cv"], [data-mode="classic"]) {
+  --color-paper: var(--dark-paper);
+  --color-paper-2: var(--dark-paper-2);
+  --color-rule: var(--dark-rule);
+  --color-muted: var(--dark-muted);
+  --color-ink: var(--dark-ink);
+  --color-accent: var(--dark-accent);
+  --color-focus: var(--dark-focus);
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-mode="classic"]:not([data-scheme]) {
-    --color-paper: var(--vibe-gray-900);
-    --color-paper-2: var(--vibe-gray-800);
-    --color-rule: var(--vibe-gray-600);
-    --color-muted: var(--vibe-gray-300);
-    --color-ink: var(--vibe-gray-100);
-    --color-accent: var(--vibe-blue-400);
-    --color-focus: var(--vibe-blue-400);
+  :is([data-mode="cv"], [data-mode="classic"]):not([data-scheme]) {
+    --color-paper: var(--dark-paper);
+    --color-paper-2: var(--dark-paper-2);
+    --color-rule: var(--dark-rule);
+    --color-muted: var(--dark-muted);
+    --color-ink: var(--dark-ink);
+    --color-accent: var(--dark-accent);
+    --color-focus: var(--dark-focus);
   }
 }

@@ -340,6 +340,28 @@ header nav a {
   text-decoration: none;
 }
 
+/* The glass panel that reads over a vibes scene (journey stops, trip panels): 50% paper frosted.
+   No blur support, or the reader asked for less transparency: solid paper. */
+.glass-panel {
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-paper) 50%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  color: var(--color-ink);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-panel {
+    background: var(--color-paper);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: var(--color-paper);
+  }
+}
+
 /* Hallmark · component: mobile drawer · genre: per mode (DESIGN.md) · theme: locked DESIGN.md · states: 8 · contrast: pass · v2.0.0
    A solid sheet from the left under the header, the page dimmed behind it; big links, the current page in ink with the accent underline.
    waive: disabled, loading, error, success: two links to pages, which cannot be unavailable or pending */
@@ -470,7 +492,7 @@ header nav a {
 
 .corner-btn,
 .corner-seg {
-  height: 2.25rem;
+  height: var(--corner-size);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
   color: var(--color-muted);
@@ -487,7 +509,7 @@ header nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
+  width: var(--corner-size);
   transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
@@ -550,7 +572,7 @@ header nav a {
 
 /* Room under the footer, so the end of every page can scroll clear of the fixed row. */
 .site-footer {
-  padding-bottom: calc(2.25rem + var(--space-md));
+  padding-bottom: calc(var(--corner-size) + var(--space-md));
 }
 
 @media print {
@@ -601,7 +623,7 @@ header nav a {
    main thread builds the scene. */
 .scene-loading {
   position: fixed;
-  bottom: calc(var(--space-md) + 2.25rem + var(--space-2xs)); /* above the corner row */
+  bottom: calc(var(--space-md) + var(--corner-size) + var(--space-2xs)); /* above the corner row */
   left: 50%;
   z-index: 20;
   display: inline-flex;
@@ -893,20 +915,9 @@ header nav a {
   display: none;
 }
 
-/* Global chrome, moved out of app/layouts/default.vue (and out of error.vue's
-   \3c style scoped>, where ::-webkit-scrollbar never applied anyway). */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 5px;
-  background: var(--vibe-gray-500);
+/* Scrollbars: the platform's own width (a 5px custom bar was too thin to grab), tinted to the page. */
+html {
+  scrollbar-color: var(--vibe-gray-500) transparent;
 }
 
 /* Disable the grey flash when tapping links and buttons on touch devices. */

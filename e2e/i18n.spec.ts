@@ -78,7 +78,7 @@ test.describe('languages', () => {
     await expect(page.getByText('Không tìm thấy trang bạn cần.')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi-VN')
     await page.goto('/en/page-that-does-not-exist')
-    await expect(page.getByText("Sorry, We couldn't find what you are looking for!")).toBeVisible()
+    await expect(page.getByText("Couldn't find the page you're looking for.")).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
   })
 

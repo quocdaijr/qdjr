@@ -6,7 +6,7 @@
     :class="{'is-active': active}"
     :aria-labelledby="`stop-${index}-title`"
   >
-    <div class="stop-panel" :class="{'is-wide': wide}">
+    <div class="stop-panel glass-panel" :class="{'is-wide': wide}">
       <div class="stop-head" :class="{'is-sticky': stickyTitle}">
         <component :is="`h${level}`" :id="`stop-${index}-title`" class="stop-title font-display">
           {{ title }}
@@ -50,11 +50,6 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
 
   max-width: 65ch;
   padding: var(--stop-pad-y) var(--stop-pad-x);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: color-mix(in oklch, var(--color-paper) 50%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3);
-  color: var(--color-ink);
   transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
 }
 
@@ -63,18 +58,6 @@ withDefaults(defineProps<{index: number; title: string; level?: 1 | 2; active?: 
   transform: translateY(16px);
 }
 
-/* No blur support, or the reader asked for less transparency: solid paper. */
-@supports not (backdrop-filter: blur(1px)) {
-  .stop-panel {
-    background: var(--color-paper);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .stop-panel {
-    background: var(--color-paper);
-  }
-}
 
 /* A stop holding its own sub-navigation (the projects picker) needs the room. */
 .stop-panel.is-wide {

@@ -28,8 +28,8 @@ const STEP = 1.25
 .view-controls {
   position: fixed;
 
-  /* Above the mode switch, which holds the bottom-left corner (2.25rem tall). */
-  bottom: calc(var(--space-md) + 2.25rem + var(--space-2xs));
+  /* Above the corner toggle, which holds the bottom-left corner. */
+  bottom: calc(var(--space-md) + var(--corner-size) + var(--space-2xs));
   left: var(--space-md);
   z-index: 20;
   display: none;

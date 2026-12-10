@@ -138,7 +138,7 @@ test.describe('cv mode', () => {
     await page.goto('/en/about')
     await expect(page.locator('[data-stop]')).toHaveCount(0)
     await expect(page.getByRole('heading', {level: 1, name: 'Quoc Dai Nguyen'})).toBeVisible()
-    await expect(page.locator('.cv h2')).toHaveText(['Summary', 'Experience', 'Projects', 'Skills', 'Education', 'More'])
+    await expect(page.locator('.cv h2')).toHaveText(['Summary', 'Experience', 'Projects', 'Skills', 'Education', 'Other skills'])
     const jobs = page.locator('.cv-section').nth(1).locator('.cv-job')
     await expect(jobs.first()).toContainText('FireGroup Technology')
     await expect(jobs).toHaveCount(3)

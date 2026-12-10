@@ -74,7 +74,7 @@
     </section>
 
     <section class="cv-section">
-      <h2>{{ t('cv.more') }}</h2>
+      <h2>{{ t('cv.otherSkills') }}</h2>
       <dl class="spec">
         <template v-for="item in content.otherSkills" :key="item.label">
           <dt>{{ item.label }}</dt>

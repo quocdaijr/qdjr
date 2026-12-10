@@ -6,7 +6,7 @@
   <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled, 'is-menu-open': isOpenMenu}">
     <div class="hidden md:flex items-center justify-between max-w-(--breakpoint-lg) mx-auto">
       <div class="w-1/12 flex justify-start">
-        <NuxtLinkLocale to="/" class="inline-block mb-1 hover:scale-125">
+        <NuxtLinkLocale to="/" class="inline-block mb-1">
           <span class="sr-only">{{ $t('nav.home') }}</span>
           <img class="w-10 pt-2" :src="logoSrc" alt="QDJr" width="40" height="40">
         </NuxtLinkLocale>
@@ -21,7 +21,7 @@
         </NuxtLinkLocale>
       </div>
       <PostSearch v-else class="flex-1 min-w-0 mx-4"/>
-      <NavBar class="shrink-0" device="pc" :categories="categories"/>
+      <NavBar class="shrink-0" device="pc"/>
     </div>
     <div class="md:hidden flex items-center max-w-(--breakpoint-lg) mx-auto">
       <div v-click-outside="closeNav" class="w-2/12 flex justify-center">
@@ -49,7 +49,7 @@
         <!-- Dims the page behind the open drawer; a tap on it closes the drawer. -->
         <div v-if="isOpenMenu" class="nav-scrim" aria-hidden="true" @click="closeNav"></div>
         <div id="mobile-nav" class="nav-mobile" :class="{'is-open': isOpenMenu}">
-          <NavBar device="mobile" :method-toggle-nav="closeNav" :categories="categories"/>
+          <NavBar device="mobile" :method-toggle-nav="closeNav"/>
         </div>
       </div>
       <div v-if="isSearchFolded" class="flex-1 min-w-0 mx-2 flex justify-end">
@@ -61,7 +61,7 @@
       </div>
       <PostSearch v-else class="flex-1 min-w-0 mx-2"/>
       <div class="w-2/12 flex justify-end">
-        <NuxtLinkLocale to="/" class="inline-block hover:scale-125">
+        <NuxtLinkLocale to="/" class="inline-block">
           <span class="sr-only">{{ $t('nav.home') }}</span>
           <img class="w-10" :src="logoSrc" alt="QDJr" width="40" height="40">
         </NuxtLinkLocale>
@@ -80,8 +80,7 @@ export default {
   data() {
     return {
       isOpenMenu: false,
-      isScrolled: false,
-      categories: null
+      isScrolled: false
     }
   },
   computed: {
@@ -97,12 +96,6 @@ export default {
       return this.themeStore?.logoSrc || '/logo.svg'
     }
   },
-  // TODO: Implement categories fetching with Pinia store
-  // async fetch() {
-  //   const categoriesStore = useCategoriesStore()
-  //   await categoriesStore.getCategories()
-  //   this.categories = categoriesStore.categories || []
-  // },
   watch: {
     isOpenMenu(isOpen) {
       // Lock background scrolling while the drawer is open, on <html>: overflow on <body> would
