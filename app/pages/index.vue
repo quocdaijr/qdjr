@@ -88,20 +88,26 @@ useSeoMeta({
   font-size: var(--text-sm);
 }
 
+/* No side stripe: the quotation marks hang outside the text's edge instead. */
 .hero-quote {
   max-width: 48ch;
   margin: var(--space-sm) 0 0;
-  padding-inline-start: var(--space-sm);
-  border-inline-start: 2px solid var(--color-accent);
   font-size: var(--text-base);
+  font-style: italic;
 }
 
 .hero-quote p {
+  text-indent: -0.45em;
+}
+
+.hero-quote p,
+.hero-quote footer {
   margin: 0;
 }
 
 .hero-quote footer {
   margin-top: var(--space-3xs);
+  font-style: normal;
   font-size: var(--text-sm);
   color: var(--color-muted);
 }

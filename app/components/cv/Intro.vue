@@ -78,6 +78,13 @@ const contactLinks = computed(() => content.value.contact.filter((row) => row.hr
   line-height: 1.6;
 }
 
+/* Six centred lines on a phone have no edge to return to: the paragraph reads from the left. */
+@media (width < 40rem) {
+  .cv-intro-summary {
+    text-align: start;
+  }
+}
+
 .cv-intro-contact {
   display: flex;
   flex-wrap: wrap;
