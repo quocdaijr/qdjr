@@ -18,7 +18,7 @@
               <!-- A wide wordmark is unreadable at 28px: it becomes a monogram tile. -->
               <span v-if="wide[i]" class="picker-thumb picker-mono" aria-hidden="true">{{ monogram(projects[i].alt) }}</span>
               <img v-else :src="projects[i].image" alt="" width="28" height="28" loading="lazy" class="picker-thumb" @load="measure(i, $event)">
-              <span class="picker-name">{{ projects[i].alt }}</span>
+              <span class="picker-name" :title="projects[i].alt">{{ projects[i].alt }}</span>
             </button>
           </li>
         </ul>
@@ -234,7 +234,7 @@ onBeforeUnmount(() => (focus.value = null))
   place-items: center;
   background: var(--color-paper-2);
   color: var(--color-ink);
-  font-size: 0.625rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
 }

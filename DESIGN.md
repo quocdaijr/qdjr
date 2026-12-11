@@ -231,6 +231,7 @@ belong to the vibes, and each vibe loads only its own stylesheet.
 
 - **Spacing** is a 4pt named scale (`--space-3xs` … `--space-3xl`); pages use tokens, never raw values.
 - **`/` (profile):** Marquee Hero. The name is the statement; in vibes the three.js canvas is the fold background.
+  The quote is italic with hanging quotation marks, no side stripe; the CV link comes first.
 - **`/about`:** in cv, one centred column (max 56rem) of rule-separated sections, a label column
   (10rem) beside the content on wide screens. In vibes, a Narrative Workflow of eight stops
   (hello · skills · career stages · projects picker · contact) over the canvas, with a side rail

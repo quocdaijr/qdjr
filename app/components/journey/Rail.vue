@@ -7,7 +7,7 @@
           <span class="rail-label font-mono">{{ label }}</span>
         </a>
         <!-- Which project is picked inside the projects stop; the picker itself is the accessible control. -->
-        <span v-if="sub && sub.stop === i" class="rail-sub" aria-hidden="true">
+        <span v-if="sub && sub.stop === i && active === i" class="rail-sub" aria-hidden="true">
           <span v-for="k in sub.count" :key="k" class="rail-sub-dot" :class="{'is-on': sub.active === k - 1}"/>
         </span>
       </li>

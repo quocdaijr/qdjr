@@ -33,7 +33,8 @@
         @mousedown.prevent="choose(place)"
       >
         <span class="place-name">{{ place.name }}</span>
-        <span v-if="place.detail" class="place-detail">{{ place.detail }}</span>
+        <!-- The option's name is read as one string: a comma keeps "Vũng Tàu" apart from its province. -->
+        <span v-if="place.detail" class="place-detail"><span class="sr-only">, </span>{{ place.detail }}</span>
       </li>
     </ul>
     <p v-if="message" class="place-message" :class="{'is-error': state === 'error'}" role="status">{{ message }}</p>
