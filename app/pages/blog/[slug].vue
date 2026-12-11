@@ -20,7 +20,7 @@
             </p>
           </div>
 
-          <article class="prose md:prose-lg max-w-[68ch] dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
+          <article class="post-body prose md:prose-lg max-w-[68ch] dark:prose-invert text-gray-700 dark:text-gray-200 pb-8" :lang="articleLang">
             <div v-html="post.html"/>
           </article>
 
@@ -101,8 +101,8 @@ function toIso(value: unknown): string {
   padding-inline: 0;
 }
 
-/* The date sits beside the category, not at the far end of the column. */
-[data-mode="cv"] .post-meta {
+/* The date sits beside the category, not at the far end of the column. Classic keeps its v3 spread. */
+html:not([data-mode="classic"]) .post-meta {
   display: flex;
   justify-content: flex-start;
 }
@@ -110,9 +110,14 @@ function toIso(value: unknown): string {
 /* cv and vibes: the lede is the article's first paragraph, a step up, not a second title.
    Classic keeps its v3 lede. */
 html:not([data-mode="classic"]) .post-lede {
-  max-width: 40em; /* the article's measure, so the lede doesn't run wider than the body under it */
+  max-width: 35em; /* the article's measure, so the lede doesn't run wider than the body under it */
   font-size: var(--step-md);
   font-weight: 400;
+}
+
+/* About 70 characters a line at prose-lg; classic keeps v3's 68ch. */
+html:not([data-mode="classic"]) .post-body {
+  max-width: 60ch;
 }
 
 /* Tailwind Typography wraps inline code in literal backticks; cv and vibes mark it with a tint instead. */

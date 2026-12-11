@@ -81,13 +81,14 @@ export async function planTrip(request: PlanRequest): Promise<PlannedTrip> {
   const key = planKey(request)
   const storage = useStorage('trips')
   sweep().catch((error) => console.warn('[trips] sweep failed:', (error as Error).message))
-  const hit = await storage.getItem<{at: number; trip: Planned}>(key)
+  const hit = await storage.getItem<{at: number; trip: Planned}>(key).catch(() => null)
   if (hit && Date.now() - hit.at < CACHE_TTL_MS) return {trip: named(hit.trip, request), cached: true}
   if (isBusy(request)) throw new PlannerBusy('planner busy')
   const running = inFlight.get(key) ?? plan(request, `plan-${key}`).finally(() => inFlight.delete(key))
   inFlight.set(key, running)
   const trip = (await running) as Planned
-  await storage.setItem(key, {at: Date.now(), trip})
+  // The cache is a saving, not the result: a failed write (a read-only disk) must not throw the plan away.
+  await storage.setItem(key, {at: Date.now(), trip}).catch((error) => console.warn('[trips] cache write failed:', (error as Error).message))
   return {trip: named(trip, request), cached: false}
 }
 
@@ -95,5 +96,5 @@ export const searchPlaces = (query: string, lang: string) => planner.search(quer
 
 /** Already in the cache: such requests do not count against a visitor's limit. */
 export async function isPlanned(request: PlanRequest): Promise<boolean> {
-  return useStorage('trips').hasItem(planKey(request))
+  return useStorage('trips').hasItem(planKey(request)).catch(() => false)
 }

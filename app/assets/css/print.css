@@ -4,6 +4,7 @@
   .site-footer,
   .no-print,
   .scene-veil,
+  .scene-loading,
   canvas.vibe-scene {
     display: none !important;
   }
@@ -19,7 +20,9 @@
      tokens.css) are overridden here by the stronger html-qualified selectors. */
   html[data-mode="cv"],
   html[data-mode="cv"]:not([data-scheme]),
-  html.dark[data-mode="cv"] {
+  html.dark[data-mode="cv"],
+  html[data-mode="vibes"],
+  html.dark[data-mode="vibes"] {
     --color-paper: #fff;
     --color-paper-2: #fff;
     --color-rule: #ccc;
@@ -27,6 +30,15 @@
     --color-ink: #000;
     --color-accent: #000;
     --color-focus: #000;
+  }
+
+  /* vibes prints the cv sheet (about/index.vue) in the cv's system faces, not the vibe's. */
+  html[data-mode="vibes"] .print-only {
+    --vibe-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+    --vibe-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+
+    display: block !important;
+    font-family: var(--vibe-font-body);
   }
 
   /* classic keeps its v3 markup, whose dark: utilities read the gray ramp
@@ -66,7 +78,7 @@
 
   /* The wide-screen sheet on paper: A4 is narrower than the 48rem breakpoint,
      so the label column and the photo beside the name are restated here,
-     tighter, to fit the CV on three pages (it was eight). html-qualified to
+     tighter, to fit the CV on three pages (it was eight) with no half-empty one. html-qualified to
      outrank the component's scoped rules. */
   html .cv.cv {
     --cv-label-col: 6rem;
@@ -74,8 +86,8 @@
 
     max-width: none;
     padding: 0;
-    font-size: 9.5pt;
-    line-height: 1.4;
+    font-size: 9pt;
+    line-height: 1.38;
   }
 
   html .cv a {
@@ -92,10 +104,11 @@
     break-inside: avoid;
   }
 
+  /* Not .spec dt: on paper it shares a grid row with its dd, and an avoid on every row
+     left the skills grid no place to break, so it jumped whole to the next page. */
   html .cv .cv-section h2,
   html .cv .cv-section h3,
-  html .cv .cv-meta,
-  html .cv .spec dt {
+  html .cv .cv-meta {
     break-after: avoid;
   }
 
@@ -116,7 +129,7 @@
     grid-template-columns: var(--cv-label-col) minmax(0, 1fr);
   }
 
-  /* The sheet sizes its parts in rem; on paper they follow the 9.5pt body. */
+  /* The sheet sizes its parts in rem; on paper they follow the 9pt body. */
   html .cv .cv-name {
     font-size: 20pt;
   }
@@ -137,20 +150,24 @@
     height: 6rem;
   }
 
+  /* The label sits in its column as a zero-height block rather than spanning grid rows: a grid
+     row cannot split across pages, so a long section (Skills) jumped whole to the next page and
+     left a gap. In flow (not a float), its break-after: avoid keeps it with the first row. */
   html .cv .cv-section {
-    display: grid;
-    grid-template-columns: var(--cv-label-col) minmax(0, 1fr);
-    gap: 0 var(--cv-col-gap);
+    display: block;
     padding: var(--space-xs) 0;
   }
 
   html .cv .cv-section > h2 {
-    grid-row: 1 / span 99;
+    width: var(--cv-label-col);
+    height: 0;
+    margin: 0;
+    overflow: visible;
     font-size: 11pt;
   }
 
   html .cv .cv-section > :not(h2) {
-    grid-column: 2;
+    margin-left: calc(var(--cv-label-col) + var(--cv-col-gap));
   }
 
   html .cv .cv-section h3 {

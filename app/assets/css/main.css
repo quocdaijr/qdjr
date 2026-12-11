@@ -342,8 +342,12 @@ header nav a {
 }
 
 /* The glass panel that reads over a vibes scene (journey stops, trip panels): 50% paper frosted.
-   No blur support, or the reader asked for less transparency: solid paper. */
+   No blur support, or the reader asked for less transparency: solid paper. The scene shows
+   through, so secondary text sits closer to ink than on the page ground (about 35% lightness
+   in light, 80% in dark): a muted that holds AA on paper fell to ~3.7:1 over a green meadow. */
 .glass-panel {
+  --color-muted: color-mix(in oklch, var(--color-ink) 80%, var(--color-paper));
+
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   background: color-mix(in oklch, var(--color-paper) 50%, transparent);
@@ -361,12 +365,6 @@ header nav a {
   .glass-panel {
     background: var(--color-paper);
   }
-}
-
-/* Cartoon light: the meadow and roofs behind the 50% glass are bright and saturated, so the
-   panel's secondary text takes a darker muted than the page ground needs (the see-through rule). */
-html:not(.dark)[data-vibe="cartoon"] .glass-panel {
-  --color-muted: oklch(40% 0.045 55deg);
 }
 
 /* cv reading column: the page head, a post's meta, lede and body, and the post list share one
@@ -848,6 +846,11 @@ html:not(.dark)[data-vibe="cartoon"] .glass-panel {
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
+/* Right under a section's own rule (cv/Sheet.vue), a second rule would double it. */
+.cv-section > h2 + .spec {
+  border-top: 0;
+}
+
 .spec dt {
   padding-top: var(--space-xs);
   font-weight: 700;
@@ -878,6 +881,11 @@ html:not(.dark)[data-vibe="cartoon"] .glass-panel {
 
 .spec dd:has(.spec-line) > p {
   grid-column: 1 / -1;
+}
+
+/* The last row's rule would double the next section's (cv/Sheet.vue). */
+.cv-section > .spec:last-child > dd:last-of-type {
+  border-bottom: 0;
 }
 
 .spec-line {
@@ -964,8 +972,13 @@ html {
 
 /* Cartoon is a storybook, not an editor: its small labels (rail, vibe picker, periods, project
    group and pager) speak in the body face, numbers tabular. Code stays mono. */
-html[data-vibe="cartoon"] :is(.rail-label, .vibe-switch-option, .journey-period, .picker-group, .picker-count, .scene-tip) {
+html[data-vibe="cartoon"] :is(.rail-label, .vibe-switch-option, .vibe-switch-label, .journey-period, .picker-group, .picker-count, .scene-tip) {
   font-family: var(--vibe-font-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+/* Paper only: print.css shows it (the cv sheet under the vibes journey). */
+.print-only {
+  display: none;
 }

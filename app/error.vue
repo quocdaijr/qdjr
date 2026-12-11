@@ -27,12 +27,12 @@ const statusCode = computed(() => props.error?.statusCode ?? 500)
 const {t, te} = useI18n()
 
 const i18nHead = useLocaleHead()
-useHead(() => ({htmlAttrs: {lang: i18nHead.value.htmlAttrs?.lang}}))
 
 const message = computed(() => {
   const key = `error.${statusCode.value}`
   return te(key) ? t(key) : t('error.default')
 })
+useHead(() => ({title: message.value.replace(/\.$/, ''), htmlAttrs: {lang: i18nHead.value.htmlAttrs?.lang}}))
 </script>
 
 <style scoped>

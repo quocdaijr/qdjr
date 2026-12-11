@@ -161,9 +161,10 @@ export default defineNuxtConfig({
 
   // Nitro configuration
   nitro: {
-    // Planned trips (/api/trips/plan), kept 30 days on disk across restarts.
+    // Planned trips (/api/trips/plan), kept 30 days on disk across restarts. Netlify functions can
+    // write only under /tmp (kept while the instance lives); NETLIFY is set in its build.
     storage: {
-      trips: {driver: 'fs', base: './.data/trips'}
+      trips: {driver: 'fs', base: process.env.NETLIFY ? '/tmp/trips' : './.data/trips'}
     },
     prerender: {
       routes: []

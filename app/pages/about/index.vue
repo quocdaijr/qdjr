@@ -1,7 +1,11 @@
 <template>
   <ClassicAbout v-if="store.isClassic"/>
   <CvSheet v-else-if="store.isCv"/>
-  <JourneyAboutJourney v-else/>
+  <div v-else>
+    <!-- Ctrl+P in vibes prints the cv sheet, not eight scene panels (print.css). -->
+    <JourneyAboutJourney class="no-print"/>
+    <CvSheet class="print-only"/>
+  </div>
 </template>
 
 <script setup lang="ts">

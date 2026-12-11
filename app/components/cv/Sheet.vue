@@ -98,9 +98,23 @@ const education = computed(() => educationEntries(content.value.timeline))
 const projectGroups = computed(() => projectsByEmployer(content.value.projects))
 // The name and role already head the sheet; every other contact row goes on
 // the contact line (phone, email, years, date of birth, address).
+// A recruiter wants these on paper. The profile from qdjr-admin may not list them, so they come
+// from the site's social links (Settings overrides the hrefs) unless a row already has the label.
+const PROFILE_LINKS = [
+  {key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/quocdaijr'},
+  {key: 'github', label: 'GitHub', href: 'https://github.com/quocdaijr'}
+]
+const settings = useSiteSettings()
 const contactRows = computed(() => {
   const {name, displayName, role} = content.value.profile
-  return content.value.contact.filter((row) => ![name, displayName, role].includes(row.value))
+  const rows = content.value.contact.filter((row) => ![name, displayName, role].includes(row.value))
+  const remote = settings.value?.social_links ?? {}
+  const profiles = PROFILE_LINKS.filter((link) => !rows.some((row) => row.label === link.label)).map((link) => {
+    const href = remote[link.key] ?? link.href
+    return {label: link.label, value: href.replace(/^https?:\/\/(www\.)?/, ''), href}
+  })
+  // Links first (phone, email, profiles), then the plain facts.
+  return [...rows.filter((row) => row.href), ...profiles, ...rows.filter((row) => !row.href)]
 })
 </script>
 

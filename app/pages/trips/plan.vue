@@ -20,7 +20,11 @@
       <h1 class="plan-title font-display">{{ title }}</h1>
       <template v-if="failure">
         <p class="plan-error" role="alert">{{ failure }}</p>
-        <button type="button" class="link plan-retry" @click="load">{{ t('trips.planner.retry') }}</button>
+        <!-- Not a loop: retry, change the stops (the form comes back filled in), or take a ready trip. -->
+        <p class="plan-ways">
+          <button type="button" class="link plan-retry" @click="load">{{ t('trips.planner.retry') }}</button>
+          <NuxtLinkLocale to="/trips" class="link">{{ t('trips.planner.curated') }}</NuxtLinkLocale>
+        </p>
       </template>
       <template v-else>
         <p class="plan-loading" role="status">
@@ -140,6 +144,13 @@ useSeoMeta({title: () => `${title.value} | ${t('trips.planner.metaTitle')}`, rob
 }
 
 .plan-error {
+  margin: 0;
+}
+
+.plan-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
   margin: 0;
 }
 

@@ -15,6 +15,8 @@
       <p class="journey-role">{{ content.profile.role }}</p>
       <p>{{ content.profile.summary }}</p>
       <p class="journey-hint" aria-hidden="true">{{ t('about.scrollHint') }}</p>
+      <!-- Without the rail (phones, short windows) the contact is eight stops of scrolling away. -->
+      <p class="journey-jump"><a :href="`#stop-${contactIndex}`" class="link">{{ t('about.jumpContact') }}</a></p>
     </JourneyStop>
 
     <JourneyStop :index="1" :title="t('about.whatIDo')" :active="activeStop === 1" sticky-title>
@@ -136,6 +138,18 @@ function handleProfileImageError(event: Event) {
   margin-top: var(--space-md);
   font-size: var(--text-sm);
   color: var(--color-muted);
+}
+
+.journey-jump {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+}
+
+/* The rail's own breakpoint (Rail.vue): it lists the contact stop there. */
+@media (width >= 60rem) and (height >= 42rem) {
+  .journey-jump {
+    display: none;
+  }
 }
 
 .journey-social {
