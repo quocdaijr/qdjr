@@ -194,7 +194,8 @@ may lean up to 15deg toward yellow as it lightens for dark (cartoon 40→45, gal
 warm pigments do. cv, classic and terminal hold a single hue. `tokens.css` is OKLCH only.
 
 **The Accent-On-Glass Rule.** Small accent-coloured text does not survive glass at AA: on panels
-the accent is a dot or a rule beside ink text, never the text itself.
+the accent is a dot or a rule beside ink text, never the text itself. For the same reason muted
+text on a glass panel is 80% ink (about 35% lightness in light, 80% in dark), not the page's muted.
 
 ## Typography
 
@@ -231,9 +232,10 @@ belong to the vibes, and each vibe loads only its own stylesheet.
 - **Spacing** is a 4pt named scale (`--space-3xs` … `--space-3xl`); pages use tokens, never raw values.
 - **`/` (profile):** Marquee Hero. The name is the statement; in vibes the three.js canvas is the fold background.
 - **`/about`:** in cv, one centred column (max 56rem) of rule-separated sections, a label column
-  (10rem) beside the content on wide screens. In vibes, a Narrative Workflow: 17 numbered stops
-  (`00`–`16`: hello · skills · four career stages · one per project · contact) over the canvas,
-  with a side rail of section names (no stage numbers) at ≥60rem.
+  (10rem) beside the content on wide screens. In vibes, a Narrative Workflow of eight stops
+  (hello · skills · career stages · projects picker · contact) over the canvas, with a side rail
+  of section names (no stage numbers) at ≥60rem; without the rail, the hello panel links to the
+  contact stop. Printed from any look but classic, `/about` is the cv sheet.
 - **Blog, content pages, the `/trips` list:** unchanged layout, retinted by tokens; in vibes they
   read straight over the scene behind the veil (see Elevation & Depth), with no panel.
 - **`/trips`:** a Long Document list, link-only (not in the menu). It opens with the trip planner
@@ -332,7 +334,9 @@ Quiet and typographic: words carry the action, controls are small and recede unt
 
 ### CV sheet
 - Centred column, max 56rem; head with the round portrait, name (headline), role (muted),
-  and label | value contact rows; then rule-separated sections. Prints as a clean sheet.
+  and label | value contact rows (phone, email, LinkedIn, GitHub, then facts); then rule-separated
+  sections. Prints as a clean sheet at 9pt: the label column is a zero-height block, not a spanning
+  grid row, so a long section breaks across pages instead of leaving one half empty.
 
 ### Translation marks
 - Vietnamese is the default locale, English lives under `/en`. A machine-translated post always

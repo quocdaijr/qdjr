@@ -19,16 +19,7 @@
     </section>
 
     <!-- cv: a plain list (date, title, one line), like the rest of the sheet. -->
-    <ol v-else-if="store.isCv" class="post-list cv-column">
-      <li v-for="post in posts" :key="post.path" class="post-row">
-        <span class="post-date">{{ formatPostDate(post.publishedAt, locale) }}</span>
-        <div class="post-body">
-          <NuxtLinkLocale :to="post.path" class="link post-title" :lang="post.originalOnly ? 'vi' : undefined">{{ post.title }}</NuxtLinkLocale>
-          <PostTranslationBadge :post="post"/>
-          <p v-if="post.description" class="post-desc" :lang="post.originalOnly ? 'vi' : undefined">{{ post.description }}</p>
-        </div>
-      </li>
-    </ol>
+    <PostList v-else-if="store.isCv" :posts="posts"/>
 
     <section v-else class="py-10 text-gray-500 dark:text-gray-300">
       <article v-for="post in posts" :key="post.path"
@@ -90,46 +81,3 @@ useSeoMeta({
 
 const {data: posts, status} = await useAsyncData(`blog-list-${locale.value}`, () => fetchBlogPosts(locale.value))
 </script>
-
-<style scoped>
-/* cv list: the sheet's label | value rhythm, no stripe, pill or "Read more". */
-.post-list {
-  padding-block: var(--space-xl);
-  list-style: none;
-}
-
-.post-row {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: var(--space-md);
-  padding: var(--space-sm) 0;
-}
-
-.post-date {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.15em;
-}
-
-.post-title {
-  white-space: normal;
-  font-size: var(--step-md);
-  font-weight: 600;
-}
-
-.post-desc {
-  margin: var(--space-3xs) 0 0;
-  overflow: hidden;
-  color: var(--color-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@media (width < 40rem) {
-  .post-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3xs);
-  }
-}
-</style>

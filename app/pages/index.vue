@@ -4,15 +4,20 @@
   <section v-else class="hero">
     <h1 class="hero-display font-display reveal" :style="{'--i': 0}">{{ content.profile.displayName }}</h1>
     <p class="hero-role reveal" :style="{'--i': 1}">{{ content.profile.role }}</p>
+    <!-- How to reach me, as on the cv home (cv/Intro.vue): the rows that are links. -->
+    <p class="hero-contact reveal" :style="{'--i': 1}">
+      <a v-for="row in contactLinks" :key="row.label" :href="row.href" class="link">{{ row.value }}</a>
+    </p>
     <blockquote class="hero-quote reveal" :style="{'--i': 2}">
       <p>“{{ content.quote.text }}.”</p>
       <footer>— {{ content.quote.author }}</footer>
     </blockquote>
     <nav class="hero-links reveal" :style="{'--i': 3}" :aria-label="t('home.primary')">
+      <!-- A recruiter who lands in vibes still gets the printable CV in one tap. It switches the look,
+           so it says so (the corner panel switches back); CV first, as on the cv home. -->
+      <NuxtLinkLocale v-if="store.isVibes" to="/about" class="link hero-cv" @click="store.setMode('cv')">{{ t('home.cvLook') }}</NuxtLinkLocale>
       <NuxtLinkLocale to="/about" class="link">{{ t('home.about') }}</NuxtLinkLocale>
       <NuxtLinkLocale to="/blog" class="link">{{ t('home.blog') }}</NuxtLinkLocale>
-      <!-- A recruiter who lands in vibes still gets the printable CV in one tap: the cv look's /about. -->
-      <NuxtLinkLocale v-if="store.isVibes" to="/about" class="link hero-cv" @click="store.setMode('cv')">{{ t('home.cv') }}</NuxtLinkLocale>
     </nav>
     <div v-if="store.isVibes" class="hero-vibes reveal" :style="{'--i': 4}">
       <p class="hero-vibes-label">{{ t('vibe.pick') }}</p>
@@ -25,9 +30,11 @@
 const {t} = useI18n()
 const content = useProfile()
 const store = useThemeStore()
+const contactLinks = computed(() => content.value.contact.filter((row) => row.href))
 
 // The link preview of the home page: who this is, not the old "small blog" default (nuxt.config).
 useSeoMeta({
+  title: () => `${content.value.profile.displayName} · ${content.value.profile.role}`,
   description: () => `${content.value.profile.displayName}: ${content.value.profile.role}. ${content.value.profile.summary}`,
   ogTitle: () => `${content.value.profile.displayName} · ${content.value.profile.role}`,
   ogDescription: () => content.value.profile.summary
@@ -71,6 +78,14 @@ useSeoMeta({
   margin: 0;
   font-size: var(--step-md);
   color: var(--color-muted);
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  margin: 0;
+  font-size: var(--text-sm);
 }
 
 .hero-quote {
