@@ -1,6 +1,7 @@
 import {expect, test, type Page} from '@playwright/test'
 import {useVibes} from './helpers/mode'
 import {HAS_SCENE_HOOK, NO_SCENE_HOOK} from './helpers/site'
+import {PAGE_UI} from '../app/scenes/picking'
 
 useVibes(test)
 
@@ -18,53 +19,67 @@ interface Hook {
   actionAt(x: number, y: number): {type: string; stop?: number; project?: number} | null
 }
 
-/** The first candidate whose screen point is free of page UI and really hits it in the scene. */
-async function clickablePoint(page: Page, candidates: Array<{name: string; type: 'stop' | 'project'; value: number}>) {
-  return page.evaluate((list) => {
+/**
+ * A point on one of the named objects that is free of page UI and that the scene resolves to an
+ * action of `type` other than `skip` (what is already selected). The value comes from that hit,
+ * not from the name: an object can sit behind another one, and the click picks the front one.
+ */
+async function clickablePoint(page: Page, names: string[], type: 'stop' | 'project', skip: number[] = [], click = false) {
+  return page.evaluate(({list, kind, skipped, pageUi, andClick}) => {
     const hook = (window as unknown as {__qdjrScene: Hook}).__qdjrScene
-    for (const c of list) {
-      const p = hook.screenPointOf(c.name)
+    for (const name of list) {
+      const p = hook.screenPointOf(name)
       if (!p || p.behind || p.x < 8 || p.y < 8 || p.x > innerWidth - 8 || p.y > innerHeight - 8) continue
-      if (document.elementFromPoint(p.x, p.y)?.closest('a, button, .stop-panel, header, footer, nav, .rail')) continue
       // Objects are probed at their origin and a little above it (billboards stand on posts).
       for (const dy of [0, -12, -24, -36]) {
+        // The app's own page-UI rule, at the point that will be clicked: page UI keeps its clicks.
+        if (document.elementFromPoint(p.x, p.y + dy)?.closest(pageUi)) continue
         const a = hook.actionAt(p.x, p.y + dy)
-        if (a && a.type === c.type && (a.stop ?? a.project) === c.value) return {...c, x: p.x, y: p.y + dy}
+        const value = a?.stop ?? a?.project
+        if (a?.type !== kind || value === undefined || skipped.includes(value)) continue
+        // Clicked in the same task as the probe: no frame runs in between, so an orbiting object is
+        // still where the probe found it (a mouse click lands frames later, under load far off).
+        if (andClick) document.elementFromPoint(p.x, p.y + dy)?.dispatchEvent(new MouseEvent('click', {clientX: p.x, clientY: p.y + dy, button: 0, bubbles: true}))
+        return {value, x: p.x, y: p.y + dy}
       }
     }
     return null
-  }, candidates)
+  }, {list: names, kind: type, skipped: skip, pageUi: PAGE_UI, andClick: click})
 }
 
-for (const [vibe, names] of Object.entries(NAMES)) {
-  test(`clicking the ${vibe} scene goes to a section and picks a project`, async ({page}, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'pointer + desktop layout')
-    test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
-    test.setTimeout(60_000)
-    await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
-    await page.goto('/about')
-    await page.locator('#stop-2').scrollIntoViewIfNeeded()
-    await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '2')
-    await page.waitForTimeout(3000)
+test.describe('scene clicks', () => {
+  // At 1280 × 800 the Projects panel covers galaxy's orbiters most of the time; at 1440 × 900 one is
+  // nearly always free to click.
+  test.use({viewport: {width: 1440, height: 900}})
 
-    const s = await clickablePoint(page, [3, 1, 4, 0, 5, 7, 6].map((i) => ({name: names.stop(i), type: 'stop' as const, value: i})))
-    expect(s, 'a section object on screen').not.toBeNull()
-    await page.mouse.click(s!.x, s!.y)
-    await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', String(s!.value))
+  for (const [vibe, names] of Object.entries(NAMES)) {
+    test(`clicking the ${vibe} scene goes to a section and picks a project`, async ({page}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'pointer + desktop layout')
+      test.skip(!HAS_SCENE_HOOK, NO_SCENE_HOOK)
+      test.setTimeout(60_000)
+      await page.addInitScript((v) => localStorage.setItem('vibe', v), vibe)
+      await page.goto('/about')
+      await page.locator('#stop-2').scrollIntoViewIfNeeded()
+      await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '2')
+      await page.waitForTimeout(3000)
 
-    await page.locator('#stop-6').scrollIntoViewIfNeeded()
-    await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '6')
-    await page.waitForTimeout(3000)
-    // The camera may still be settling: probe and click again until a pick lands.
-    const candidates = [4, 5, 3, 6, 2, 7, 1, 8, 9].map((k) => ({name: names.project(k), type: 'project' as const, value: k}))
-    await expect(async () => {
-      const p = await clickablePoint(page, candidates)
-      expect(p, 'a project object on screen').not.toBeNull()
-      await page.mouse.click(p!.x, p!.y)
-      await expect(page.locator('#stop-6 .picker-item').nth(p!.value)).toHaveAttribute('aria-pressed', 'true', {timeout: 1500})
-    }).toPass({timeout: 15_000})
-  })
-}
+      const s = await clickablePoint(page, [3, 1, 4, 0, 5, 7, 6].map(names.stop), 'stop', [2], true)
+      expect(s, 'a section object on screen').not.toBeNull()
+      await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', String(s!.value))
+
+      await page.locator('#stop-6').scrollIntoViewIfNeeded()
+      await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '6')
+      await page.waitForTimeout(3000)
+      // The camera may still be settling: probe and click again until a pick lands.
+      const candidates = [4, 5, 3, 6, 2, 7, 1, 8, 9].map(names.project)
+      await expect(async () => {
+        const p = await clickablePoint(page, candidates, 'project', [0], true)
+        expect(p, 'a project object on screen').not.toBeNull()
+        await expect(page.locator('#stop-6 .picker-item').nth(p!.value)).toHaveAttribute('aria-pressed', 'true', {timeout: 1500})
+      }).toPass({timeout: 15_000})
+    })
+  }
+})
 
 test('clicking a panel never triggers the scene behind it', async ({page}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one run is enough')
@@ -73,7 +88,10 @@ test('clicking a panel never triggers the scene behind it', async ({page}, testI
   await expect(page.locator('canvas.vibe-scene')).toHaveCount(1, {timeout: 15_000})
   await page.locator('#stop-6').scrollIntoViewIfNeeded()
   await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '6')
-  await page.locator('#stop-6 .stop-title').click()
+  // Clicked where it is drawn: locator.click() first scrolls the element into view, and this sticky
+  // title's own spot is the top of a tall panel, so that scroll took the page back up to stop 5.
+  const title = (await page.locator('#stop-6 .stop-title').boundingBox())!
+  await page.mouse.click(title.x + title.width / 2, title.y + title.height / 2)
   await page.waitForTimeout(800)
   await expect(page.locator('.journey')).toHaveAttribute('data-active-stop', '6')
 })
@@ -85,7 +103,7 @@ test('hovering a scene object shows its name', async ({page}, testInfo) => {
   await page.goto('/en/about')
   await page.locator('#stop-2').scrollIntoViewIfNeeded()
   await page.waitForTimeout(3000)
-  const s = await clickablePoint(page, [2, 1, 3].map((i) => ({name: `galaxy-anchor-${i}`, type: 'stop' as const, value: i})))
+  const s = await clickablePoint(page, [2, 1, 3].map((i) => `galaxy-anchor-${i}`), 'stop')
   expect(s).not.toBeNull()
   await page.mouse.move(s!.x, s!.y)
   await expect(page.locator('.scene-tip')).toBeVisible()
