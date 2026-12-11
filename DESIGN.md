@@ -252,7 +252,8 @@ chrome from content.
 
 ### Shadow Vocabulary
 - **Header band** (`box-shadow: 0 var(--space-3xs) var(--space-md) color-mix(in oklch, var(--color-ink) 8%, transparent)`):
-  under the pinned header's frosted band once the page has scrolled.
+  under the pinned header's frosted band once the page has scrolled, and from the top on a trip page,
+  where the road scene is busy right under the nav.
 - **Drawer** (`box-shadow: var(--space-3xs) 0 var(--space-lg) color-mix(in oklch, var(--color-ink) 14%, transparent)`):
   the mobile drawer's edge over the dimmed page.
 - **Photo ring** (`box-shadow: 0 0 0 var(--space-3xs) var(--color-paper), 0 0 0 calc(var(--space-3xs) + 1px) var(--color-rule)`):

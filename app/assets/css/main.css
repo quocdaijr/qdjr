@@ -203,7 +203,8 @@ header nav a {
   transition: opacity var(--dur-short) var(--ease-out);
 }
 
-.site-header.is-scrolled::before {
+.site-header.is-scrolled::before,
+.site-header.is-over-trip::before {
   opacity: 1;
 }
 
