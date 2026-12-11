@@ -2,8 +2,9 @@
   <!-- Pinned while scrolling. Clear at the top of the page; once scrolled, a frosted band
        (main.css .site-header.is-scrolled::before) sets it apart from the content. The band is a
        pseudo-element: backdrop-filter on the header itself would make it the containing block
-       of the fixed mobile drawer and clip the drawer to the header box. -->
-  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled, 'is-menu-open': isOpenMenu}">
+       of the fixed mobile drawer and clip the drawer to the header box. A trip page shows the band
+       from the top: its road scene is busy right under the nav, and the page barely scrolls. -->
+  <header class="site-header sticky top-0 z-20 sm:px-4 py-4 lg:px-8 lg:py-6" :class="{'is-scrolled': isScrolled, 'is-over-trip': isOverTrip, 'is-menu-open': isOpenMenu}">
     <div class="hidden md:flex items-center justify-between max-w-(--breakpoint-lg) mx-auto">
       <div class="w-1/12 flex justify-start">
         <NuxtLinkLocale to="/" class="inline-block mb-1">
@@ -78,6 +79,7 @@
 import NavBar from "~/components/NavBar";
 import PostSearch from "~/components/post/Search";
 import HeaderSearchLink from "~/components/HeaderSearchLink";
+import {TRIP_SCENE_PAGE_NAMES} from "~/utils/sceneMode";
 
 export default {
   name: "Header",
@@ -91,6 +93,9 @@ export default {
   computed: {
     themeStore() {
       return useThemeStore()
+    },
+    isOverTrip() {
+      return TRIP_SCENE_PAGE_NAMES.includes(String(this.$route.name ?? '').split('___')[0])
     },
     isSearchFolded() {
       const page = String(this.$route.name ?? '').split('___')[0]
