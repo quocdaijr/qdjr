@@ -44,7 +44,7 @@
       :title="entry.org"
       :active="activeStop === TIMELINE_START + i"
     >
-      <p class="journey-period font-mono">{{ entry.period }}</p>
+      <p class="journey-period font-mono">{{ formatPeriod(entry.period) }}</p>
       <p v-if="entry.kind === 'education'"><b>{{ t('about.major') }}:</b> {{ entry.major }}<br><b>{{ t('about.degree') }}:</b> {{ entry.degree }}</p>
       <template v-else>
         <p><b>{{ t('about.position') }}:</b> {{ entry.position }}</p>

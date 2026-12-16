@@ -542,6 +542,7 @@ header nav a {
 .corner-seg > a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px; /* the other segments' height (.seg-option) */
   padding: 0 var(--space-xs);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
@@ -976,6 +977,11 @@ html[data-vibe="cartoon"] :is(.rail-label, .vibe-switch-option, .vibe-switch-lab
   font-family: var(--vibe-font-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+/* Pages read over the blurred veil (blog, content): the scene is backdrop there, not a view to zoom. */
+body:has(.scene-veil) .view-controls {
+  display: none;
 }
 
 /* Paper only: print.css shows it (the cv sheet under the vibes journey). */

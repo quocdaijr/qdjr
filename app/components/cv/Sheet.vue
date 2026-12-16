@@ -28,7 +28,7 @@
       <h2>{{ t('cv.experience') }}</h2>
       <section v-for="job in jobs" :key="job.period" class="cv-job">
         <h3>{{ job.position }}</h3>
-        <p class="cv-meta"><span class="cv-org">{{ job.org }}</span><span class="cv-period">{{ job.period }}</span></p>
+        <p class="cv-meta"><span class="cv-org">{{ job.org }}</span><span class="cv-period">{{ formatPeriod(job.period) }}</span></p>
         <ul class="plain">
           <li v-for="line in job.achievements" :key="line">{{ line }}</li>
         </ul>
@@ -69,7 +69,7 @@
       <h2>{{ t('cv.education') }}</h2>
       <section v-for="school in education" :key="school.period" class="cv-job">
         <h3>{{ school.org }}</h3>
-        <p class="cv-meta"><span class="cv-org">{{ school.major }}, {{ school.degree }}</span><span class="cv-period">{{ school.period }}</span></p>
+        <p class="cv-meta"><span class="cv-org">{{ school.major }}, {{ school.degree }}</span><span class="cv-period">{{ formatPeriod(school.period) }}</span></p>
       </section>
     </section>
 

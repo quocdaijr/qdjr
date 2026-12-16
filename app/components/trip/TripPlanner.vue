@@ -144,7 +144,10 @@ function submit() {
 
 .planner-add,
 .planner-go {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
