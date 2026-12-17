@@ -464,6 +464,20 @@ header nav a {
   bottom: var(--space-md);
   left: var(--space-md);
   z-index: 20;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+
+/* Scrolling down: slid out of the way. Keyboard focus brings it back. */
+.corner-controls.is-hidden:not(:focus-within) {
+  transform: translateY(calc(100% + var(--space-md)));
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-controls {
+    transition: none;
+  }
 }
 
 .corner-panel {

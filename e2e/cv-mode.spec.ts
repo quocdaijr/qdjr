@@ -58,6 +58,19 @@ test.describe('cv mode', () => {
     await expect(toggle).toBeFocused()
   })
 
+  test('the corner toggle steps aside while scrolling down and returns on scroll up', async ({page}) => {
+    await page.goto('/en/about')
+    await page.waitForLoadState('networkidle')
+    const corner = page.locator('.corner-controls')
+    await expect(corner).not.toHaveClass(/is-hidden/)
+    await page.mouse.wheel(0, 800)
+    await expect(corner).toHaveClass(/is-hidden/)
+    await expect.poll(() => corner.evaluate((el) => getComputedStyle(el).opacity)).toBe('0')
+    await page.mouse.wheel(0, -200)
+    await expect(corner).not.toHaveClass(/is-hidden/)
+    await expect.poll(() => corner.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+  })
+
   test('on the recruiter pages search folds to an icon link; the blog keeps the field on desktop', async ({page}, testInfo) => {
     await page.goto('/about')
     await expect(page.locator('header #site-search')).toHaveCount(0)

@@ -1,7 +1,7 @@
 <template>
   <!-- Settings, not pages: the look, the vibe, light/dark and the language, each a labelled
        choice in one panel behind the corner toggle, so they cover no text until asked for. -->
-  <div v-click-outside="close" class="corner-controls" :class="{'is-open': isOpen}" @keydown.escape="closeToToggle">
+  <div v-click-outside="close" class="corner-controls" :class="{'is-open': isOpen, 'is-hidden': isHidden && !isOpen}" @keydown.escape="closeToToggle">
     <button
       ref="toggle"
       type="button"
@@ -45,6 +45,17 @@ const {t} = useI18n()
 const store = useThemeStore()
 const isOpen = ref(false)
 const toggle = ref<HTMLButtonElement | null>(null)
+// Out of the way while reading down the page (it would sit on the text), back on any scroll up.
+const SHOW_NEAR_TOP_PX = 80
+const isHidden = ref(false)
+let lastY = 0
+const onScroll = () => {
+  const y = window.scrollY
+  isHidden.value = y > lastY && y > SHOW_NEAR_TOP_PX
+  lastY = y
+}
+onMounted(() => window.addEventListener('scroll', onScroll, {passive: true}))
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 const close = () => {
   isOpen.value = false
 }

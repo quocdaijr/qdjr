@@ -38,7 +38,7 @@
     "readOriginal": "Read the original (Vietnamese) →"
   },
   "scene": {"loading": "Loading the 3D scene…", "view": "3D view", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "resetView": "Reset view", "fun": {"whistle": "Blow the whistle", "spin": "Spin the windmill", "comet": "Catch the comet", "burst": "Send a burst of requests"}},
-  "footer": {"madeWith": "Made with", "by": "by Quoc Dai Nguyen", "scrollTop": "Back to top"},
+  "footer": {"madeWith": "Made with", "by": "by quocdaijr", "scrollTop": "Back to top"},
   "error": {
     "400": "That request isn't valid.", "401": "You need to sign in to see this page.", "403": "You don't have access to this.",
     "404": "Couldn't find the page you're looking for.", "default": "Something went wrong.", "home": "Back to home"
