@@ -88,6 +88,17 @@ test.describe('mobile nav drawer (classic)', () => {
     })
   }
 
+  test('the open drawer is not covered by the corner settings toggle (classic)', async ({page}) => {
+    await page.context().addCookies([modeCookie('classic')])
+    await page.goto('/en/about')
+    await page.waitForLoadState('networkidle')
+    await page.locator(HAMBURGER).click()
+    await expect.poll(() => drawerX(page)).toBe(0)
+    const box = (await page.locator('.corner-toggle').boundingBox())!
+    const topIsCorner = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('.corner-controls'), [box.x + box.width / 2, box.y + box.height / 2])
+    expect(topIsCorner).toBe(false)
+  })
+
   test('drawer content is hidden from assistive tech and tab order while closed', async ({page}) => {
     await expect(page.locator(`${DRAWER} a[href="/blog"]`)).toBeHidden()
   })
