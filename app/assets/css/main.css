@@ -467,8 +467,10 @@ header nav a {
   transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
 }
 
-/* Scrolling down: slid out of the way. Keyboard focus brings it back. */
-.corner-controls.is-hidden:not(:focus-within) {
+/* Scrolling down: slid out of the way. Keyboard focus brings it back.
+   The open drawer too: it stacks inside the layout's z-10 wrapper, below this z-20 corner. */
+.corner-controls.is-hidden:not(:focus-within),
+body:has(.site-header.is-menu-open) .corner-controls {
   transform: translateY(calc(100% + var(--space-md)));
   opacity: 0;
   pointer-events: none;
